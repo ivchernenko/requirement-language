@@ -14,8 +14,6 @@ import org.eclipse.xtext.serializer.ISerializationContext;
 import org.eclipse.xtext.serializer.acceptor.SequenceFeeder;
 import org.eclipse.xtext.serializer.sequencer.AbstractDelegatingSemanticSequencer;
 import org.eclipse.xtext.serializer.sequencer.ITransientValueService.ValueTransient;
-
-import su.nsk.iae.rpl.invpatterngenerator.TermConverter;
 import su.nsk.iae.rpl.rPL.AddTerm;
 import su.nsk.iae.rpl.rPL.AlwaysImplication;
 import su.nsk.iae.rpl.rPL.AlwaysImplicationParameterValue;
@@ -34,7 +32,6 @@ import su.nsk.iae.rpl.rPL.DerivedLemmas;
 import su.nsk.iae.rpl.rPL.DerivedRequirementPattern;
 import su.nsk.iae.rpl.rPL.DisjunctionLemmaPremiseFormula;
 import su.nsk.iae.rpl.rPL.EqTerm;
-import su.nsk.iae.rpl.rPL.ExtraInvariant;
 import su.nsk.iae.rpl.rPL.Formula;
 import su.nsk.iae.rpl.rPL.FormulaParameterValue;
 import su.nsk.iae.rpl.rPL.FunApplication;
@@ -53,7 +50,6 @@ import su.nsk.iae.rpl.rPL.NegationFormula;
 import su.nsk.iae.rpl.rPL.NegationTerm;
 import su.nsk.iae.rpl.rPL.OuterRequirementPatternInstance;
 import su.nsk.iae.rpl.rPL.PastExtraInvariantPattern;
-import su.nsk.iae.rpl.rPL.PastExtraInvariantPatternInstance;
 import su.nsk.iae.rpl.rPL.PastLemmas;
 import su.nsk.iae.rpl.rPL.PastRequirementPattern;
 import su.nsk.iae.rpl.rPL.PatternFreeFormula;
@@ -64,7 +60,6 @@ import su.nsk.iae.rpl.rPL.PrimaryInnerFormula;
 import su.nsk.iae.rpl.rPL.PrimaryLemmaPremiseFormula;
 import su.nsk.iae.rpl.rPL.PrimaryPatternFreeFormula;
 import su.nsk.iae.rpl.rPL.PrimaryTerm;
-import su.nsk.iae.rpl.rPL.ProgramVariable;
 import su.nsk.iae.rpl.rPL.RPLPackage;
 import su.nsk.iae.rpl.rPL.RealLiteral;
 import su.nsk.iae.rpl.rPL.RegularFormulaParameter;
@@ -73,7 +68,6 @@ import su.nsk.iae.rpl.rPL.SimpleFormulaParameter;
 import su.nsk.iae.rpl.rPL.Term;
 import su.nsk.iae.rpl.rPL.UnaryTerm;
 import su.nsk.iae.rpl.rPL.UpdateStateVariable;
-import su.nsk.iae.rpl.rPL.VarDeclaration;
 import su.nsk.iae.rpl.services.RPLGrammarAccess;
 
 @SuppressWarnings("all")
@@ -144,9 +138,6 @@ public class RPLSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case RPLPackage.EQ_TERM:
 				sequence_EqTerm(context, (EqTerm) semanticObject); 
 				return; 
-			case RPLPackage.EXTRA_INVARIANT:
-				sequence_ExtraInvariant(context, (ExtraInvariant) semanticObject); 
-				return; 
 			case RPLPackage.FORMULA:
 				sequence_Formula(context, (Formula) semanticObject); 
 				return; 
@@ -201,9 +192,6 @@ public class RPLSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case RPLPackage.PAST_EXTRA_INVARIANT_PATTERN:
 				sequence_PastExtraInvariantPattern(context, (PastExtraInvariantPattern) semanticObject); 
 				return; 
-			case RPLPackage.PAST_EXTRA_INVARIANT_PATTERN_INSTANCE:
-				sequence_PastExtraInvariantPatternInstance(context, (PastExtraInvariantPatternInstance) semanticObject); 
-				return; 
 			case RPLPackage.PAST_LEMMAS:
 				sequence_PastLemmas(context, (PastLemmas) semanticObject); 
 				return; 
@@ -234,9 +222,6 @@ public class RPLSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case RPLPackage.PRIMARY_TERM:
 				sequence_PrimaryTerm(context, (PrimaryTerm) semanticObject); 
 				return; 
-			case RPLPackage.PROGRAM_VARIABLE:
-				sequence_ProgramVariable(context, (ProgramVariable) semanticObject); 
-				return; 
 			case RPLPackage.REAL_LITERAL:
 				sequence_RealLiteral(context, (RealLiteral) semanticObject); 
 				return; 
@@ -257,9 +242,6 @@ public class RPLSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				return; 
 			case RPLPackage.UPDATE_STATE_VARIABLE:
 				sequence_UpdateStateVariable(context, (UpdateStateVariable) semanticObject); 
-				return; 
-			case RPLPackage.VAR_DECLARATION:
-				sequence_VarDeclaration(context, (VarDeclaration) semanticObject); 
 				return; 
 			}
 		if (errorAcceptor != null)
@@ -547,7 +529,6 @@ public class RPLSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
-	 *     Variable returns ConstantParameter
 	 *     ConstantParameter returns ConstantParameter
 	 *
 	 * Constraint:
@@ -556,8 +537,8 @@ public class RPLSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 */
 	protected void sequence_ConstantParameter(ISerializationContext context, ConstantParameter semanticObject) {
 		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, RPLPackage.Literals.VARIABLE__NAME) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RPLPackage.Literals.VARIABLE__NAME));
+			if (transientValues.isValueTransient(semanticObject, RPLPackage.Literals.CONSTANT_PARAMETER__NAME) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RPLPackage.Literals.CONSTANT_PARAMETER__NAME));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
 		feeder.accept(grammarAccess.getConstantParameterAccess().getNameIDTerminalRuleCall_0(), semanticObject.getName());
@@ -619,7 +600,6 @@ public class RPLSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * <pre>
 	 * Contexts:
 	 *     Element returns DerivedRequirementPattern
-	 *     BasicRequirementPattern returns DerivedRequirementPattern
 	 *     DerivedRequirementPattern returns DerivedRequirementPattern
 	 *     OuterRequirementPattern returns DerivedRequirementPattern
 	 *
@@ -692,30 +672,6 @@ public class RPLSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 		feeder.accept(grammarAccess.getEqTermAccess().getEqTermLeftAction_1_0(), semanticObject.getLeft());
 		feeder.accept(grammarAccess.getEqTermAccess().getEqPredEqPredicateEnumRuleCall_1_1_0(), semanticObject.getEqPred());
 		feeder.accept(grammarAccess.getEqTermAccess().getRightEqTermParserRuleCall_1_2_0(), semanticObject.getRight());
-		feeder.finish();
-	}
-	
-	
-	/**
-	 * <pre>
-	 * Contexts:
-	 *     Element returns ExtraInvariant
-	 *     ExtraInvariant returns ExtraInvariant
-	 *
-	 * Constraint:
-	 *     (name=ID pattern=[DerivedExtraInvariantPattern|ID])
-	 * </pre>
-	 */
-	protected void sequence_ExtraInvariant(ISerializationContext context, ExtraInvariant semanticObject) {
-		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, RPLPackage.Literals.EXTRA_INVARIANT__NAME) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RPLPackage.Literals.EXTRA_INVARIANT__NAME));
-			if (transientValues.isValueTransient(semanticObject, RPLPackage.Literals.EXTRA_INVARIANT__PATTERN) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RPLPackage.Literals.EXTRA_INVARIANT__PATTERN));
-		}
-		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getExtraInvariantAccess().getNameIDTerminalRuleCall_2_0(), semanticObject.getName());
-		feeder.accept(grammarAccess.getExtraInvariantAccess().getPatternDerivedExtraInvariantPatternIDTerminalRuleCall_4_0_1(), semanticObject.eGet(RPLPackage.Literals.EXTRA_INVARIANT__PATTERN, false));
 		feeder.finish();
 	}
 	
@@ -849,7 +805,7 @@ public class RPLSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *         (cParams+=ConstantParameter cParams+=ConstantParameter*)? 
 	 *         (fmParams+=RegularFormulaParameter fmParams+=RegularFormulaParameter*)? 
 	 *         extraInvPattern=[FutureExtraInvariantPattern|ID] 
-	 *         lessas=FutureLemmas?
+	 *         lemmas=FutureLemmas?
 	 *     )
 	 * </pre>
 	 */
@@ -1070,26 +1026,6 @@ public class RPLSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
-	 *     PastExtraInvariantPatternInstance returns PastExtraInvariantPatternInstance
-	 *
-	 * Constraint:
-	 *     (
-	 *         pattern=[PastExtraInvariantPattern|ID] 
-	 *         (cParams+=ConstantParameter cParams+=ConstantParameter*)? 
-	 *         (fnParams+=FunctionalParameter fnParams+=FunctionalParameter*)? 
-	 *         (fmParams+=RegularFormulaParameter fmParams+=RegularFormulaParameter*)? 
-	 *         state=[UpdateStateVariable|ID]
-	 *     )
-	 * </pre>
-	 */
-	protected void sequence_PastExtraInvariantPatternInstance(ISerializationContext context, PastExtraInvariantPatternInstance semanticObject) {
-		genericSequencer.createSequence(context, semanticObject);
-	}
-	
-	
-	/**
-	 * <pre>
-	 * Contexts:
 	 *     Element returns PastExtraInvariantPattern
 	 *     PastExtraInvariantPattern returns PastExtraInvariantPattern
 	 *
@@ -1114,7 +1050,7 @@ public class RPLSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     PastLemmas returns PastLemmas
 	 *
 	 * Constraint:
-	 *     (L4=Lemma | L5=Lemma | L6=Lemma | L7=Lemma)*
+	 *     (L4=Lemma | L5=Lemma | L6=Lemma | L7=Lemma | L9=Lemma)*
 	 * </pre>
 	 */
 	protected void sequence_PastLemmas(ISerializationContext context, PastLemmas semanticObject) {
@@ -1267,7 +1203,7 @@ public class RPLSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     PrimaryLemmaPremiseFormula returns PrimaryLemmaPremiseFormula
 	 *
 	 * Constraint:
-	 *     (atomic=NegationFormula | alwaysImp=AlwaysImplication | inst=PastExtraInvariantPatternInstance | nestedFormula=LemmaPremiseFormula)
+	 *     (atomic=NegationFormula | alwaysImp=AlwaysImplication | nestedFormula=LemmaPremiseFormula)
 	 * </pre>
 	 */
 	protected void sequence_PrimaryLemmaPremiseFormula(ISerializationContext context, PrimaryLemmaPremiseFormula semanticObject) {
@@ -1315,32 +1251,11 @@ public class RPLSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     PrimaryTerm returns PrimaryTerm
 	 *
 	 * Constraint:
-	 *     (const=Constant | variable=[Variable|ID] | funApp=FunApplication | nestedTerm=Term)
+	 *     (const=Constant | variable=[ConstantParameter|ID] | funApp=FunApplication | nestedTerm=Term)
 	 * </pre>
 	 */
 	protected void sequence_PrimaryTerm(ISerializationContext context, PrimaryTerm semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
-	}
-	
-	
-	/**
-	 * <pre>
-	 * Contexts:
-	 *     Variable returns ProgramVariable
-	 *     ProgramVariable returns ProgramVariable
-	 *
-	 * Constraint:
-	 *     name=ID
-	 * </pre>
-	 */
-	protected void sequence_ProgramVariable(ISerializationContext context, ProgramVariable semanticObject) {
-		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, RPLPackage.Literals.VARIABLE__NAME) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RPLPackage.Literals.VARIABLE__NAME));
-		}
-		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getProgramVariableAccess().getNameIDTerminalRuleCall_0(), semanticObject.getName());
-		feeder.finish();
 	}
 	
 	
@@ -1387,13 +1302,13 @@ public class RPLSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     Requirement returns Requirement
 	 *
 	 * Constraint:
-	 *     (name=ID pattern=[DerivedRequirementPattern|ID] extraInv=[ExtraInvariant|ID])
+	 *     (name=ID pattern=[DerivedRequirementPattern|ID] extraInv=ID)
 	 * </pre>
 	 */
 	protected void sequence_Requirement(ISerializationContext context, Requirement semanticObject) {
 		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, RPLPackage.Literals.REQUIREMENT__NAME) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RPLPackage.Literals.REQUIREMENT__NAME));
+			if (transientValues.isValueTransient(semanticObject, RPLPackage.Literals.ELEMENT__NAME) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RPLPackage.Literals.ELEMENT__NAME));
 			if (transientValues.isValueTransient(semanticObject, RPLPackage.Literals.REQUIREMENT__PATTERN) == ValueTransient.YES)
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RPLPackage.Literals.REQUIREMENT__PATTERN));
 			if (transientValues.isValueTransient(semanticObject, RPLPackage.Literals.REQUIREMENT__EXTRA_INV) == ValueTransient.YES)
@@ -1402,7 +1317,7 @@ public class RPLSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
 		feeder.accept(grammarAccess.getRequirementAccess().getNameIDTerminalRuleCall_1_0(), semanticObject.getName());
 		feeder.accept(grammarAccess.getRequirementAccess().getPatternDerivedRequirementPatternIDTerminalRuleCall_3_0_1(), semanticObject.eGet(RPLPackage.Literals.REQUIREMENT__PATTERN, false));
-		feeder.accept(grammarAccess.getRequirementAccess().getExtraInvExtraInvariantIDTerminalRuleCall_5_0_1(), semanticObject.eGet(RPLPackage.Literals.REQUIREMENT__EXTRA_INV, false));
+		feeder.accept(grammarAccess.getRequirementAccess().getExtraInvIDTerminalRuleCall_5_0(), semanticObject.getExtraInv());
 		feeder.finish();
 	}
 	
@@ -1501,21 +1416,6 @@ public class RPLSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
 		feeder.accept(grammarAccess.getUpdateStateVariableAccess().getNameIDTerminalRuleCall_0(), semanticObject.getName());
 		feeder.finish();
-	}
-	
-	
-	/**
-	 * <pre>
-	 * Contexts:
-	 *     Element returns VarDeclaration
-	 *     VarDeclaration returns VarDeclaration
-	 *
-	 * Constraint:
-	 *     (vars+=ProgramVariable vars+=ProgramVariable*)
-	 * </pre>
-	 */
-	protected void sequence_VarDeclaration(ISerializationContext context, VarDeclaration semanticObject) {
-		genericSequencer.createSequence(context, semanticObject);
 	}
 	
 	

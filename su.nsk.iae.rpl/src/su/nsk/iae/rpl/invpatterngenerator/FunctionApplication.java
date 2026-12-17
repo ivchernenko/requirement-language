@@ -2,7 +2,6 @@ package su.nsk.iae.rpl.invpatterngenerator;
 
 import java.util.Map;
 
-import su.nsk.iae.rpl.rPL.ConstantParameter;
 import su.nsk.iae.rpl.rPL.FunApplication;
 import su.nsk.iae.rpl.rPL.FunctionalParameter;
 import su.nsk.iae.rpl.rPL.PrimaryTerm;

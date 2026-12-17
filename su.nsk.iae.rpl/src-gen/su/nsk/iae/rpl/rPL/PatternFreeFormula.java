@@ -71,6 +71,6 @@ public interface PatternFreeFormula extends EObject
    */
   void setRight(PatternFreeFormula value);
 
-PatternFreeInnerFormula generateFormula(InnerFormulaGenerator<?> generator);
+PatternFreeInnerFormula generateFormula(InnerFormulaGenerator<?> innerFormulaGenerator);
 
 } // PatternFreeFormula

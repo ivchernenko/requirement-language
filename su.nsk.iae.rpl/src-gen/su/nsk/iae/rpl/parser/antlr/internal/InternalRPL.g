@@ -204,83 +204,65 @@ ruleElement returns [EObject current=null]
 }:
 	(
 		{
-			newCompositeNode(grammarAccess.getElementAccess().getVarDeclarationParserRuleCall_0());
+			newCompositeNode(grammarAccess.getElementAccess().getDerivedRequirementPatternParserRuleCall_0());
 		}
-		this_VarDeclaration_0=ruleVarDeclaration
+		this_DerivedRequirementPattern_0=ruleDerivedRequirementPattern
 		{
-			$current = $this_VarDeclaration_0.current;
+			$current = $this_DerivedRequirementPattern_0.current;
 			afterParserOrEnumRuleCall();
 		}
 		    |
 		{
-			newCompositeNode(grammarAccess.getElementAccess().getDerivedRequirementPatternParserRuleCall_1());
+			newCompositeNode(grammarAccess.getElementAccess().getFutureRequirementPatternParserRuleCall_1());
 		}
-		this_DerivedRequirementPattern_1=ruleDerivedRequirementPattern
+		this_FutureRequirementPattern_1=ruleFutureRequirementPattern
 		{
-			$current = $this_DerivedRequirementPattern_1.current;
+			$current = $this_FutureRequirementPattern_1.current;
 			afterParserOrEnumRuleCall();
 		}
 		    |
 		{
-			newCompositeNode(grammarAccess.getElementAccess().getFutureRequirementPatternParserRuleCall_2());
+			newCompositeNode(grammarAccess.getElementAccess().getPastRequirementPatternParserRuleCall_2());
 		}
-		this_FutureRequirementPattern_2=ruleFutureRequirementPattern
+		this_PastRequirementPattern_2=rulePastRequirementPattern
 		{
-			$current = $this_FutureRequirementPattern_2.current;
+			$current = $this_PastRequirementPattern_2.current;
 			afterParserOrEnumRuleCall();
 		}
 		    |
 		{
-			newCompositeNode(grammarAccess.getElementAccess().getPastRequirementPatternParserRuleCall_3());
+			newCompositeNode(grammarAccess.getElementAccess().getDerivedExtraInvariantPatternParserRuleCall_3());
 		}
-		this_PastRequirementPattern_3=rulePastRequirementPattern
+		this_DerivedExtraInvariantPattern_3=ruleDerivedExtraInvariantPattern
 		{
-			$current = $this_PastRequirementPattern_3.current;
+			$current = $this_DerivedExtraInvariantPattern_3.current;
 			afterParserOrEnumRuleCall();
 		}
 		    |
 		{
-			newCompositeNode(grammarAccess.getElementAccess().getDerivedExtraInvariantPatternParserRuleCall_4());
+			newCompositeNode(grammarAccess.getElementAccess().getFutureExtraInvariantPatternParserRuleCall_4());
 		}
-		this_DerivedExtraInvariantPattern_4=ruleDerivedExtraInvariantPattern
+		this_FutureExtraInvariantPattern_4=ruleFutureExtraInvariantPattern
 		{
-			$current = $this_DerivedExtraInvariantPattern_4.current;
+			$current = $this_FutureExtraInvariantPattern_4.current;
 			afterParserOrEnumRuleCall();
 		}
 		    |
 		{
-			newCompositeNode(grammarAccess.getElementAccess().getFutureExtraInvariantPatternParserRuleCall_5());
+			newCompositeNode(grammarAccess.getElementAccess().getPastExtraInvariantPatternParserRuleCall_5());
 		}
-		this_FutureExtraInvariantPattern_5=ruleFutureExtraInvariantPattern
+		this_PastExtraInvariantPattern_5=rulePastExtraInvariantPattern
 		{
-			$current = $this_FutureExtraInvariantPattern_5.current;
+			$current = $this_PastExtraInvariantPattern_5.current;
 			afterParserOrEnumRuleCall();
 		}
 		    |
 		{
-			newCompositeNode(grammarAccess.getElementAccess().getPastExtraInvariantPatternParserRuleCall_6());
+			newCompositeNode(grammarAccess.getElementAccess().getRequirementParserRuleCall_6());
 		}
-		this_PastExtraInvariantPattern_6=rulePastExtraInvariantPattern
+		this_Requirement_6=ruleRequirement
 		{
-			$current = $this_PastExtraInvariantPattern_6.current;
-			afterParserOrEnumRuleCall();
-		}
-		    |
-		{
-			newCompositeNode(grammarAccess.getElementAccess().getRequirementParserRuleCall_7());
-		}
-		this_Requirement_7=ruleRequirement
-		{
-			$current = $this_Requirement_7.current;
-			afterParserOrEnumRuleCall();
-		}
-		    |
-		{
-			newCompositeNode(grammarAccess.getElementAccess().getExtraInvariantParserRuleCall_8());
-		}
-		this_ExtraInvariant_8=ruleExtraInvariant
-		{
-			$current = $this_ExtraInvariant_8.current;
+			$current = $this_Requirement_6.current;
 			afterParserOrEnumRuleCall();
 		}
 	)
@@ -572,112 +554,6 @@ ruleDerivedRequirementPattern returns [EObject current=null]
 		{
 			newLeafNode(otherlv_26, grammarAccess.getDerivedRequirementPatternAccess().getSemicolonKeyword_10());
 		}
-	)
-;
-
-// Entry rule entryRuleVarDeclaration
-entryRuleVarDeclaration returns [EObject current=null]:
-	{ newCompositeNode(grammarAccess.getVarDeclarationRule()); }
-	iv_ruleVarDeclaration=ruleVarDeclaration
-	{ $current=$iv_ruleVarDeclaration.current; }
-	EOF;
-
-// Rule VarDeclaration
-ruleVarDeclaration returns [EObject current=null]
-@init {
-	enterRule();
-}
-@after {
-	leaveRule();
-}:
-	(
-		otherlv_0='var'
-		{
-			newLeafNode(otherlv_0, grammarAccess.getVarDeclarationAccess().getVarKeyword_0());
-		}
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getVarDeclarationAccess().getVarsProgramVariableParserRuleCall_1_0());
-				}
-				lv_vars_1_0=ruleProgramVariable
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getVarDeclarationRule());
-					}
-					add(
-						$current,
-						"vars",
-						lv_vars_1_0,
-						"su.nsk.iae.rpl.RPL.ProgramVariable");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-		(
-			otherlv_2=','
-			{
-				newLeafNode(otherlv_2, grammarAccess.getVarDeclarationAccess().getCommaKeyword_2_0());
-			}
-			(
-				(
-					{
-						newCompositeNode(grammarAccess.getVarDeclarationAccess().getVarsProgramVariableParserRuleCall_2_1_0());
-					}
-					lv_vars_3_0=ruleProgramVariable
-					{
-						if ($current==null) {
-							$current = createModelElementForParent(grammarAccess.getVarDeclarationRule());
-						}
-						add(
-							$current,
-							"vars",
-							lv_vars_3_0,
-							"su.nsk.iae.rpl.RPL.ProgramVariable");
-						afterParserOrEnumRuleCall();
-					}
-				)
-			)
-		)*
-		otherlv_4=';'
-		{
-			newLeafNode(otherlv_4, grammarAccess.getVarDeclarationAccess().getSemicolonKeyword_3());
-		}
-	)
-;
-
-// Entry rule entryRuleProgramVariable
-entryRuleProgramVariable returns [EObject current=null]:
-	{ newCompositeNode(grammarAccess.getProgramVariableRule()); }
-	iv_ruleProgramVariable=ruleProgramVariable
-	{ $current=$iv_ruleProgramVariable.current; }
-	EOF;
-
-// Rule ProgramVariable
-ruleProgramVariable returns [EObject current=null]
-@init {
-	enterRule();
-}
-@after {
-	leaveRule();
-}:
-	(
-		(
-			lv_name_0_0=RULE_ID
-			{
-				newLeafNode(lv_name_0_0, grammarAccess.getProgramVariableAccess().getNameIDTerminalRuleCall_0());
-			}
-			{
-				if ($current==null) {
-					$current = createModelElement(grammarAccess.getProgramVariableRule());
-				}
-				setWithLastConsumed(
-					$current,
-					"name",
-					lv_name_0_0,
-					"su.nsk.iae.rpl.RPL.ID");
-			}
-		)
 	)
 ;
 
@@ -2108,17 +1984,17 @@ ruleFutureRequirementPattern returns [EObject current=null]
 		(
 			(
 				{
-					newCompositeNode(grammarAccess.getFutureRequirementPatternAccess().getLessasFutureLemmasParserRuleCall_9_0());
+					newCompositeNode(grammarAccess.getFutureRequirementPatternAccess().getLemmasFutureLemmasParserRuleCall_9_0());
 				}
-				lv_lessas_17_0=ruleFutureLemmas
+				lv_lemmas_17_0=ruleFutureLemmas
 				{
 					if ($current==null) {
 						$current = createModelElementForParent(grammarAccess.getFutureRequirementPatternRule());
 					}
 					set(
 						$current,
-						"lessas",
-						lv_lessas_17_0,
+						"lemmas",
+						lv_lemmas_17_0,
 						"su.nsk.iae.rpl.RPL.FutureLemmas");
 					afterParserOrEnumRuleCall();
 				}
@@ -3104,44 +2980,6 @@ ruleDerivedExtraInvariantPattern returns [EObject current=null]
 	)
 ;
 
-// Entry rule entryRuleDir
-entryRuleDir returns [String current=null]:
-	{ newCompositeNode(grammarAccess.getDirRule()); }
-	iv_ruleDir=ruleDir
-	{ $current=$iv_ruleDir.current.getText(); }
-	EOF;
-
-// Rule Dir
-ruleDir returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()]
-@init {
-	enterRule();
-}
-@after {
-	leaveRule();
-}:
-	(
-		this_ID_0=RULE_ID
-		{
-			$current.merge(this_ID_0);
-		}
-		{
-			newLeafNode(this_ID_0, grammarAccess.getDirAccess().getIDTerminalRuleCall_0());
-		}
-		    |
-		kw='.'
-		{
-			$current.merge(kw);
-			newLeafNode(kw, grammarAccess.getDirAccess().getFullStopKeyword_1());
-		}
-		    |
-		kw='..'
-		{
-			$current.merge(kw);
-			newLeafNode(kw, grammarAccess.getDirAccess().getFullStopFullStopKeyword_2());
-		}
-	)
-;
-
 // Entry rule entryRuleTerm
 entryRuleTerm returns [EObject current=null]:
 	{ newCompositeNode(grammarAccess.getTermRule()); }
@@ -3781,7 +3619,7 @@ rulePrimaryTerm returns [EObject current=null]
 				}
 				otherlv_1=RULE_ID
 				{
-					newLeafNode(otherlv_1, grammarAccess.getPrimaryTermAccess().getVariableVariableCrossReference_1_0());
+					newLeafNode(otherlv_1, grammarAccess.getPrimaryTermAccess().getVariableConstantParameterCrossReference_1_0());
 				}
 			)
 		)
@@ -4333,86 +4171,25 @@ ruleRequirement returns [EObject current=null]
 		}
 		(
 			(
+				lv_extraInv_5_0=RULE_ID
+				{
+					newLeafNode(lv_extraInv_5_0, grammarAccess.getRequirementAccess().getExtraInvIDTerminalRuleCall_5_0());
+				}
 				{
 					if ($current==null) {
 						$current = createModelElement(grammarAccess.getRequirementRule());
 					}
-				}
-				otherlv_5=RULE_ID
-				{
-					newLeafNode(otherlv_5, grammarAccess.getRequirementAccess().getExtraInvExtraInvariantCrossReference_5_0());
+					setWithLastConsumed(
+						$current,
+						"extraInv",
+						lv_extraInv_5_0,
+						"su.nsk.iae.rpl.RPL.ID");
 				}
 			)
 		)
 		otherlv_6=';'
 		{
 			newLeafNode(otherlv_6, grammarAccess.getRequirementAccess().getSemicolonKeyword_6());
-		}
-	)
-;
-
-// Entry rule entryRuleExtraInvariant
-entryRuleExtraInvariant returns [EObject current=null]:
-	{ newCompositeNode(grammarAccess.getExtraInvariantRule()); }
-	iv_ruleExtraInvariant=ruleExtraInvariant
-	{ $current=$iv_ruleExtraInvariant.current; }
-	EOF;
-
-// Rule ExtraInvariant
-ruleExtraInvariant returns [EObject current=null]
-@init {
-	enterRule();
-}
-@after {
-	leaveRule();
-}:
-	(
-		otherlv_0='extra'
-		{
-			newLeafNode(otherlv_0, grammarAccess.getExtraInvariantAccess().getExtraKeyword_0());
-		}
-		otherlv_1='invariant'
-		{
-			newLeafNode(otherlv_1, grammarAccess.getExtraInvariantAccess().getInvariantKeyword_1());
-		}
-		(
-			(
-				lv_name_2_0=RULE_ID
-				{
-					newLeafNode(lv_name_2_0, grammarAccess.getExtraInvariantAccess().getNameIDTerminalRuleCall_2_0());
-				}
-				{
-					if ($current==null) {
-						$current = createModelElement(grammarAccess.getExtraInvariantRule());
-					}
-					setWithLastConsumed(
-						$current,
-						"name",
-						lv_name_2_0,
-						"su.nsk.iae.rpl.RPL.ID");
-				}
-			)
-		)
-		otherlv_3=':'
-		{
-			newLeafNode(otherlv_3, grammarAccess.getExtraInvariantAccess().getColonKeyword_3());
-		}
-		(
-			(
-				{
-					if ($current==null) {
-						$current = createModelElement(grammarAccess.getExtraInvariantRule());
-					}
-				}
-				otherlv_4=RULE_ID
-				{
-					newLeafNode(otherlv_4, grammarAccess.getExtraInvariantAccess().getPatternDerivedExtraInvariantPatternCrossReference_4_0());
-				}
-			)
-		)
-		otherlv_5=';'
-		{
-			newLeafNode(otherlv_5, grammarAccess.getExtraInvariantAccess().getSemicolonKeyword_5());
 		}
 	)
 ;
@@ -4814,6 +4591,40 @@ rulePastLemmas returns [EObject current=null]
 							getUnorderedGroupHelper().returnFromSelection(grammarAccess.getPastLemmasAccess().getUnorderedGroup_1_2());
 						}
 					)
+				)|
+				(
+					{getUnorderedGroupHelper().canSelect(grammarAccess.getPastLemmasAccess().getUnorderedGroup_1_2(), 4)}?=>(
+						{
+							getUnorderedGroupHelper().select(grammarAccess.getPastLemmasAccess().getUnorderedGroup_1_2(), 4);
+						}
+									({true}?=>(otherlv_12='LS9'
+									{
+										newLeafNode(otherlv_12, grammarAccess.getPastLemmasAccess().getLS9Keyword_1_2_4_0());
+									}
+									(
+										(
+											{
+												newCompositeNode(grammarAccess.getPastLemmasAccess().getL9LemmaParserRuleCall_1_2_4_1_0());
+											}
+											lv_L9_13_0=ruleLemma
+											{
+												if ($current==null) {
+													$current = createModelElementForParent(grammarAccess.getPastLemmasRule());
+												}
+												set(
+													$current,
+													"L9",
+													lv_L9_13_0,
+													"su.nsk.iae.rpl.RPL.Lemma");
+												afterParserOrEnumRuleCall();
+											}
+										)
+									)
+									))
+						{ 
+							getUnorderedGroupHelper().returnFromSelection(grammarAccess.getPastLemmasAccess().getUnorderedGroup_1_2());
+						}
+					)
 				)
 						)*
 					)
@@ -4822,9 +4633,9 @@ rulePastLemmas returns [EObject current=null]
 					  getUnorderedGroupHelper().leave(grammarAccess.getPastLemmasAccess().getUnorderedGroup_1_2());
 					}
 			)
-			otherlv_12='}'
+			otherlv_14='}'
 			{
-				newLeafNode(otherlv_12, grammarAccess.getPastLemmasAccess().getRightCurlyBracketKeyword_1_3());
+				newLeafNode(otherlv_14, grammarAccess.getPastLemmasAccess().getRightCurlyBracketKeyword_1_3());
 			}
 		)
 	)
@@ -5625,36 +5436,16 @@ rulePrimaryLemmaPremiseFormula returns [EObject current=null]
 		)
 		    |
 		(
-			(
-				{
-					newCompositeNode(grammarAccess.getPrimaryLemmaPremiseFormulaAccess().getInstPastExtraInvariantPatternInstanceParserRuleCall_2_0());
-				}
-				lv_inst_2_0=rulePastExtraInvariantPatternInstance
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getPrimaryLemmaPremiseFormulaRule());
-					}
-					set(
-						$current,
-						"inst",
-						lv_inst_2_0,
-						"su.nsk.iae.rpl.RPL.PastExtraInvariantPatternInstance");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-		    |
-		(
-			otherlv_3='('
+			otherlv_2='('
 			{
-				newLeafNode(otherlv_3, grammarAccess.getPrimaryLemmaPremiseFormulaAccess().getLeftParenthesisKeyword_3_0());
+				newLeafNode(otherlv_2, grammarAccess.getPrimaryLemmaPremiseFormulaAccess().getLeftParenthesisKeyword_2_0());
 			}
 			(
 				(
 					{
-						newCompositeNode(grammarAccess.getPrimaryLemmaPremiseFormulaAccess().getNestedFormulaLemmaPremiseFormulaParserRuleCall_3_1_0());
+						newCompositeNode(grammarAccess.getPrimaryLemmaPremiseFormulaAccess().getNestedFormulaLemmaPremiseFormulaParserRuleCall_2_1_0());
 					}
-					lv_nestedFormula_4_0=ruleLemmaPremiseFormula
+					lv_nestedFormula_3_0=ruleLemmaPremiseFormula
 					{
 						if ($current==null) {
 							$current = createModelElementForParent(grammarAccess.getPrimaryLemmaPremiseFormulaRule());
@@ -5662,15 +5453,15 @@ rulePrimaryLemmaPremiseFormula returns [EObject current=null]
 						set(
 							$current,
 							"nestedFormula",
-							lv_nestedFormula_4_0,
+							lv_nestedFormula_3_0,
 							"su.nsk.iae.rpl.RPL.LemmaPremiseFormula");
 						afterParserOrEnumRuleCall();
 					}
 				)
 			)
-			otherlv_5=')'
+			otherlv_4=')'
 			{
-				newLeafNode(otherlv_5, grammarAccess.getPrimaryLemmaPremiseFormulaAccess().getRightParenthesisKeyword_3_2());
+				newLeafNode(otherlv_4, grammarAccess.getPrimaryLemmaPremiseFormulaAccess().getRightParenthesisKeyword_2_2());
 			}
 		)
 	)
@@ -5830,232 +5621,6 @@ ruleAlwaysImplicationParameterValue returns [EObject current=null]
 				}
 			)
 		)
-	)
-;
-
-// Entry rule entryRulePastExtraInvariantPatternInstance
-entryRulePastExtraInvariantPatternInstance returns [EObject current=null]:
-	{ newCompositeNode(grammarAccess.getPastExtraInvariantPatternInstanceRule()); }
-	iv_rulePastExtraInvariantPatternInstance=rulePastExtraInvariantPatternInstance
-	{ $current=$iv_rulePastExtraInvariantPatternInstance.current; }
-	EOF;
-
-// Rule PastExtraInvariantPatternInstance
-rulePastExtraInvariantPatternInstance returns [EObject current=null]
-@init {
-	enterRule();
-}
-@after {
-	leaveRule();
-}:
-	(
-		(
-			(
-				{
-					if ($current==null) {
-						$current = createModelElement(grammarAccess.getPastExtraInvariantPatternInstanceRule());
-					}
-				}
-				otherlv_0=RULE_ID
-				{
-					newLeafNode(otherlv_0, grammarAccess.getPastExtraInvariantPatternInstanceAccess().getPatternPastExtraInvariantPatternCrossReference_0_0());
-				}
-			)
-		)
-		otherlv_1='('
-		{
-			newLeafNode(otherlv_1, grammarAccess.getPastExtraInvariantPatternInstanceAccess().getLeftParenthesisKeyword_1());
-		}
-		(
-			otherlv_2='const'
-			{
-				newLeafNode(otherlv_2, grammarAccess.getPastExtraInvariantPatternInstanceAccess().getConstKeyword_2_0());
-			}
-			otherlv_3=':'
-			{
-				newLeafNode(otherlv_3, grammarAccess.getPastExtraInvariantPatternInstanceAccess().getColonKeyword_2_1());
-			}
-			(
-				(
-					{
-						newCompositeNode(grammarAccess.getPastExtraInvariantPatternInstanceAccess().getCParamsConstantParameterParserRuleCall_2_2_0());
-					}
-					lv_cParams_4_0=ruleConstantParameter
-					{
-						if ($current==null) {
-							$current = createModelElementForParent(grammarAccess.getPastExtraInvariantPatternInstanceRule());
-						}
-						add(
-							$current,
-							"cParams",
-							lv_cParams_4_0,
-							"su.nsk.iae.rpl.RPL.ConstantParameter");
-						afterParserOrEnumRuleCall();
-					}
-				)
-			)
-			(
-				otherlv_5=','
-				{
-					newLeafNode(otherlv_5, grammarAccess.getPastExtraInvariantPatternInstanceAccess().getCommaKeyword_2_3_0());
-				}
-				(
-					(
-						{
-							newCompositeNode(grammarAccess.getPastExtraInvariantPatternInstanceAccess().getCParamsConstantParameterParserRuleCall_2_3_1_0());
-						}
-						lv_cParams_6_0=ruleConstantParameter
-						{
-							if ($current==null) {
-								$current = createModelElementForParent(grammarAccess.getPastExtraInvariantPatternInstanceRule());
-							}
-							add(
-								$current,
-								"cParams",
-								lv_cParams_6_0,
-								"su.nsk.iae.rpl.RPL.ConstantParameter");
-							afterParserOrEnumRuleCall();
-						}
-					)
-				)
-			)*
-		)?
-		(
-			otherlv_7='fun'
-			{
-				newLeafNode(otherlv_7, grammarAccess.getPastExtraInvariantPatternInstanceAccess().getFunKeyword_3_0());
-			}
-			otherlv_8=':'
-			{
-				newLeafNode(otherlv_8, grammarAccess.getPastExtraInvariantPatternInstanceAccess().getColonKeyword_3_1());
-			}
-			(
-				(
-					{
-						newCompositeNode(grammarAccess.getPastExtraInvariantPatternInstanceAccess().getFnParamsFunctionalParameterParserRuleCall_3_2_0());
-					}
-					lv_fnParams_9_0=ruleFunctionalParameter
-					{
-						if ($current==null) {
-							$current = createModelElementForParent(grammarAccess.getPastExtraInvariantPatternInstanceRule());
-						}
-						add(
-							$current,
-							"fnParams",
-							lv_fnParams_9_0,
-							"su.nsk.iae.rpl.RPL.FunctionalParameter");
-						afterParserOrEnumRuleCall();
-					}
-				)
-			)
-			(
-				otherlv_10=','
-				{
-					newLeafNode(otherlv_10, grammarAccess.getPastExtraInvariantPatternInstanceAccess().getCommaKeyword_3_3_0());
-				}
-				(
-					(
-						{
-							newCompositeNode(grammarAccess.getPastExtraInvariantPatternInstanceAccess().getFnParamsFunctionalParameterParserRuleCall_3_3_1_0());
-						}
-						lv_fnParams_11_0=ruleFunctionalParameter
-						{
-							if ($current==null) {
-								$current = createModelElementForParent(grammarAccess.getPastExtraInvariantPatternInstanceRule());
-							}
-							add(
-								$current,
-								"fnParams",
-								lv_fnParams_11_0,
-								"su.nsk.iae.rpl.RPL.FunctionalParameter");
-							afterParserOrEnumRuleCall();
-						}
-					)
-				)
-			)*
-		)?
-		(
-			otherlv_12='formulas'
-			{
-				newLeafNode(otherlv_12, grammarAccess.getPastExtraInvariantPatternInstanceAccess().getFormulasKeyword_4_0());
-			}
-			otherlv_13=':'
-			{
-				newLeafNode(otherlv_13, grammarAccess.getPastExtraInvariantPatternInstanceAccess().getColonKeyword_4_1());
-			}
-			(
-				(
-					{
-						newCompositeNode(grammarAccess.getPastExtraInvariantPatternInstanceAccess().getFmParamsRegularFormulaParameterParserRuleCall_4_2_0());
-					}
-					lv_fmParams_14_0=ruleRegularFormulaParameter
-					{
-						if ($current==null) {
-							$current = createModelElementForParent(grammarAccess.getPastExtraInvariantPatternInstanceRule());
-						}
-						add(
-							$current,
-							"fmParams",
-							lv_fmParams_14_0,
-							"su.nsk.iae.rpl.RPL.RegularFormulaParameter");
-						afterParserOrEnumRuleCall();
-					}
-				)
-			)
-			(
-				otherlv_15=','
-				{
-					newLeafNode(otherlv_15, grammarAccess.getPastExtraInvariantPatternInstanceAccess().getCommaKeyword_4_3_0());
-				}
-				(
-					(
-						{
-							newCompositeNode(grammarAccess.getPastExtraInvariantPatternInstanceAccess().getFmParamsRegularFormulaParameterParserRuleCall_4_3_1_0());
-						}
-						lv_fmParams_16_0=ruleRegularFormulaParameter
-						{
-							if ($current==null) {
-								$current = createModelElementForParent(grammarAccess.getPastExtraInvariantPatternInstanceRule());
-							}
-							add(
-								$current,
-								"fmParams",
-								lv_fmParams_16_0,
-								"su.nsk.iae.rpl.RPL.RegularFormulaParameter");
-							afterParserOrEnumRuleCall();
-						}
-					)
-				)
-			)*
-		)?
-		(
-			otherlv_17='current'
-			{
-				newLeafNode(otherlv_17, grammarAccess.getPastExtraInvariantPatternInstanceAccess().getCurrentKeyword_5_0());
-			}
-			    |
-			otherlv_18='final'
-			{
-				newLeafNode(otherlv_18, grammarAccess.getPastExtraInvariantPatternInstanceAccess().getFinalKeyword_5_1());
-			}
-		)
-		(
-			(
-				{
-					if ($current==null) {
-						$current = createModelElement(grammarAccess.getPastExtraInvariantPatternInstanceRule());
-					}
-				}
-				otherlv_19=RULE_ID
-				{
-					newLeafNode(otherlv_19, grammarAccess.getPastExtraInvariantPatternInstanceAccess().getStateUpdateStateVariableCrossReference_6_0());
-				}
-			)
-		)
-		otherlv_20=')'
-		{
-			newLeafNode(otherlv_20, grammarAccess.getPastExtraInvariantPatternInstanceAccess().getRightParenthesisKeyword_7());
-		}
 	)
 ;
 

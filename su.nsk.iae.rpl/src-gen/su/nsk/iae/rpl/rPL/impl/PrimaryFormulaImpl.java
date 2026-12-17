@@ -62,13 +62,13 @@ public class PrimaryFormulaImpl extends ConjunctionFormulaImpl implements Primar
   {
     super();
   }
-
+  
   @Override
-public <T> T generateFormula(OuterFormulaGenerator<T> generator) {
-	return generator.generateFormula(this);
-}
+  public <T> T generateFormula(OuterFormulaGenerator<T> generator) {
+  	return generator.generateFormula(this);
+  }
 
-/**
+  /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated

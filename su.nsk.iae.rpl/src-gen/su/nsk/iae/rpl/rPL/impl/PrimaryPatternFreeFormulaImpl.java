@@ -63,11 +63,15 @@ public class PrimaryPatternFreeFormulaImpl extends ConjunctionPatternFreeFormula
   {
     super();
   }
+  
+  
 
   @Override
 public PatternFreeInnerFormula generateFormula(InnerFormulaGenerator<?> generator) {
-	return generator.generatePatternFreeFormula(this);
+	  return generator.generatePatternFreeFormula(this);
 }
+
+
 
 /**
    * <!-- begin-user-doc -->

@@ -102,64 +102,21 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 	public class ElementElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "su.nsk.iae.rpl.RPL.Element");
 		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
-		private final RuleCall cVarDeclarationParserRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
-		private final RuleCall cDerivedRequirementPatternParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
-		private final RuleCall cFutureRequirementPatternParserRuleCall_2 = (RuleCall)cAlternatives.eContents().get(2);
-		private final RuleCall cPastRequirementPatternParserRuleCall_3 = (RuleCall)cAlternatives.eContents().get(3);
-		private final RuleCall cDerivedExtraInvariantPatternParserRuleCall_4 = (RuleCall)cAlternatives.eContents().get(4);
-		private final RuleCall cFutureExtraInvariantPatternParserRuleCall_5 = (RuleCall)cAlternatives.eContents().get(5);
-		private final RuleCall cPastExtraInvariantPatternParserRuleCall_6 = (RuleCall)cAlternatives.eContents().get(6);
-		private final RuleCall cRequirementParserRuleCall_7 = (RuleCall)cAlternatives.eContents().get(7);
-		private final RuleCall cExtraInvariantParserRuleCall_8 = (RuleCall)cAlternatives.eContents().get(8);
-		
-		//Element:
-		//    VarDeclaration | DerivedRequirementPattern | FutureRequirementPattern | PastRequirementPattern |
-		//    DerivedExtraInvariantPattern | FutureExtraInvariantPattern | PastExtraInvariantPattern | Requirement | ExtraInvariant;
-		@Override public ParserRule getRule() { return rule; }
-		
-		//VarDeclaration | DerivedRequirementPattern | FutureRequirementPattern | PastRequirementPattern |
-		//DerivedExtraInvariantPattern | FutureExtraInvariantPattern | PastExtraInvariantPattern | Requirement | ExtraInvariant
-		public Alternatives getAlternatives() { return cAlternatives; }
-		
-		//VarDeclaration
-		public RuleCall getVarDeclarationParserRuleCall_0() { return cVarDeclarationParserRuleCall_0; }
-		
-		//DerivedRequirementPattern
-		public RuleCall getDerivedRequirementPatternParserRuleCall_1() { return cDerivedRequirementPatternParserRuleCall_1; }
-		
-		//FutureRequirementPattern
-		public RuleCall getFutureRequirementPatternParserRuleCall_2() { return cFutureRequirementPatternParserRuleCall_2; }
-		
-		//PastRequirementPattern
-		public RuleCall getPastRequirementPatternParserRuleCall_3() { return cPastRequirementPatternParserRuleCall_3; }
-		
-		//DerivedExtraInvariantPattern
-		public RuleCall getDerivedExtraInvariantPatternParserRuleCall_4() { return cDerivedExtraInvariantPatternParserRuleCall_4; }
-		
-		//FutureExtraInvariantPattern
-		public RuleCall getFutureExtraInvariantPatternParserRuleCall_5() { return cFutureExtraInvariantPatternParserRuleCall_5; }
-		
-		//PastExtraInvariantPattern
-		public RuleCall getPastExtraInvariantPatternParserRuleCall_6() { return cPastExtraInvariantPatternParserRuleCall_6; }
-		
-		//Requirement
-		public RuleCall getRequirementParserRuleCall_7() { return cRequirementParserRuleCall_7; }
-		
-		//ExtraInvariant
-		public RuleCall getExtraInvariantParserRuleCall_8() { return cExtraInvariantParserRuleCall_8; }
-	}
-	public class BasicRequirementPatternElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "su.nsk.iae.rpl.RPL.BasicRequirementPattern");
-		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
 		private final RuleCall cDerivedRequirementPatternParserRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
 		private final RuleCall cFutureRequirementPatternParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
 		private final RuleCall cPastRequirementPatternParserRuleCall_2 = (RuleCall)cAlternatives.eContents().get(2);
+		private final RuleCall cDerivedExtraInvariantPatternParserRuleCall_3 = (RuleCall)cAlternatives.eContents().get(3);
+		private final RuleCall cFutureExtraInvariantPatternParserRuleCall_4 = (RuleCall)cAlternatives.eContents().get(4);
+		private final RuleCall cPastExtraInvariantPatternParserRuleCall_5 = (RuleCall)cAlternatives.eContents().get(5);
+		private final RuleCall cRequirementParserRuleCall_6 = (RuleCall)cAlternatives.eContents().get(6);
 		
-		//BasicRequirementPattern:
-		//    DerivedRequirementPattern | FutureRequirementPattern | PastRequirementPattern;
+		//Element:
+		//    DerivedRequirementPattern | FutureRequirementPattern | PastRequirementPattern |
+		//    DerivedExtraInvariantPattern | FutureExtraInvariantPattern | PastExtraInvariantPattern | Requirement;
 		@Override public ParserRule getRule() { return rule; }
 		
-		//DerivedRequirementPattern | FutureRequirementPattern | PastRequirementPattern
+		//DerivedRequirementPattern | FutureRequirementPattern | PastRequirementPattern |
+		//DerivedExtraInvariantPattern | FutureExtraInvariantPattern | PastExtraInvariantPattern | Requirement
 		public Alternatives getAlternatives() { return cAlternatives; }
 		
 		//DerivedRequirementPattern
@@ -170,6 +127,37 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 		
 		//PastRequirementPattern
 		public RuleCall getPastRequirementPatternParserRuleCall_2() { return cPastRequirementPatternParserRuleCall_2; }
+		
+		//DerivedExtraInvariantPattern
+		public RuleCall getDerivedExtraInvariantPatternParserRuleCall_3() { return cDerivedExtraInvariantPatternParserRuleCall_3; }
+		
+		//FutureExtraInvariantPattern
+		public RuleCall getFutureExtraInvariantPatternParserRuleCall_4() { return cFutureExtraInvariantPatternParserRuleCall_4; }
+		
+		//PastExtraInvariantPattern
+		public RuleCall getPastExtraInvariantPatternParserRuleCall_5() { return cPastExtraInvariantPatternParserRuleCall_5; }
+		
+		//Requirement
+		public RuleCall getRequirementParserRuleCall_6() { return cRequirementParserRuleCall_6; }
+	}
+	public class BasicRequirementPatternElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "su.nsk.iae.rpl.RPL.BasicRequirementPattern");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final RuleCall cFutureRequirementPatternParserRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
+		private final RuleCall cPastRequirementPatternParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
+		
+		//BasicRequirementPattern:
+		//    FutureRequirementPattern | PastRequirementPattern;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//FutureRequirementPattern | PastRequirementPattern
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//FutureRequirementPattern
+		public RuleCall getFutureRequirementPatternParserRuleCall_0() { return cFutureRequirementPatternParserRuleCall_0; }
+		
+		//PastRequirementPattern
+		public RuleCall getPastRequirementPatternParserRuleCall_1() { return cPastRequirementPatternParserRuleCall_1; }
 	}
 	public class DerivedRequirementPatternElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "su.nsk.iae.rpl.RPL.DerivedRequirementPattern");
@@ -380,84 +368,6 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 		
 		//";"
 		public Keyword getSemicolonKeyword_10() { return cSemicolonKeyword_10; }
-	}
-	public class VariableElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "su.nsk.iae.rpl.RPL.Variable");
-		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
-		private final RuleCall cConstantParameterParserRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
-		private final RuleCall cProgramVariableParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
-		
-		//Variable:
-		//    ConstantParameter | ProgramVariable;
-		@Override public ParserRule getRule() { return rule; }
-		
-		//ConstantParameter | ProgramVariable
-		public Alternatives getAlternatives() { return cAlternatives; }
-		
-		//ConstantParameter
-		public RuleCall getConstantParameterParserRuleCall_0() { return cConstantParameterParserRuleCall_0; }
-		
-		//ProgramVariable
-		public RuleCall getProgramVariableParserRuleCall_1() { return cProgramVariableParserRuleCall_1; }
-	}
-	public class VarDeclarationElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "su.nsk.iae.rpl.RPL.VarDeclaration");
-		private final Group cGroup = (Group)rule.eContents().get(1);
-		private final Keyword cVarKeyword_0 = (Keyword)cGroup.eContents().get(0);
-		private final Assignment cVarsAssignment_1 = (Assignment)cGroup.eContents().get(1);
-		private final RuleCall cVarsProgramVariableParserRuleCall_1_0 = (RuleCall)cVarsAssignment_1.eContents().get(0);
-		private final Group cGroup_2 = (Group)cGroup.eContents().get(2);
-		private final Keyword cCommaKeyword_2_0 = (Keyword)cGroup_2.eContents().get(0);
-		private final Assignment cVarsAssignment_2_1 = (Assignment)cGroup_2.eContents().get(1);
-		private final RuleCall cVarsProgramVariableParserRuleCall_2_1_0 = (RuleCall)cVarsAssignment_2_1.eContents().get(0);
-		private final Keyword cSemicolonKeyword_3 = (Keyword)cGroup.eContents().get(3);
-		
-		///* ======================= Variables ======================= */
-		//VarDeclaration:
-		//    "var" vars+=ProgramVariable ("," vars+=ProgramVariable)* ";";
-		@Override public ParserRule getRule() { return rule; }
-		
-		//"var" vars+=ProgramVariable ("," vars+=ProgramVariable)* ";"
-		public Group getGroup() { return cGroup; }
-		
-		//"var"
-		public Keyword getVarKeyword_0() { return cVarKeyword_0; }
-		
-		//vars+=ProgramVariable
-		public Assignment getVarsAssignment_1() { return cVarsAssignment_1; }
-		
-		//ProgramVariable
-		public RuleCall getVarsProgramVariableParserRuleCall_1_0() { return cVarsProgramVariableParserRuleCall_1_0; }
-		
-		//("," vars+=ProgramVariable)*
-		public Group getGroup_2() { return cGroup_2; }
-		
-		//","
-		public Keyword getCommaKeyword_2_0() { return cCommaKeyword_2_0; }
-		
-		//vars+=ProgramVariable
-		public Assignment getVarsAssignment_2_1() { return cVarsAssignment_2_1; }
-		
-		//ProgramVariable
-		public RuleCall getVarsProgramVariableParserRuleCall_2_1_0() { return cVarsProgramVariableParserRuleCall_2_1_0; }
-		
-		//";"
-		public Keyword getSemicolonKeyword_3() { return cSemicolonKeyword_3; }
-	}
-	public class ProgramVariableElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "su.nsk.iae.rpl.RPL.ProgramVariable");
-		private final Assignment cNameAssignment = (Assignment)rule.eContents().get(1);
-		private final RuleCall cNameIDTerminalRuleCall_0 = (RuleCall)cNameAssignment.eContents().get(0);
-		
-		//ProgramVariable:
-		//    name=ID;
-		@Override public ParserRule getRule() { return rule; }
-		
-		//name=ID
-		public Assignment getNameAssignment() { return cNameAssignment; }
-		
-		//ID
-		public RuleCall getNameIDTerminalRuleCall_0() { return cNameIDTerminalRuleCall_0; }
 	}
 	public class UpdateStateVariableElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "su.nsk.iae.rpl.RPL.UpdateStateVariable");
@@ -1343,8 +1253,8 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 		private final Assignment cExtraInvPatternAssignment_8 = (Assignment)cGroup.eContents().get(8);
 		private final CrossReference cExtraInvPatternFutureExtraInvariantPatternCrossReference_8_0 = (CrossReference)cExtraInvPatternAssignment_8.eContents().get(0);
 		private final RuleCall cExtraInvPatternFutureExtraInvariantPatternIDTerminalRuleCall_8_0_1 = (RuleCall)cExtraInvPatternFutureExtraInvariantPatternCrossReference_8_0.eContents().get(1);
-		private final Assignment cLessasAssignment_9 = (Assignment)cGroup.eContents().get(9);
-		private final RuleCall cLessasFutureLemmasParserRuleCall_9_0 = (RuleCall)cLessasAssignment_9.eContents().get(0);
+		private final Assignment cLemmasAssignment_9 = (Assignment)cGroup.eContents().get(9);
+		private final RuleCall cLemmasFutureLemmasParserRuleCall_9_0 = (RuleCall)cLemmasAssignment_9.eContents().get(0);
 		private final Keyword cSemicolonKeyword_10 = (Keyword)cGroup.eContents().get(10);
 		
 		///* ======================= Pattern declarations ======================= */
@@ -1353,14 +1263,14 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 		//    ("const" ":" cParams+=ConstantParameter (","cParams+=ConstantParameter)*)?
 		//    ("formulas" ":" fmParams+=RegularFormulaParameter ("," fmParams+=RegularFormulaParameter)*)?
 		//     ")"
-		//     "with" extraInvPattern=[FutureExtraInvariantPattern] (lessas=FutureLemmas)? ";";
+		//     "with" extraInvPattern=[FutureExtraInvariantPattern] (lemmas=FutureLemmas)? ";";
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'futurereq' 'pattern' name=ID '('
 		//("const" ":" cParams+=ConstantParameter (","cParams+=ConstantParameter)*)?
 		//("formulas" ":" fmParams+=RegularFormulaParameter ("," fmParams+=RegularFormulaParameter)*)?
 		// ")"
-		// "with" extraInvPattern=[FutureExtraInvariantPattern] (lessas=FutureLemmas)? ";"
+		// "with" extraInvPattern=[FutureExtraInvariantPattern] (lemmas=FutureLemmas)? ";"
 		public Group getGroup() { return cGroup; }
 		
 		//'futurereq'
@@ -1447,11 +1357,11 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 		//ID
 		public RuleCall getExtraInvPatternFutureExtraInvariantPatternIDTerminalRuleCall_8_0_1() { return cExtraInvPatternFutureExtraInvariantPatternIDTerminalRuleCall_8_0_1; }
 		
-		//(lessas=FutureLemmas)?
-		public Assignment getLessasAssignment_9() { return cLessasAssignment_9; }
+		//(lemmas=FutureLemmas)?
+		public Assignment getLemmasAssignment_9() { return cLemmasAssignment_9; }
 		
 		//FutureLemmas
-		public RuleCall getLessasFutureLemmasParserRuleCall_9_0() { return cLessasFutureLemmasParserRuleCall_9_0; }
+		public RuleCall getLemmasFutureLemmasParserRuleCall_9_0() { return cLemmasFutureLemmasParserRuleCall_9_0; }
 		
 		//";"
 		public Keyword getSemicolonKeyword_10() { return cSemicolonKeyword_10; }
@@ -2136,60 +2046,6 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 		//";"
 		public Keyword getSemicolonKeyword_10() { return cSemicolonKeyword_10; }
 	}
-	public class FilePathElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "su.nsk.iae.rpl.RPL.FilePath");
-		private final Group cGroup = (Group)rule.eContents().get(1);
-		private final Keyword cSolidusKeyword_0 = (Keyword)cGroup.eContents().get(0);
-		private final Group cGroup_1 = (Group)cGroup.eContents().get(1);
-		private final RuleCall cDirParserRuleCall_1_0 = (RuleCall)cGroup_1.eContents().get(0);
-		private final Keyword cSolidusKeyword_1_1 = (Keyword)cGroup_1.eContents().get(1);
-		private final RuleCall cIDTerminalRuleCall_2 = (RuleCall)cGroup.eContents().get(2);
-		
-		//FilePath:
-		//    '/'? (Dir '/')* ID;
-		@Override public ParserRule getRule() { return rule; }
-		
-		//'/'? (Dir '/')* ID
-		public Group getGroup() { return cGroup; }
-		
-		//'/'?
-		public Keyword getSolidusKeyword_0() { return cSolidusKeyword_0; }
-		
-		//(Dir '/')*
-		public Group getGroup_1() { return cGroup_1; }
-		
-		//Dir
-		public RuleCall getDirParserRuleCall_1_0() { return cDirParserRuleCall_1_0; }
-		
-		//'/'
-		public Keyword getSolidusKeyword_1_1() { return cSolidusKeyword_1_1; }
-		
-		//ID
-		public RuleCall getIDTerminalRuleCall_2() { return cIDTerminalRuleCall_2; }
-	}
-	public class DirElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "su.nsk.iae.rpl.RPL.Dir");
-		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
-		private final RuleCall cIDTerminalRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
-		private final Keyword cFullStopKeyword_1 = (Keyword)cAlternatives.eContents().get(1);
-		private final Keyword cFullStopFullStopKeyword_2 = (Keyword)cAlternatives.eContents().get(2);
-		
-		//Dir:
-		//    ID | "." | "..";
-		@Override public ParserRule getRule() { return rule; }
-		
-		//ID | "." | ".."
-		public Alternatives getAlternatives() { return cAlternatives; }
-		
-		//ID
-		public RuleCall getIDTerminalRuleCall_0() { return cIDTerminalRuleCall_0; }
-		
-		//"."
-		public Keyword getFullStopKeyword_1() { return cFullStopKeyword_1; }
-		
-		//".."
-		public Keyword getFullStopFullStopKeyword_2() { return cFullStopFullStopKeyword_2; }
-	}
 	public class TermElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "su.nsk.iae.rpl.RPL.Term");
 		private final Group cGroup = (Group)rule.eContents().get(1);
@@ -2524,8 +2380,8 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 		private final Assignment cConstAssignment_0 = (Assignment)cAlternatives.eContents().get(0);
 		private final RuleCall cConstConstantParserRuleCall_0_0 = (RuleCall)cConstAssignment_0.eContents().get(0);
 		private final Assignment cVariableAssignment_1 = (Assignment)cAlternatives.eContents().get(1);
-		private final CrossReference cVariableVariableCrossReference_1_0 = (CrossReference)cVariableAssignment_1.eContents().get(0);
-		private final RuleCall cVariableVariableIDTerminalRuleCall_1_0_1 = (RuleCall)cVariableVariableCrossReference_1_0.eContents().get(1);
+		private final CrossReference cVariableConstantParameterCrossReference_1_0 = (CrossReference)cVariableAssignment_1.eContents().get(0);
+		private final RuleCall cVariableConstantParameterIDTerminalRuleCall_1_0_1 = (RuleCall)cVariableConstantParameterCrossReference_1_0.eContents().get(1);
 		private final Assignment cFunAppAssignment_2 = (Assignment)cAlternatives.eContents().get(2);
 		private final RuleCall cFunAppFunApplicationParserRuleCall_2_0 = (RuleCall)cFunAppAssignment_2.eContents().get(0);
 		private final Group cGroup_3 = (Group)cAlternatives.eContents().get(3);
@@ -2535,12 +2391,12 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 		private final Keyword cRightParenthesisKeyword_3_2 = (Keyword)cGroup_3.eContents().get(2);
 		
 		//PrimaryTerm:
-		//    const=Constant |  variable=[Variable] |
+		//    const=Constant |  variable=[ConstantParameter] |
 		//     funApp=FunApplication |
 		//    "(" nestedTerm=Term ")";
 		@Override public ParserRule getRule() { return rule; }
 		
-		//const=Constant |  variable=[Variable] |
+		//const=Constant |  variable=[ConstantParameter] |
 		// funApp=FunApplication |
 		//"(" nestedTerm=Term ")"
 		public Alternatives getAlternatives() { return cAlternatives; }
@@ -2551,14 +2407,14 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 		//Constant
 		public RuleCall getConstConstantParserRuleCall_0_0() { return cConstConstantParserRuleCall_0_0; }
 		
-		//variable=[Variable]
+		//variable=[ConstantParameter]
 		public Assignment getVariableAssignment_1() { return cVariableAssignment_1; }
 		
-		//[Variable]
-		public CrossReference getVariableVariableCrossReference_1_0() { return cVariableVariableCrossReference_1_0; }
+		//[ConstantParameter]
+		public CrossReference getVariableConstantParameterCrossReference_1_0() { return cVariableConstantParameterCrossReference_1_0; }
 		
 		//ID
-		public RuleCall getVariableVariableIDTerminalRuleCall_1_0_1() { return cVariableVariableIDTerminalRuleCall_1_0_1; }
+		public RuleCall getVariableConstantParameterIDTerminalRuleCall_1_0_1() { return cVariableConstantParameterIDTerminalRuleCall_1_0_1; }
 		
 		//funApp=FunApplication
 		public Assignment getFunAppAssignment_2() { return cFunAppAssignment_2; }
@@ -2846,15 +2702,14 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 		private final RuleCall cPatternDerivedRequirementPatternIDTerminalRuleCall_3_0_1 = (RuleCall)cPatternDerivedRequirementPatternCrossReference_3_0.eContents().get(1);
 		private final Keyword cWithKeyword_4 = (Keyword)cGroup.eContents().get(4);
 		private final Assignment cExtraInvAssignment_5 = (Assignment)cGroup.eContents().get(5);
-		private final CrossReference cExtraInvExtraInvariantCrossReference_5_0 = (CrossReference)cExtraInvAssignment_5.eContents().get(0);
-		private final RuleCall cExtraInvExtraInvariantIDTerminalRuleCall_5_0_1 = (RuleCall)cExtraInvExtraInvariantCrossReference_5_0.eContents().get(1);
+		private final RuleCall cExtraInvIDTerminalRuleCall_5_0 = (RuleCall)cExtraInvAssignment_5.eContents().get(0);
 		private final Keyword cSemicolonKeyword_6 = (Keyword)cGroup.eContents().get(6);
 		
 		//Requirement:
-		//    "requirement" name=ID ":" pattern=[DerivedRequirementPattern] "with" extraInv=[ExtraInvariant] ";";
+		//    "requirement" name=ID ":" pattern=[DerivedRequirementPattern] "with" extraInv=ID ";";
 		@Override public ParserRule getRule() { return rule; }
 		
-		//"requirement" name=ID ":" pattern=[DerivedRequirementPattern] "with" extraInv=[ExtraInvariant] ";"
+		//"requirement" name=ID ":" pattern=[DerivedRequirementPattern] "with" extraInv=ID ";"
 		public Group getGroup() { return cGroup; }
 		
 		//"requirement"
@@ -2881,64 +2736,14 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 		//"with"
 		public Keyword getWithKeyword_4() { return cWithKeyword_4; }
 		
-		//extraInv=[ExtraInvariant]
+		//extraInv=ID
 		public Assignment getExtraInvAssignment_5() { return cExtraInvAssignment_5; }
 		
-		//[ExtraInvariant]
-		public CrossReference getExtraInvExtraInvariantCrossReference_5_0() { return cExtraInvExtraInvariantCrossReference_5_0; }
-		
 		//ID
-		public RuleCall getExtraInvExtraInvariantIDTerminalRuleCall_5_0_1() { return cExtraInvExtraInvariantIDTerminalRuleCall_5_0_1; }
+		public RuleCall getExtraInvIDTerminalRuleCall_5_0() { return cExtraInvIDTerminalRuleCall_5_0; }
 		
 		//";"
 		public Keyword getSemicolonKeyword_6() { return cSemicolonKeyword_6; }
-	}
-	public class ExtraInvariantElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "su.nsk.iae.rpl.RPL.ExtraInvariant");
-		private final Group cGroup = (Group)rule.eContents().get(1);
-		private final Keyword cExtraKeyword_0 = (Keyword)cGroup.eContents().get(0);
-		private final Keyword cInvariantKeyword_1 = (Keyword)cGroup.eContents().get(1);
-		private final Assignment cNameAssignment_2 = (Assignment)cGroup.eContents().get(2);
-		private final RuleCall cNameIDTerminalRuleCall_2_0 = (RuleCall)cNameAssignment_2.eContents().get(0);
-		private final Keyword cColonKeyword_3 = (Keyword)cGroup.eContents().get(3);
-		private final Assignment cPatternAssignment_4 = (Assignment)cGroup.eContents().get(4);
-		private final CrossReference cPatternDerivedExtraInvariantPatternCrossReference_4_0 = (CrossReference)cPatternAssignment_4.eContents().get(0);
-		private final RuleCall cPatternDerivedExtraInvariantPatternIDTerminalRuleCall_4_0_1 = (RuleCall)cPatternDerivedExtraInvariantPatternCrossReference_4_0.eContents().get(1);
-		private final Keyword cSemicolonKeyword_5 = (Keyword)cGroup.eContents().get(5);
-		
-		//ExtraInvariant:
-		//    "extra" "invariant" name=ID ":" pattern=[DerivedExtraInvariantPattern] ";";
-		@Override public ParserRule getRule() { return rule; }
-		
-		//"extra" "invariant" name=ID ":" pattern=[DerivedExtraInvariantPattern] ";"
-		public Group getGroup() { return cGroup; }
-		
-		//"extra"
-		public Keyword getExtraKeyword_0() { return cExtraKeyword_0; }
-		
-		//"invariant"
-		public Keyword getInvariantKeyword_1() { return cInvariantKeyword_1; }
-		
-		//name=ID
-		public Assignment getNameAssignment_2() { return cNameAssignment_2; }
-		
-		//ID
-		public RuleCall getNameIDTerminalRuleCall_2_0() { return cNameIDTerminalRuleCall_2_0; }
-		
-		//":"
-		public Keyword getColonKeyword_3() { return cColonKeyword_3; }
-		
-		//pattern=[DerivedExtraInvariantPattern]
-		public Assignment getPatternAssignment_4() { return cPatternAssignment_4; }
-		
-		//[DerivedExtraInvariantPattern]
-		public CrossReference getPatternDerivedExtraInvariantPatternCrossReference_4_0() { return cPatternDerivedExtraInvariantPatternCrossReference_4_0; }
-		
-		//ID
-		public RuleCall getPatternDerivedExtraInvariantPatternIDTerminalRuleCall_4_0_1() { return cPatternDerivedExtraInvariantPatternIDTerminalRuleCall_4_0_1; }
-		
-		//";"
-		public Keyword getSemicolonKeyword_5() { return cSemicolonKeyword_5; }
 	}
 	public class PatternFreeFormulaParameterValueElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "su.nsk.iae.rpl.RPL.PatternFreeFormulaParameterValue");
@@ -3087,19 +2892,23 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 		private final Keyword cLS7Keyword_1_2_3_0 = (Keyword)cGroup_1_2_3.eContents().get(0);
 		private final Assignment cL7Assignment_1_2_3_1 = (Assignment)cGroup_1_2_3.eContents().get(1);
 		private final RuleCall cL7LemmaParserRuleCall_1_2_3_1_0 = (RuleCall)cL7Assignment_1_2_3_1.eContents().get(0);
+		private final Group cGroup_1_2_4 = (Group)cUnorderedGroup_1_2.eContents().get(4);
+		private final Keyword cLS9Keyword_1_2_4_0 = (Keyword)cGroup_1_2_4.eContents().get(0);
+		private final Assignment cL9Assignment_1_2_4_1 = (Assignment)cGroup_1_2_4.eContents().get(1);
+		private final RuleCall cL9LemmaParserRuleCall_1_2_4_1_0 = (RuleCall)cL9Assignment_1_2_4_1.eContents().get(0);
 		private final Keyword cRightCurlyBracketKeyword_1_3 = (Keyword)cGroup_1.eContents().get(3);
 		
 		//PastLemmas:
-		//    {PastLemmas} ("lemmas" "{" (("LS4" L4=Lemma)? & ("LS5" L5=Lemma)? & ("LS6" L6=Lemma)? & ("LS7" L7=Lemma)?) "}");
+		//    {PastLemmas} ("lemmas" "{" (("LS4" L4=Lemma)? & ("LS5" L5=Lemma)? & ("LS6" L6=Lemma)? & ("LS7" L7=Lemma)? & ("LS9" L9=Lemma)?) "}");
 		@Override public ParserRule getRule() { return rule; }
 		
-		//{PastLemmas} ("lemmas" "{" (("LS4" L4=Lemma)? & ("LS5" L5=Lemma)? & ("LS6" L6=Lemma)? & ("LS7" L7=Lemma)?) "}")
+		//{PastLemmas} ("lemmas" "{" (("LS4" L4=Lemma)? & ("LS5" L5=Lemma)? & ("LS6" L6=Lemma)? & ("LS7" L7=Lemma)? & ("LS9" L9=Lemma)?) "}")
 		public Group getGroup() { return cGroup; }
 		
 		//{PastLemmas}
 		public Action getPastLemmasAction_0() { return cPastLemmasAction_0; }
 		
-		//("lemmas" "{" (("LS4" L4=Lemma)? & ("LS5" L5=Lemma)? & ("LS6" L6=Lemma)? & ("LS7" L7=Lemma)?) "}")
+		//("lemmas" "{" (("LS4" L4=Lemma)? & ("LS5" L5=Lemma)? & ("LS6" L6=Lemma)? & ("LS7" L7=Lemma)? & ("LS9" L9=Lemma)?) "}")
 		public Group getGroup_1() { return cGroup_1; }
 		
 		//"lemmas"
@@ -3108,7 +2917,7 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 		//"{"
 		public Keyword getLeftCurlyBracketKeyword_1_1() { return cLeftCurlyBracketKeyword_1_1; }
 		
-		//(("LS4" L4=Lemma)? & ("LS5" L5=Lemma)? & ("LS6" L6=Lemma)? & ("LS7" L7=Lemma)?)
+		//(("LS4" L4=Lemma)? & ("LS5" L5=Lemma)? & ("LS6" L6=Lemma)? & ("LS7" L7=Lemma)? & ("LS9" L9=Lemma)?)
 		public UnorderedGroup getUnorderedGroup_1_2() { return cUnorderedGroup_1_2; }
 		
 		//("LS4" L4=Lemma)?
@@ -3158,6 +2967,18 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 		
 		//Lemma
 		public RuleCall getL7LemmaParserRuleCall_1_2_3_1_0() { return cL7LemmaParserRuleCall_1_2_3_1_0; }
+		
+		//("LS9" L9=Lemma)?
+		public Group getGroup_1_2_4() { return cGroup_1_2_4; }
+		
+		//"LS9"
+		public Keyword getLS9Keyword_1_2_4_0() { return cLS9Keyword_1_2_4_0; }
+		
+		//L9=Lemma
+		public Assignment getL9Assignment_1_2_4_1() { return cL9Assignment_1_2_4_1; }
+		
+		//Lemma
+		public RuleCall getL9LemmaParserRuleCall_1_2_4_1_0() { return cL9LemmaParserRuleCall_1_2_4_1_0; }
 		
 		//"}"
 		public Keyword getRightCurlyBracketKeyword_1_3() { return cRightCurlyBracketKeyword_1_3; }
@@ -3649,19 +3470,17 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 		private final RuleCall cAtomicNegationFormulaParserRuleCall_0_0 = (RuleCall)cAtomicAssignment_0.eContents().get(0);
 		private final Assignment cAlwaysImpAssignment_1 = (Assignment)cAlternatives.eContents().get(1);
 		private final RuleCall cAlwaysImpAlwaysImplicationParserRuleCall_1_0 = (RuleCall)cAlwaysImpAssignment_1.eContents().get(0);
-		private final Assignment cInstAssignment_2 = (Assignment)cAlternatives.eContents().get(2);
-		private final RuleCall cInstPastExtraInvariantPatternInstanceParserRuleCall_2_0 = (RuleCall)cInstAssignment_2.eContents().get(0);
-		private final Group cGroup_3 = (Group)cAlternatives.eContents().get(3);
-		private final Keyword cLeftParenthesisKeyword_3_0 = (Keyword)cGroup_3.eContents().get(0);
-		private final Assignment cNestedFormulaAssignment_3_1 = (Assignment)cGroup_3.eContents().get(1);
-		private final RuleCall cNestedFormulaLemmaPremiseFormulaParserRuleCall_3_1_0 = (RuleCall)cNestedFormulaAssignment_3_1.eContents().get(0);
-		private final Keyword cRightParenthesisKeyword_3_2 = (Keyword)cGroup_3.eContents().get(2);
+		private final Group cGroup_2 = (Group)cAlternatives.eContents().get(2);
+		private final Keyword cLeftParenthesisKeyword_2_0 = (Keyword)cGroup_2.eContents().get(0);
+		private final Assignment cNestedFormulaAssignment_2_1 = (Assignment)cGroup_2.eContents().get(1);
+		private final RuleCall cNestedFormulaLemmaPremiseFormulaParserRuleCall_2_1_0 = (RuleCall)cNestedFormulaAssignment_2_1.eContents().get(0);
+		private final Keyword cRightParenthesisKeyword_2_2 = (Keyword)cGroup_2.eContents().get(2);
 		
 		//PrimaryLemmaPremiseFormula:
-		//    atomic=NegationFormula | alwaysImp=AlwaysImplication | inst=PastExtraInvariantPatternInstance | "(" nestedFormula=LemmaPremiseFormula ")";
+		//    atomic=NegationFormula | alwaysImp=AlwaysImplication | "(" nestedFormula=LemmaPremiseFormula ")";
 		@Override public ParserRule getRule() { return rule; }
 		
-		//atomic=NegationFormula | alwaysImp=AlwaysImplication | inst=PastExtraInvariantPatternInstance | "(" nestedFormula=LemmaPremiseFormula ")"
+		//atomic=NegationFormula | alwaysImp=AlwaysImplication | "(" nestedFormula=LemmaPremiseFormula ")"
 		public Alternatives getAlternatives() { return cAlternatives; }
 		
 		//atomic=NegationFormula
@@ -3676,26 +3495,20 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 		//AlwaysImplication
 		public RuleCall getAlwaysImpAlwaysImplicationParserRuleCall_1_0() { return cAlwaysImpAlwaysImplicationParserRuleCall_1_0; }
 		
-		//inst=PastExtraInvariantPatternInstance
-		public Assignment getInstAssignment_2() { return cInstAssignment_2; }
-		
-		//PastExtraInvariantPatternInstance
-		public RuleCall getInstPastExtraInvariantPatternInstanceParserRuleCall_2_0() { return cInstPastExtraInvariantPatternInstanceParserRuleCall_2_0; }
-		
 		//"(" nestedFormula=LemmaPremiseFormula ")"
-		public Group getGroup_3() { return cGroup_3; }
+		public Group getGroup_2() { return cGroup_2; }
 		
 		//"("
-		public Keyword getLeftParenthesisKeyword_3_0() { return cLeftParenthesisKeyword_3_0; }
+		public Keyword getLeftParenthesisKeyword_2_0() { return cLeftParenthesisKeyword_2_0; }
 		
 		//nestedFormula=LemmaPremiseFormula
-		public Assignment getNestedFormulaAssignment_3_1() { return cNestedFormulaAssignment_3_1; }
+		public Assignment getNestedFormulaAssignment_2_1() { return cNestedFormulaAssignment_2_1; }
 		
 		//LemmaPremiseFormula
-		public RuleCall getNestedFormulaLemmaPremiseFormulaParserRuleCall_3_1_0() { return cNestedFormulaLemmaPremiseFormulaParserRuleCall_3_1_0; }
+		public RuleCall getNestedFormulaLemmaPremiseFormulaParserRuleCall_2_1_0() { return cNestedFormulaLemmaPremiseFormulaParserRuleCall_2_1_0; }
 		
 		//")"
-		public Keyword getRightParenthesisKeyword_3_2() { return cRightParenthesisKeyword_3_2; }
+		public Keyword getRightParenthesisKeyword_2_2() { return cRightParenthesisKeyword_2_2; }
 	}
 	public class AlwaysImplicationElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "su.nsk.iae.rpl.RPL.AlwaysImplication");
@@ -3796,179 +3609,6 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 		
 		//NegationFormula
 		public RuleCall getFormulaNegationFormulaParserRuleCall_1_0() { return cFormulaNegationFormulaParserRuleCall_1_0; }
-	}
-	public class PastExtraInvariantPatternInstanceElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "su.nsk.iae.rpl.RPL.PastExtraInvariantPatternInstance");
-		private final Group cGroup = (Group)rule.eContents().get(1);
-		private final Assignment cPatternAssignment_0 = (Assignment)cGroup.eContents().get(0);
-		private final CrossReference cPatternPastExtraInvariantPatternCrossReference_0_0 = (CrossReference)cPatternAssignment_0.eContents().get(0);
-		private final RuleCall cPatternPastExtraInvariantPatternIDTerminalRuleCall_0_0_1 = (RuleCall)cPatternPastExtraInvariantPatternCrossReference_0_0.eContents().get(1);
-		private final Keyword cLeftParenthesisKeyword_1 = (Keyword)cGroup.eContents().get(1);
-		private final Group cGroup_2 = (Group)cGroup.eContents().get(2);
-		private final Keyword cConstKeyword_2_0 = (Keyword)cGroup_2.eContents().get(0);
-		private final Keyword cColonKeyword_2_1 = (Keyword)cGroup_2.eContents().get(1);
-		private final Assignment cCParamsAssignment_2_2 = (Assignment)cGroup_2.eContents().get(2);
-		private final RuleCall cCParamsConstantParameterParserRuleCall_2_2_0 = (RuleCall)cCParamsAssignment_2_2.eContents().get(0);
-		private final Group cGroup_2_3 = (Group)cGroup_2.eContents().get(3);
-		private final Keyword cCommaKeyword_2_3_0 = (Keyword)cGroup_2_3.eContents().get(0);
-		private final Assignment cCParamsAssignment_2_3_1 = (Assignment)cGroup_2_3.eContents().get(1);
-		private final RuleCall cCParamsConstantParameterParserRuleCall_2_3_1_0 = (RuleCall)cCParamsAssignment_2_3_1.eContents().get(0);
-		private final Group cGroup_3 = (Group)cGroup.eContents().get(3);
-		private final Keyword cFunKeyword_3_0 = (Keyword)cGroup_3.eContents().get(0);
-		private final Keyword cColonKeyword_3_1 = (Keyword)cGroup_3.eContents().get(1);
-		private final Assignment cFnParamsAssignment_3_2 = (Assignment)cGroup_3.eContents().get(2);
-		private final RuleCall cFnParamsFunctionalParameterParserRuleCall_3_2_0 = (RuleCall)cFnParamsAssignment_3_2.eContents().get(0);
-		private final Group cGroup_3_3 = (Group)cGroup_3.eContents().get(3);
-		private final Keyword cCommaKeyword_3_3_0 = (Keyword)cGroup_3_3.eContents().get(0);
-		private final Assignment cFnParamsAssignment_3_3_1 = (Assignment)cGroup_3_3.eContents().get(1);
-		private final RuleCall cFnParamsFunctionalParameterParserRuleCall_3_3_1_0 = (RuleCall)cFnParamsAssignment_3_3_1.eContents().get(0);
-		private final Group cGroup_4 = (Group)cGroup.eContents().get(4);
-		private final Keyword cFormulasKeyword_4_0 = (Keyword)cGroup_4.eContents().get(0);
-		private final Keyword cColonKeyword_4_1 = (Keyword)cGroup_4.eContents().get(1);
-		private final Assignment cFmParamsAssignment_4_2 = (Assignment)cGroup_4.eContents().get(2);
-		private final RuleCall cFmParamsRegularFormulaParameterParserRuleCall_4_2_0 = (RuleCall)cFmParamsAssignment_4_2.eContents().get(0);
-		private final Group cGroup_4_3 = (Group)cGroup_4.eContents().get(3);
-		private final Keyword cCommaKeyword_4_3_0 = (Keyword)cGroup_4_3.eContents().get(0);
-		private final Assignment cFmParamsAssignment_4_3_1 = (Assignment)cGroup_4_3.eContents().get(1);
-		private final RuleCall cFmParamsRegularFormulaParameterParserRuleCall_4_3_1_0 = (RuleCall)cFmParamsAssignment_4_3_1.eContents().get(0);
-		private final Alternatives cAlternatives_5 = (Alternatives)cGroup.eContents().get(5);
-		private final Keyword cCurrentKeyword_5_0 = (Keyword)cAlternatives_5.eContents().get(0);
-		private final Keyword cFinalKeyword_5_1 = (Keyword)cAlternatives_5.eContents().get(1);
-		private final Assignment cStateAssignment_6 = (Assignment)cGroup.eContents().get(6);
-		private final CrossReference cStateUpdateStateVariableCrossReference_6_0 = (CrossReference)cStateAssignment_6.eContents().get(0);
-		private final RuleCall cStateUpdateStateVariableIDTerminalRuleCall_6_0_1 = (RuleCall)cStateUpdateStateVariableCrossReference_6_0.eContents().get(1);
-		private final Keyword cRightParenthesisKeyword_7 = (Keyword)cGroup.eContents().get(7);
-		
-		//PastExtraInvariantPatternInstance:
-		//    pattern=[PastExtraInvariantPattern] "("
-		//    ("const" ":" cParams+=ConstantParameter ("," cParams+=ConstantParameter)*)?
-		//    ("fun" ":" fnParams+=FunctionalParameter ("," fnParams+=FunctionalParameter)*)?
-		//    ("formulas" ":" fmParams+=RegularFormulaParameter ("," fmParams+=RegularFormulaParameter)*)?
-		//    ("current" | "final") state=[UpdateStateVariable]
-		//     ")";
-		@Override public ParserRule getRule() { return rule; }
-		
-		//pattern=[PastExtraInvariantPattern] "("
-		//("const" ":" cParams+=ConstantParameter ("," cParams+=ConstantParameter)*)?
-		//("fun" ":" fnParams+=FunctionalParameter ("," fnParams+=FunctionalParameter)*)?
-		//("formulas" ":" fmParams+=RegularFormulaParameter ("," fmParams+=RegularFormulaParameter)*)?
-		//("current" | "final") state=[UpdateStateVariable]
-		// ")"
-		public Group getGroup() { return cGroup; }
-		
-		//pattern=[PastExtraInvariantPattern]
-		public Assignment getPatternAssignment_0() { return cPatternAssignment_0; }
-		
-		//[PastExtraInvariantPattern]
-		public CrossReference getPatternPastExtraInvariantPatternCrossReference_0_0() { return cPatternPastExtraInvariantPatternCrossReference_0_0; }
-		
-		//ID
-		public RuleCall getPatternPastExtraInvariantPatternIDTerminalRuleCall_0_0_1() { return cPatternPastExtraInvariantPatternIDTerminalRuleCall_0_0_1; }
-		
-		//"("
-		public Keyword getLeftParenthesisKeyword_1() { return cLeftParenthesisKeyword_1; }
-		
-		//("const" ":" cParams+=ConstantParameter ("," cParams+=ConstantParameter)*)?
-		public Group getGroup_2() { return cGroup_2; }
-		
-		//"const"
-		public Keyword getConstKeyword_2_0() { return cConstKeyword_2_0; }
-		
-		//":"
-		public Keyword getColonKeyword_2_1() { return cColonKeyword_2_1; }
-		
-		//cParams+=ConstantParameter
-		public Assignment getCParamsAssignment_2_2() { return cCParamsAssignment_2_2; }
-		
-		//ConstantParameter
-		public RuleCall getCParamsConstantParameterParserRuleCall_2_2_0() { return cCParamsConstantParameterParserRuleCall_2_2_0; }
-		
-		//("," cParams+=ConstantParameter)*
-		public Group getGroup_2_3() { return cGroup_2_3; }
-		
-		//","
-		public Keyword getCommaKeyword_2_3_0() { return cCommaKeyword_2_3_0; }
-		
-		//cParams+=ConstantParameter
-		public Assignment getCParamsAssignment_2_3_1() { return cCParamsAssignment_2_3_1; }
-		
-		//ConstantParameter
-		public RuleCall getCParamsConstantParameterParserRuleCall_2_3_1_0() { return cCParamsConstantParameterParserRuleCall_2_3_1_0; }
-		
-		//("fun" ":" fnParams+=FunctionalParameter ("," fnParams+=FunctionalParameter)*)?
-		public Group getGroup_3() { return cGroup_3; }
-		
-		//"fun"
-		public Keyword getFunKeyword_3_0() { return cFunKeyword_3_0; }
-		
-		//":"
-		public Keyword getColonKeyword_3_1() { return cColonKeyword_3_1; }
-		
-		//fnParams+=FunctionalParameter
-		public Assignment getFnParamsAssignment_3_2() { return cFnParamsAssignment_3_2; }
-		
-		//FunctionalParameter
-		public RuleCall getFnParamsFunctionalParameterParserRuleCall_3_2_0() { return cFnParamsFunctionalParameterParserRuleCall_3_2_0; }
-		
-		//("," fnParams+=FunctionalParameter)*
-		public Group getGroup_3_3() { return cGroup_3_3; }
-		
-		//","
-		public Keyword getCommaKeyword_3_3_0() { return cCommaKeyword_3_3_0; }
-		
-		//fnParams+=FunctionalParameter
-		public Assignment getFnParamsAssignment_3_3_1() { return cFnParamsAssignment_3_3_1; }
-		
-		//FunctionalParameter
-		public RuleCall getFnParamsFunctionalParameterParserRuleCall_3_3_1_0() { return cFnParamsFunctionalParameterParserRuleCall_3_3_1_0; }
-		
-		//("formulas" ":" fmParams+=RegularFormulaParameter ("," fmParams+=RegularFormulaParameter)*)?
-		public Group getGroup_4() { return cGroup_4; }
-		
-		//"formulas"
-		public Keyword getFormulasKeyword_4_0() { return cFormulasKeyword_4_0; }
-		
-		//":"
-		public Keyword getColonKeyword_4_1() { return cColonKeyword_4_1; }
-		
-		//fmParams+=RegularFormulaParameter
-		public Assignment getFmParamsAssignment_4_2() { return cFmParamsAssignment_4_2; }
-		
-		//RegularFormulaParameter
-		public RuleCall getFmParamsRegularFormulaParameterParserRuleCall_4_2_0() { return cFmParamsRegularFormulaParameterParserRuleCall_4_2_0; }
-		
-		//("," fmParams+=RegularFormulaParameter)*
-		public Group getGroup_4_3() { return cGroup_4_3; }
-		
-		//","
-		public Keyword getCommaKeyword_4_3_0() { return cCommaKeyword_4_3_0; }
-		
-		//fmParams+=RegularFormulaParameter
-		public Assignment getFmParamsAssignment_4_3_1() { return cFmParamsAssignment_4_3_1; }
-		
-		//RegularFormulaParameter
-		public RuleCall getFmParamsRegularFormulaParameterParserRuleCall_4_3_1_0() { return cFmParamsRegularFormulaParameterParserRuleCall_4_3_1_0; }
-		
-		//("current" | "final")
-		public Alternatives getAlternatives_5() { return cAlternatives_5; }
-		
-		//"current"
-		public Keyword getCurrentKeyword_5_0() { return cCurrentKeyword_5_0; }
-		
-		//"final"
-		public Keyword getFinalKeyword_5_1() { return cFinalKeyword_5_1; }
-		
-		//state=[UpdateStateVariable]
-		public Assignment getStateAssignment_6() { return cStateAssignment_6; }
-		
-		//[UpdateStateVariable]
-		public CrossReference getStateUpdateStateVariableCrossReference_6_0() { return cStateUpdateStateVariableCrossReference_6_0; }
-		
-		//ID
-		public RuleCall getStateUpdateStateVariableIDTerminalRuleCall_6_0_1() { return cStateUpdateStateVariableIDTerminalRuleCall_6_0_1; }
-		
-		//")"
-		public Keyword getRightParenthesisKeyword_7() { return cRightParenthesisKeyword_7; }
 	}
 	
 	public class EqPredicateElements extends AbstractElementFinder.AbstractEnumRuleElementFinder {
@@ -4124,9 +3764,6 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 	private final ElementElements pElement;
 	private final BasicRequirementPatternElements pBasicRequirementPattern;
 	private final DerivedRequirementPatternElements pDerivedRequirementPattern;
-	private final VariableElements pVariable;
-	private final VarDeclarationElements pVarDeclaration;
-	private final ProgramVariableElements pProgramVariable;
 	private final UpdateStateVariableElements pUpdateStateVariable;
 	private final ConstantParameterElements pConstantParameter;
 	private final FormulaParameterElements pFormulaParameter;
@@ -4153,8 +3790,6 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 	private final FutureExtraInvariantPatternElements pFutureExtraInvariantPattern;
 	private final PastExtraInvariantPatternElements pPastExtraInvariantPattern;
 	private final DerivedExtraInvariantPatternElements pDerivedExtraInvariantPattern;
-	private final FilePathElements pFilePath;
-	private final DirElements pDir;
 	private final TermElements pTerm;
 	private final ConjunctionTermElements pConjunctionTerm;
 	private final NegationTermElements pNegationTerm;
@@ -4184,7 +3819,6 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 	private final ConjunctionPatternFreeFormulaElements pConjunctionPatternFreeFormula;
 	private final PrimaryPatternFreeFormulaElements pPrimaryPatternFreeFormula;
 	private final RequirementElements pRequirement;
-	private final ExtraInvariantElements pExtraInvariant;
 	private final PatternFreeFormulaParameterValueElements pPatternFreeFormulaParameterValue;
 	private final FutureLemmasElements pFutureLemmas;
 	private final PastLemmasElements pPastLemmas;
@@ -4197,7 +3831,6 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 	private final PrimaryLemmaPremiseFormulaElements pPrimaryLemmaPremiseFormula;
 	private final AlwaysImplicationElements pAlwaysImplication;
 	private final AlwaysImplicationParameterValueElements pAlwaysImplicationParameterValue;
-	private final PastExtraInvariantPatternInstanceElements pPastExtraInvariantPatternInstance;
 	private final TerminalRule tID;
 	
 	private final Grammar grammar;
@@ -4214,9 +3847,6 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 		this.pElement = new ElementElements();
 		this.pBasicRequirementPattern = new BasicRequirementPatternElements();
 		this.pDerivedRequirementPattern = new DerivedRequirementPatternElements();
-		this.pVariable = new VariableElements();
-		this.pVarDeclaration = new VarDeclarationElements();
-		this.pProgramVariable = new ProgramVariableElements();
 		this.pUpdateStateVariable = new UpdateStateVariableElements();
 		this.pConstantParameter = new ConstantParameterElements();
 		this.pFormulaParameter = new FormulaParameterElements();
@@ -4243,8 +3873,6 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 		this.pFutureExtraInvariantPattern = new FutureExtraInvariantPatternElements();
 		this.pPastExtraInvariantPattern = new PastExtraInvariantPatternElements();
 		this.pDerivedExtraInvariantPattern = new DerivedExtraInvariantPatternElements();
-		this.pFilePath = new FilePathElements();
-		this.pDir = new DirElements();
 		this.pTerm = new TermElements();
 		this.pConjunctionTerm = new ConjunctionTermElements();
 		this.pNegationTerm = new NegationTermElements();
@@ -4274,7 +3902,6 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 		this.pConjunctionPatternFreeFormula = new ConjunctionPatternFreeFormulaElements();
 		this.pPrimaryPatternFreeFormula = new PrimaryPatternFreeFormulaElements();
 		this.pRequirement = new RequirementElements();
-		this.pExtraInvariant = new ExtraInvariantElements();
 		this.pPatternFreeFormulaParameterValue = new PatternFreeFormulaParameterValueElements();
 		this.pFutureLemmas = new FutureLemmasElements();
 		this.pPastLemmas = new PastLemmasElements();
@@ -4287,7 +3914,6 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 		this.pPrimaryLemmaPremiseFormula = new PrimaryLemmaPremiseFormulaElements();
 		this.pAlwaysImplication = new AlwaysImplicationElements();
 		this.pAlwaysImplicationParameterValue = new AlwaysImplicationParameterValueElements();
-		this.pPastExtraInvariantPatternInstance = new PastExtraInvariantPatternInstanceElements();
 		this.tID = (TerminalRule) GrammarUtil.findRuleForName(getGrammar(), "su.nsk.iae.rpl.RPL.ID");
 	}
 	
@@ -4340,8 +3966,8 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 	}
 	
 	//Element:
-	//    VarDeclaration | DerivedRequirementPattern | FutureRequirementPattern | PastRequirementPattern |
-	//    DerivedExtraInvariantPattern | FutureExtraInvariantPattern | PastExtraInvariantPattern | Requirement | ExtraInvariant;
+	//    DerivedRequirementPattern | FutureRequirementPattern | PastRequirementPattern |
+	//    DerivedExtraInvariantPattern | FutureExtraInvariantPattern | PastExtraInvariantPattern | Requirement;
 	public ElementElements getElementAccess() {
 		return pElement;
 	}
@@ -4351,7 +3977,7 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 	}
 	
 	//BasicRequirementPattern:
-	//    DerivedRequirementPattern | FutureRequirementPattern | PastRequirementPattern;
+	//    FutureRequirementPattern | PastRequirementPattern;
 	public BasicRequirementPatternElements getBasicRequirementPatternAccess() {
 		return pBasicRequirementPattern;
 	}
@@ -4374,37 +4000,6 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 	
 	public ParserRule getDerivedRequirementPatternRule() {
 		return getDerivedRequirementPatternAccess().getRule();
-	}
-	
-	//Variable:
-	//    ConstantParameter | ProgramVariable;
-	public VariableElements getVariableAccess() {
-		return pVariable;
-	}
-	
-	public ParserRule getVariableRule() {
-		return getVariableAccess().getRule();
-	}
-	
-	///* ======================= Variables ======================= */
-	//VarDeclaration:
-	//    "var" vars+=ProgramVariable ("," vars+=ProgramVariable)* ";";
-	public VarDeclarationElements getVarDeclarationAccess() {
-		return pVarDeclaration;
-	}
-	
-	public ParserRule getVarDeclarationRule() {
-		return getVarDeclarationAccess().getRule();
-	}
-	
-	//ProgramVariable:
-	//    name=ID;
-	public ProgramVariableElements getProgramVariableAccess() {
-		return pProgramVariable;
-	}
-	
-	public ParserRule getProgramVariableRule() {
-		return getProgramVariableAccess().getRule();
 	}
 	
 	//UpdateStateVariable:
@@ -4625,7 +4220,7 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 	//    ("const" ":" cParams+=ConstantParameter (","cParams+=ConstantParameter)*)?
 	//    ("formulas" ":" fmParams+=RegularFormulaParameter ("," fmParams+=RegularFormulaParameter)*)?
 	//     ")"
-	//     "with" extraInvPattern=[FutureExtraInvariantPattern] (lessas=FutureLemmas)? ";";
+	//     "with" extraInvPattern=[FutureExtraInvariantPattern] (lemmas=FutureLemmas)? ";";
 	public FutureRequirementPatternElements getFutureRequirementPatternAccess() {
 		return pFutureRequirementPattern;
 	}
@@ -4692,26 +4287,6 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 	
 	public ParserRule getDerivedExtraInvariantPatternRule() {
 		return getDerivedExtraInvariantPatternAccess().getRule();
-	}
-	
-	//FilePath:
-	//    '/'? (Dir '/')* ID;
-	public FilePathElements getFilePathAccess() {
-		return pFilePath;
-	}
-	
-	public ParserRule getFilePathRule() {
-		return getFilePathAccess().getRule();
-	}
-	
-	//Dir:
-	//    ID | "." | "..";
-	public DirElements getDirAccess() {
-		return pDir;
-	}
-	
-	public ParserRule getDirRule() {
-		return getDirAccess().getRule();
 	}
 	
 	///* ======================= Terms ======================= */
@@ -4862,7 +4437,7 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 	}
 	
 	//PrimaryTerm:
-	//    const=Constant |  variable=[Variable] |
+	//    const=Constant |  variable=[ConstantParameter] |
 	//     funApp=FunApplication |
 	//    "(" nestedTerm=Term ")";
 	public PrimaryTermElements getPrimaryTermAccess() {
@@ -4980,23 +4555,13 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 	}
 	
 	//Requirement:
-	//    "requirement" name=ID ":" pattern=[DerivedRequirementPattern] "with" extraInv=[ExtraInvariant] ";";
+	//    "requirement" name=ID ":" pattern=[DerivedRequirementPattern] "with" extraInv=ID ";";
 	public RequirementElements getRequirementAccess() {
 		return pRequirement;
 	}
 	
 	public ParserRule getRequirementRule() {
 		return getRequirementAccess().getRule();
-	}
-	
-	//ExtraInvariant:
-	//    "extra" "invariant" name=ID ":" pattern=[DerivedExtraInvariantPattern] ";";
-	public ExtraInvariantElements getExtraInvariantAccess() {
-		return pExtraInvariant;
-	}
-	
-	public ParserRule getExtraInvariantRule() {
-		return getExtraInvariantAccess().getRule();
 	}
 	
 	//PatternFreeFormulaParameterValue:
@@ -5021,7 +4586,7 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 	}
 	
 	//PastLemmas:
-	//    {PastLemmas} ("lemmas" "{" (("LS4" L4=Lemma)? & ("LS5" L5=Lemma)? & ("LS6" L6=Lemma)? & ("LS7" L7=Lemma)?) "}");
+	//    {PastLemmas} ("lemmas" "{" (("LS4" L4=Lemma)? & ("LS5" L5=Lemma)? & ("LS6" L6=Lemma)? & ("LS7" L7=Lemma)? & ("LS9" L9=Lemma)?) "}");
 	public PastLemmasElements getPastLemmasAccess() {
 		return pPastLemmas;
 	}
@@ -5096,7 +4661,7 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 	}
 	
 	//PrimaryLemmaPremiseFormula:
-	//    atomic=NegationFormula | alwaysImp=AlwaysImplication | inst=PastExtraInvariantPatternInstance | "(" nestedFormula=LemmaPremiseFormula ")";
+	//    atomic=NegationFormula | alwaysImp=AlwaysImplication | "(" nestedFormula=LemmaPremiseFormula ")";
 	public PrimaryLemmaPremiseFormulaElements getPrimaryLemmaPremiseFormulaAccess() {
 		return pPrimaryLemmaPremiseFormula;
 	}
@@ -5124,21 +4689,6 @@ public class RPLGrammarAccess extends AbstractElementFinder.AbstractGrammarEleme
 	
 	public ParserRule getAlwaysImplicationParameterValueRule() {
 		return getAlwaysImplicationParameterValueAccess().getRule();
-	}
-	
-	//PastExtraInvariantPatternInstance:
-	//    pattern=[PastExtraInvariantPattern] "("
-	//    ("const" ":" cParams+=ConstantParameter ("," cParams+=ConstantParameter)*)?
-	//    ("fun" ":" fnParams+=FunctionalParameter ("," fnParams+=FunctionalParameter)*)?
-	//    ("formulas" ":" fmParams+=RegularFormulaParameter ("," fmParams+=RegularFormulaParameter)*)?
-	//    ("current" | "final") state=[UpdateStateVariable]
-	//     ")";
-	public PastExtraInvariantPatternInstanceElements getPastExtraInvariantPatternInstanceAccess() {
-		return pPastExtraInvariantPatternInstance;
-	}
-	
-	public ParserRule getPastExtraInvariantPatternInstanceRule() {
-		return getPastExtraInvariantPatternInstanceAccess().getRule();
 	}
 	
 	//@Override

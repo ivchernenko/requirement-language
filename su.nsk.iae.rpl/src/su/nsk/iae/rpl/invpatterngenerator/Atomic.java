@@ -49,7 +49,6 @@ public class Atomic implements PatternFreeInnerFormula {
     List<UpdateStateVariable> newStates = new ArrayList<>();
     for (int i = 0; i < states.size(); i++) {
       UpdateStateVariable s = states.get(i);
-      String stateName = s.getName();
       s = substitution.getOrDefault(s.getName(),  s);
       newStates.add(s);
     }

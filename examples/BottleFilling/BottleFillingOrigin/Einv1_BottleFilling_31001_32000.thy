@@ -7946,21 +7946,470 @@ theorem extra31794: "VC31794 Einv1 env s0
   apply(simp add: Let_def;erule always_inv_saving;(auto split: if_splits))
   oops
 
-definition R1_ext where "R1_ext s \<equiv> common_extra_invariant_ref s \<and> R1 s"
-
 lemma notImpI:  "A \<and> \<not>B  \<Longrightarrow> \<not> (A \<longrightarrow> B)"
   by auto
+(*
+abbreviation iLowLevelList where
+   "iLowLevelList \<equiv> [False, True, True, True] @ replicate T1min True @ [True, True, True, False, False, False]"
 
-definition iHighTempList where "iHighTempList \<equiv> [False] @ replicate (7 + T1min) True @ [False, False]"
+abbreviation iHighLevelList where
+   "iHighLevelList \<equiv> [False, True, True, True] @ replicate T1min True @ [True, True, True, False, False, False]"
 
-theorem refutationProof: " (\<exists> s0::state. R1 s0 \<and> common_extra_invariant_ref s0 \<and>
- toEnvNum emptyState s0 = 10 + T1min
-)  \<Longrightarrow>
+abbreviation iLowTempList where
+   "iLowTempList \<equiv> [False, False, False, True] @ replicate T1min True @ [True, True, True, False, True, True]"
+
+abbreviation iHighTempList where
+   "iHighTempList \<equiv> [False, False, False, True] @ replicate T1min True @ [True, False, False, False, False, False]"
+
+abbreviation iBottleLevelList where
+   "iBottleLevelList \<equiv> [False, False, False, False] @ replicate T1min False @ [False, False, False, True, True, True]"
+
+abbreviation iBottlePositionList where
+   "iBottlePositionList \<equiv> [False, False, False, False] @ replicate T1min False @ [False,  True,  True, True, True, True]"
+*)
+definition R1_extended_inv
+  where "R1_extended_inv s \<equiv> Einv1 s \<and> R1 s"
+
+lemma iter0: "R1_extended_inv init \<and> ce_iter0_spec init"
+  unfolding R1_extended_inv_def R1_def Einv1_def ce_iter0_spec_def always_part_used_patterns 
+always_inv_part_used_patterns common_extra_invariant_def
+  by simp
+
+lemma iter1: "let s1 = iter1 init in R1_extended_inv s1 \<and> ce_iter1_spec s1"
+  apply(insert iter0)
+  unfolding Let_def R1_extended_inv_def R1_def Einv1_def
+  apply(erule conjE)
+  apply(erule conjE)
+  apply(erule conjE)
+  apply(rule conjI)
+   apply(rule context_conjI)
+    apply(rule conjI)
+  apply(unfold common_extra_invariant_def ce_iter0_spec_def)[1]
+     apply simp
+    apply(erule always_inv_saving)
+     apply simp
+    apply(unfold ce_iter0_spec_def)[1]
+    apply simp
+   apply(erule conjE)
+   apply(erule always_einv_imp_req)
+    apply simp
+   apply simp
+  apply(unfold ce_iter0_spec_def ce_iter1_spec_def)
+  apply simp
+  done
+
+lemma iter2: "let s1 = iter2 (iter1 init) in R1_extended_inv s1 \<and> ce_iter2_spec s1"
+  apply(insert iter1)
+  unfolding Let_def R1_extended_inv_def R1_def Einv1_def
+  apply(erule conjE)
+  apply(erule conjE)
+  apply(erule conjE)
+  apply(rule conjI)
+   apply(rule context_conjI)
+    apply(rule conjI)
+  apply(unfold common_extra_invariant_def ce_iter1_spec_def)[1]
+     apply simp
+    apply(erule always_inv_saving)
+     apply simp
+    apply(unfold ce_iter1_spec_def)[1]
+    apply simp
+   apply(erule conjE)
+   apply(erule always_einv_imp_req)
+    apply simp
+   apply simp
+  apply(unfold ce_iter1_spec_def ce_iter2_spec_def)
+  apply simp
+  done
+
+lemma iter3: "let s1 = iter3 (iter2 (iter1 init)) in R1_extended_inv s1 \<and> ce_iter3_spec s1"
+  apply(insert iter2)
+  unfolding Let_def R1_extended_inv_def R1_def Einv1_def
+  apply(erule conjE)
+  apply(erule conjE)
+  apply(erule conjE)
+  apply(rule conjI)
+   apply(rule context_conjI)
+    apply(rule conjI)
+  apply(unfold common_extra_invariant_def ce_iter2_spec_def)[1]
+     apply simp
+    apply(erule always_inv_saving)
+     apply simp
+    apply(unfold ce_iter2_spec_def)[1]
+    apply simp
+   apply(erule conjE)
+   apply(erule always_einv_imp_req)
+    apply simp
+   apply simp
+  apply(unfold ce_iter2_spec_def ce_iter3_spec_def)
+  apply simp
+  done
+
+lemma iter4: "let s1 = iter4 (iter3 (iter2 (iter1 init))) in R1_extended_inv s1 \<and> ce_iter4_spec s1 1"
+   apply(insert iter3)
+  unfolding Let_def R1_extended_inv_def R1_def Einv1_def
+  apply(erule conjE)
+  apply(erule conjE)
+  apply(erule conjE)
+  apply(rule conjI)
+   apply(rule context_conjI)
+    apply(rule conjI)
+  apply(unfold common_extra_invariant_def ce_iter3_spec_def)[1]
+     apply simp
+    apply(erule always_inv_saving)
+     apply simp
+    apply(unfold ce_iter3_spec_def)[1]
+    apply simp
+   apply(erule conjE)
+   apply(erule always_einv_imp_req)
+    apply simp
+   apply simp
+  apply(unfold ce_iter3_spec_def ce_iter4_spec_def)
+  apply simp
+  done
+
+lemma iter4_ex: "\<exists> s0.  R1_extended_inv s0 \<and> ce_iter4_spec s0 1"
+  apply(rule exI[of _
+"iter4 (iter3 (iter2 (iter1 init)))"])
+  apply(insert iter4)
+  unfolding Let_def
+  apply assumption
+  done
+
+lemma iter4T1min_ind: "
+ (R1_extended_inv s0 \<and> ce_iter4_spec s0 (T1min - t)) \<longrightarrow> t < T1min \<longrightarrow>
+  (R1_extended_inv (iter4T1min s0 t) \<and> ce_iter4T1min_spec (iter4T1min s0 t))"
+   unfolding Let_def
+  apply(induction t arbitrary: s0)
+  apply(unfold  R1_extended_inv_def R1_def Einv1_def)[1]
+   apply(rule impI)
+    apply(rule impI)
+   apply(erule conjE)
+  apply(erule conjE)
+    apply(erule conjE)
+    apply(unfold common_extra_invariant_def ce_iter4_spec_def)[1]
+  apply(rule conjI)
+   apply(rule context_conjI)
+    apply(rule conjI)
+      apply simp
+    apply(erule always_inv_saving)
+     apply simp
+     apply simp
+   apply(erule conjE)+
+   apply(erule always_einv_imp_req)
+    apply simp
+   apply simp
+  apply(unfold ce_iter4T1min_spec_def)[1]
+   apply simp
+
+   apply(rule impI)
+  apply(rule impI)
+  subgoal premises prems 
+    apply(simp only: iter4T1min.simps)
+    apply(rule mp[OF prems(1), THEN mp])
+     apply(insert prems(3))
+     apply simp
+    apply(insert prems(2))
+    apply(unfold  R1_extended_inv_def R1_def Einv1_def)[1]
+   apply(erule conjE)
+  apply(erule conjE)
+  apply(erule conjE)
+  apply(rule conjI)
+   apply(rule context_conjI)
+    apply(rule conjI)
+  apply(unfold common_extra_invariant_def ce_iter4_spec_def)[1]
+       apply auto[1]
+   apply(unfold common_extra_invariant_def)[1]
+    apply(erule always_inv_saving)
+     apply simp     
+      apply(unfold ce_iter4_spec_def)[1]
+     apply simp
+    apply(erule conjE)
+   apply(erule always_einv_imp_req)
+    apply simp
+   apply simp
+  apply(unfold ce_iter4_spec_def)[1]
+    apply auto
+    done
+  done
+
+lemma iter4T1min: "let s1 = iter4T1min (iter4 (iter3 (iter2 (iter1 init)))) (T1min - 1) in
+ R1_extended_inv s1 \<and> ce_iter4T1min_spec s1"
+  unfolding Let_def
+    apply(rule mp[OF iter4T1min_ind, THEN mp])
+    apply(insert iter4)
+  unfolding Let_def
+   apply simp
+     apply simp
+    done
+
+lemma iter4T1min_ex: "\<exists> s1. R1_extended_inv s1 \<and> ce_iter4T1min_spec s1"
+  apply(insert iter4_ex)
+  apply(erule exE)
+  subgoal for s0
+    apply(rule exI[of _ "iter4T1min s0 (T1min - 1)"])
+    apply(rule mp[OF iter4T1min_ind, THEN mp])
+     apply simp
+    apply simp
+    done
+  done
+
+lemma iter5T1min_imp: "let s1 = iter5T1min s0 in
+ R1_extended_inv s0 \<and> ce_iter4T1min_spec s0 \<longrightarrow> R1_extended_inv s1 \<and> ce_iter5T1min_spec s1"
+  apply(unfold Let_def R1_extended_inv_def R1_def Einv1_def)[1]
+  apply(rule impI)
+   apply(erule conjE)
+  apply(erule conjE)
+  apply(erule conjE)
+  apply(rule conjI)
+   apply(rule context_conjI)
+    apply(rule conjI)
+  apply(unfold common_extra_invariant_def ce_iter4T1min_spec_def)[1]
+     apply(simp)
+   apply(unfold common_extra_invariant_def)[1]
+    apply(erule always_inv_saving)
+     apply simp
+      apply(unfold ce_iter4T1min_spec_def)[1]
+    apply simp
+  apply(erule conjE)
+   apply(erule always_einv_imp_req)
+    apply simp
+   apply simp
+  apply(unfold ce_iter4T1min_spec_def ce_iter5T1min_spec_def)[1]
+  apply simp
+  done
+
+lemma iter5T1min: "let s1 = iter5T1min (iter4T1min (iter4 (iter3 (iter2 (iter1 init)))) (T1min - 1)) in
+ R1_extended_inv s1 \<and> ce_iter5T1min_spec s1"
+  apply(insert iter5T1min_imp)
+  unfolding Let_def
+  subgoal premises prem
+    apply(rule mp[OF prem(1)])
+    apply(insert iter4T1min)
+    unfolding Let_def
+    apply assumption
+    done
+  done
+
+lemma iter6T1min_imp: "let s1 = iter6T1min s0 in
+ R1_extended_inv s0 \<and> ce_iter5T1min_spec s0 \<longrightarrow> R1_extended_inv s1 \<and> ce_iter6T1min_spec s1"
+ apply(unfold Let_def R1_extended_inv_def R1_def Einv1_def)[1]
+  apply(rule impI)
+   apply(erule conjE)
+  apply(erule conjE)
+  apply(erule conjE)
+  apply(rule conjI)
+   apply(rule context_conjI)
+    apply(rule conjI)
+     apply(unfold common_extra_invariant_def ce_iter5T1min_spec_def)[1]
+     apply simp
+   apply(unfold common_extra_invariant_def)[1]
+    apply(erule always_inv_saving)
+     apply simp
+   apply(unfold ce_iter5T1min_spec_def)[1]
+    apply simp
+  apply(erule conjE)
+   apply(erule always_einv_imp_req)
+    apply simp
+   apply simp
+  apply(unfold ce_iter5T1min_spec_def ce_iter6T1min_spec_def)[1]
+  apply simp
+  done
+
+lemma iter6T1min: "let s1 = iter6T1min (iter5T1min (iter4T1min (iter4 (iter3 (iter2 (iter1 init)))) (T1min - 1)))
+ in
+ R1_extended_inv s1 \<and> ce_iter6T1min_spec s1"
+  apply(insert iter6T1min_imp)
+  unfolding Let_def
+  subgoal premises prem
+    apply(rule mp[OF prem(1)])
+    apply(insert iter5T1min)
+    unfolding Let_def
+    apply assumption
+    done
+  done
+
+lemma iter7T1min_imp: "let s1 = iter7T1min s0 in
+ R1_extended_inv s0 \<and> ce_iter6T1min_spec s0 \<longrightarrow> R1_extended_inv s1 \<and> ce_iter7T1min_spec s1"
+ apply(unfold Let_def R1_extended_inv_def R1_def Einv1_def)[1]
+  apply(rule impI)
+   apply(erule conjE)
+  apply(erule conjE)
+  apply(erule conjE)
+  apply(rule conjI)
+   apply(rule context_conjI)
+    apply(rule conjI)
+     apply(unfold common_extra_invariant_def ce_iter6T1min_spec_def)[1]
+     apply simp
+   apply(unfold common_extra_invariant_def)[1]
+    apply(erule always_inv_saving)
+     apply simp
+   apply(unfold ce_iter6T1min_spec_def)[1]
+    apply simp
+  apply(erule conjE)
+   apply(erule always_einv_imp_req)
+    apply simp
+   apply simp
+  apply(unfold ce_iter6T1min_spec_def ce_iter7T1min_spec_def)[1]
+  apply simp
+  done
+
+lemma iter7T1min: "let s1 = iter7T1min (iter6T1min (iter5T1min (iter4T1min (iter4 (iter3 (iter2 (iter1 init))))
+ (T1min - 1))))
+ in
+ R1_extended_inv s1 \<and> ce_iter7T1min_spec s1"
+  apply(insert iter7T1min_imp)
+  unfolding Let_def
+  subgoal premises prem
+    apply(rule mp[OF prem(1)])
+    apply(insert iter6T1min)
+    unfolding Let_def
+    apply assumption
+    done
+  done
+
+lemma iter8T1min_imp: "let s1 = iter8T1min s0 in
+ R1_extended_inv s0 \<and> ce_iter7T1min_spec s0 \<longrightarrow> R1_extended_inv s1 \<and> ce_iter8T1min_spec s1"
+ apply(unfold Let_def R1_extended_inv_def R1_def Einv1_def)[1]
+  apply(rule impI)
+   apply(erule conjE)
+  apply(erule conjE)
+  apply(erule conjE)
+  apply(rule conjI)
+   apply(rule context_conjI)
+    apply(rule conjI)
+     apply(unfold common_extra_invariant_def ce_iter7T1min_spec_def)[1]
+     apply simp
+   apply(unfold common_extra_invariant_def)[1]
+    apply(erule always_inv_saving)
+     apply simp
+   apply(unfold ce_iter7T1min_spec_def)[1]
+    apply simp
+  apply(erule conjE)
+   apply(erule always_einv_imp_req)
+    apply simp
+   apply simp
+  apply(unfold ce_iter7T1min_spec_def ce_iter8T1min_spec_def)[1]
+  apply simp
+  done
+
+lemma iter8T1min: "let s1 = iter8T1min (
+iter7T1min (iter6T1min (iter5T1min (iter4T1min (iter4 (iter3 (iter2 (iter1 init))))  (T1min - 1)))))
+ in
+ R1_extended_inv s1 \<and> ce_iter8T1min_spec s1"
+  apply(insert iter8T1min_imp)
+  unfolding Let_def
+  subgoal premises prem
+    apply(rule mp[OF prem(1)])
+    apply(insert iter7T1min)
+    unfolding Let_def
+    apply assumption
+    done
+  done
+
+lemma iter9T1min_imp: "let s1 = iter9T1min s0 in
+ R1_extended_inv s0 \<and> ce_iter8T1min_spec s0 \<longrightarrow> R1_extended_inv s1 \<and> ce_iter9T1min_spec s1"
+ apply(unfold Let_def R1_extended_inv_def R1_def Einv1_def)[1]
+  apply(rule impI)
+   apply(erule conjE)
+  apply(erule conjE)
+  apply(erule conjE)
+  apply(rule conjI)
+   apply(rule context_conjI)
+    apply(rule conjI)
+     apply(unfold common_extra_invariant_def ce_iter8T1min_spec_def)[1]
+     apply simp
+   apply(unfold common_extra_invariant_def)[1]
+    apply(erule always_inv_saving)
+     apply simp
+   apply(unfold ce_iter8T1min_spec_def)[1]
+    apply simp
+  apply(erule conjE)
+   apply(erule always_einv_imp_req)
+    apply simp
+   apply simp
+  apply(unfold ce_iter8T1min_spec_def ce_iter9T1min_spec_def)[1]
+  apply simp
+  done
+
+lemma iter9T1min: "let s1 = iter9T1min (iter8T1min (
+iter7T1min (iter6T1min (iter5T1min (iter4T1min (iter4 (iter3 (iter2 (iter1 init))))  (T1min - 1))))))
+ in
+ R1_extended_inv s1 \<and> ce_iter9T1min_spec s1"
+  apply(insert iter8T1min)
+  unfolding Let_def R1_extended_inv_def R1_def Einv1_def
+  apply(erule conjE)
+  apply(erule conjE)
+  apply(erule conjE)
+  apply(rule conjI)
+   apply(rule context_conjI)
+    apply(rule conjI)
+     apply(unfold common_extra_invariant_def ce_iter8T1min_spec_def)[1]
+     apply simp
+    apply(erule always_inv_saving)
+     apply simp
+    apply(unfold ce_iter8T1min_spec_def)[1]
+    apply simp
+   apply(erule conjE)
+   apply(erule always_einv_imp_req)
+    apply simp
+   apply simp
+  apply(unfold ce_iter8T1min_spec_def ce_iter9T1min_spec_def)
+  apply simp
+  done
+
+
+lemma iter8T1min_ex: "\<exists> s0.  R1_extended_inv s0 \<and> ce_iter8T1min_spec s0"
+  apply(rule exI[of _
+"iter8T1min (
+iter7T1min (iter6T1min (iter5T1min (iter4T1min (iter4 (iter3 (iter2 (iter1 init))))  (T1min - 1)))))"])
+  apply(insert iter8T1min)
+  unfolding Let_def
+  apply assumption
+  done
+
+lemma iter9T1min_ex: "\<exists> s0.  R1_extended_inv s0 \<and> ce_iter9T1min_spec s0"
+  apply(rule exI[of _
+"iter9T1min (iter8T1min (
+iter7T1min (iter6T1min (iter5T1min (iter4T1min (iter4 (iter3 (iter2 (iter1 init))))  (T1min - 1))))))"])
+  apply(insert iter9T1min)
+  unfolding Let_def
+  apply assumption
+  done
+
+lemma iter9T1min_ex2: "\<exists> s0.  R1_extended_inv s0 \<and> ce_iter9T1min_spec s0"
+  apply(insert iter8T1min_ex)
+  apply(erule exE)
+  subgoal for s0
+    apply(rule exI[of _ "iter9T1min s0"])
+  unfolding Let_def R1_extended_inv_def R1_def Einv1_def
+  apply(erule conjE)
+  apply(erule conjE)
+  apply(erule conjE)
+  apply(unfold common_extra_invariant_def ce_iter8T1min_spec_def)[1]
+  apply(rule conjI)
+   apply(rule context_conjI)
+    apply(rule conjI)
+     apply simp
+    apply(erule always_inv_saving)
+     apply simp
+    apply simp
+  apply(erule conjE)+
+   apply(erule always_einv_imp_req)
+    apply simp
+   apply simp
+  apply(unfold  ce_iter9T1min_spec_def)
+  apply simp
+  done
+  done
+ 
+
+theorem refutationProof: "
 (\<exists> s0 v_iLowLevel'value v_iHighLevel'value v_iLowTemp'value v_iHighTemp'value v_iBottleLevel'value v_iBottlePosition'value
-. \<not> VC31794 R1_ext (\<lambda> s. True) s0
+. \<not> VC31794 R1_extended_inv (\<lambda> s. True) s0
  v_iLowLevel'value v_iHighLevel'value v_iLowTemp'value v_iHighTemp'value v_iBottleLevel'value v_iBottlePosition'value
-)" term p_NextBottle'
+)"
   unfolding VC31794_def
+  apply(insert iter9T1min_ex)
   apply(erule exE)
   subgoal for s0
     apply(rule exI[of _ s0])
@@ -7973,21 +8422,31 @@ theorem refutationProof: " (\<exists> s0::state. R1 s0 \<and> common_extra_invar
     apply(rule notImpI)
     apply(rule conjI)
      apply(rule conjI)
-      apply(rule conjI)
-    unfolding R1_ext_def
-       apply simp
       apply simp
-    apply(unfold common_extra_invariant_ref_def)[1]
+     apply(erule conjE)
+     apply(unfold ce_iter9T1min_spec_def)[1]
      apply simp
     apply(rule notI)
-    unfolding R1_def
-    apply(erule conjE)+
-    apply(subst (asm) (2) always_rec_def[of s0])
-    subgoal premises prems
-      apply(insert prems(1))
-      unfolding common_extra_invariant_ref_def
-      apply(erule conjE)
-      by simp
+    unfolding R1_extended_inv_def Einv1_def R1_def
+    apply(erule conjE)
+    apply(erule conjE)
+    apply(rotate_tac -1)
+    unfolding ce_iter9T1min_spec_def common_extra_invariant_def
+    apply(subst (asm) (1) always_rec_def[of s0])
+     apply simp
+    apply simp
+    done
+  done
+
+
+
+
+    
+
+
+
+
+
 
 
 

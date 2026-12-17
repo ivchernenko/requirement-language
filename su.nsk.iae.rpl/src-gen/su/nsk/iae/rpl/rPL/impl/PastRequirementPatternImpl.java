@@ -33,7 +33,6 @@ import su.nsk.iae.rpl.rPL.RegularFormulaParameter;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link su.nsk.iae.rpl.rPL.impl.PastRequirementPatternImpl#getName <em>Name</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.impl.PastRequirementPatternImpl#getCParams <em>CParams</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.impl.PastRequirementPatternImpl#getFmParams <em>Fm Params</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.impl.PastRequirementPatternImpl#getExtraInvPattern <em>Extra Inv Pattern</em>}</li>
@@ -44,26 +43,6 @@ import su.nsk.iae.rpl.rPL.RegularFormulaParameter;
  */
 public class PastRequirementPatternImpl extends ElementImpl implements PastRequirementPattern
 {
-  /**
-   * The default value of the '{@link #getName() <em>Name</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getName()
-   * @generated
-   * @ordered
-   */
-  protected static final String NAME_EDEFAULT = null;
-
-  /**
-   * The cached value of the '{@link #getName() <em>Name</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getName()
-   * @generated
-   * @ordered
-   */
-  protected String name = NAME_EDEFAULT;
-
   /**
    * The cached value of the '{@link #getCParams() <em>CParams</em>}' containment reference list.
    * <!-- begin-user-doc -->
@@ -123,31 +102,6 @@ public class PastRequirementPatternImpl extends ElementImpl implements PastRequi
   protected EClass eStaticClass()
   {
     return RPLPackage.Literals.PAST_REQUIREMENT_PATTERN;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public String getName()
-  {
-    return name;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setName(String newName)
-  {
-    String oldName = name;
-    name = newName;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, RPLPackage.PAST_REQUIREMENT_PATTERN__NAME, oldName, name));
   }
 
   /**
@@ -305,8 +259,6 @@ public class PastRequirementPatternImpl extends ElementImpl implements PastRequi
   {
     switch (featureID)
     {
-      case RPLPackage.PAST_REQUIREMENT_PATTERN__NAME:
-        return getName();
       case RPLPackage.PAST_REQUIREMENT_PATTERN__CPARAMS:
         return getCParams();
       case RPLPackage.PAST_REQUIREMENT_PATTERN__FM_PARAMS:
@@ -331,9 +283,6 @@ public class PastRequirementPatternImpl extends ElementImpl implements PastRequi
   {
     switch (featureID)
     {
-      case RPLPackage.PAST_REQUIREMENT_PATTERN__NAME:
-        setName((String)newValue);
-        return;
       case RPLPackage.PAST_REQUIREMENT_PATTERN__CPARAMS:
         getCParams().clear();
         getCParams().addAll((Collection<? extends ConstantParameter>)newValue);
@@ -362,9 +311,6 @@ public class PastRequirementPatternImpl extends ElementImpl implements PastRequi
   {
     switch (featureID)
     {
-      case RPLPackage.PAST_REQUIREMENT_PATTERN__NAME:
-        setName(NAME_EDEFAULT);
-        return;
       case RPLPackage.PAST_REQUIREMENT_PATTERN__CPARAMS:
         getCParams().clear();
         return;
@@ -391,8 +337,6 @@ public class PastRequirementPatternImpl extends ElementImpl implements PastRequi
   {
     switch (featureID)
     {
-      case RPLPackage.PAST_REQUIREMENT_PATTERN__NAME:
-        return NAME_EDEFAULT == null ? name != null : !NAME_EDEFAULT.equals(name);
       case RPLPackage.PAST_REQUIREMENT_PATTERN__CPARAMS:
         return cParams != null && !cParams.isEmpty();
       case RPLPackage.PAST_REQUIREMENT_PATTERN__FM_PARAMS:
@@ -403,23 +347,6 @@ public class PastRequirementPatternImpl extends ElementImpl implements PastRequi
         return lemmas != null;
     }
     return super.eIsSet(featureID);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public String toString()
-  {
-    if (eIsProxy()) return super.toString();
-
-    StringBuilder result = new StringBuilder(super.toString());
-    result.append(" (name: ");
-    result.append(name);
-    result.append(')');
-    return result.toString();
   }
 
 } //PastRequirementPatternImpl

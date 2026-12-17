@@ -29,11 +29,15 @@ public class ConjunctionLemmaPremiseFormulaImpl extends DisjunctionLemmaPremiseF
   {
     super();
   }
+  
+  
 
   @Override
-public LemmaPremise substitiuteParams(LemmaPremiseInstanceCreator creator, ParameterValueMap l8Params) {
-	return creator.substituteParams(this, l8Params);
+public LemmaPremise substitiuteParams(LemmaPremiseInstanceCreator creator, ParameterValueMap params) {
+	  return creator.substituteParams(this, params);
 }
+
+
 
 /**
    * <!-- begin-user-doc -->

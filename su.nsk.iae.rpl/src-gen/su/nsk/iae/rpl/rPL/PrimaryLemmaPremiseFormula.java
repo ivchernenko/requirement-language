@@ -15,7 +15,6 @@ package su.nsk.iae.rpl.rPL;
  * <ul>
  *   <li>{@link su.nsk.iae.rpl.rPL.PrimaryLemmaPremiseFormula#getAtomic <em>Atomic</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.PrimaryLemmaPremiseFormula#getAlwaysImp <em>Always Imp</em>}</li>
- *   <li>{@link su.nsk.iae.rpl.rPL.PrimaryLemmaPremiseFormula#getInst <em>Inst</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.PrimaryLemmaPremiseFormula#getNestedFormula <em>Nested Formula</em>}</li>
  * </ul>
  *
@@ -68,28 +67,6 @@ public interface PrimaryLemmaPremiseFormula extends ConjunctionLemmaPremiseFormu
    * @generated
    */
   void setAlwaysImp(AlwaysImplication value);
-
-  /**
-   * Returns the value of the '<em><b>Inst</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Inst</em>' containment reference.
-   * @see #setInst(PastExtraInvariantPatternInstance)
-   * @see su.nsk.iae.rpl.rPL.RPLPackage#getPrimaryLemmaPremiseFormula_Inst()
-   * @model containment="true"
-   * @generated
-   */
-  PastExtraInvariantPatternInstance getInst();
-
-  /**
-   * Sets the value of the '{@link su.nsk.iae.rpl.rPL.PrimaryLemmaPremiseFormula#getInst <em>Inst</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Inst</em>' containment reference.
-   * @see #getInst()
-   * @generated
-   */
-  void setInst(PastExtraInvariantPatternInstance value);
 
   /**
    * Returns the value of the '<em><b>Nested Formula</b></em>' containment reference.

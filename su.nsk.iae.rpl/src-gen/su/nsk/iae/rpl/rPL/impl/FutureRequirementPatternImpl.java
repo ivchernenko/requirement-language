@@ -33,37 +33,16 @@ import su.nsk.iae.rpl.rPL.RegularFormulaParameter;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link su.nsk.iae.rpl.rPL.impl.FutureRequirementPatternImpl#getName <em>Name</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.impl.FutureRequirementPatternImpl#getCParams <em>CParams</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.impl.FutureRequirementPatternImpl#getFmParams <em>Fm Params</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.impl.FutureRequirementPatternImpl#getExtraInvPattern <em>Extra Inv Pattern</em>}</li>
- *   <li>{@link su.nsk.iae.rpl.rPL.impl.FutureRequirementPatternImpl#getLessas <em>Lessas</em>}</li>
+ *   <li>{@link su.nsk.iae.rpl.rPL.impl.FutureRequirementPatternImpl#getLemmas <em>Lemmas</em>}</li>
  * </ul>
  *
  * @generated
  */
 public class FutureRequirementPatternImpl extends ElementImpl implements FutureRequirementPattern
 {
-  /**
-   * The default value of the '{@link #getName() <em>Name</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getName()
-   * @generated
-   * @ordered
-   */
-  protected static final String NAME_EDEFAULT = null;
-
-  /**
-   * The cached value of the '{@link #getName() <em>Name</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getName()
-   * @generated
-   * @ordered
-   */
-  protected String name = NAME_EDEFAULT;
-
   /**
    * The cached value of the '{@link #getCParams() <em>CParams</em>}' containment reference list.
    * <!-- begin-user-doc -->
@@ -95,14 +74,14 @@ public class FutureRequirementPatternImpl extends ElementImpl implements FutureR
   protected FutureExtraInvariantPattern extraInvPattern;
 
   /**
-   * The cached value of the '{@link #getLessas() <em>Lessas</em>}' containment reference.
+   * The cached value of the '{@link #getLemmas() <em>Lemmas</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #getLessas()
+   * @see #getLemmas()
    * @generated
    * @ordered
    */
-  protected FutureLemmas lessas;
+  protected FutureLemmas lemmas;
 
   /**
    * <!-- begin-user-doc -->
@@ -123,31 +102,6 @@ public class FutureRequirementPatternImpl extends ElementImpl implements FutureR
   protected EClass eStaticClass()
   {
     return RPLPackage.Literals.FUTURE_REQUIREMENT_PATTERN;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public String getName()
-  {
-    return name;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setName(String newName)
-  {
-    String oldName = name;
-    name = newName;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, RPLPackage.FUTURE_REQUIREMENT_PATTERN__NAME, oldName, name));
   }
 
   /**
@@ -231,9 +185,9 @@ public class FutureRequirementPatternImpl extends ElementImpl implements FutureR
    * @generated
    */
   @Override
-  public FutureLemmas getLessas()
+  public FutureLemmas getLemmas()
   {
-    return lessas;
+    return lemmas;
   }
 
   /**
@@ -241,13 +195,13 @@ public class FutureRequirementPatternImpl extends ElementImpl implements FutureR
    * <!-- end-user-doc -->
    * @generated
    */
-  public NotificationChain basicSetLessas(FutureLemmas newLessas, NotificationChain msgs)
+  public NotificationChain basicSetLemmas(FutureLemmas newLemmas, NotificationChain msgs)
   {
-    FutureLemmas oldLessas = lessas;
-    lessas = newLessas;
+    FutureLemmas oldLemmas = lemmas;
+    lemmas = newLemmas;
     if (eNotificationRequired())
     {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, RPLPackage.FUTURE_REQUIREMENT_PATTERN__LESSAS, oldLessas, newLessas);
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, RPLPackage.FUTURE_REQUIREMENT_PATTERN__LEMMAS, oldLemmas, newLemmas);
       if (msgs == null) msgs = notification; else msgs.add(notification);
     }
     return msgs;
@@ -259,20 +213,20 @@ public class FutureRequirementPatternImpl extends ElementImpl implements FutureR
    * @generated
    */
   @Override
-  public void setLessas(FutureLemmas newLessas)
+  public void setLemmas(FutureLemmas newLemmas)
   {
-    if (newLessas != lessas)
+    if (newLemmas != lemmas)
     {
       NotificationChain msgs = null;
-      if (lessas != null)
-        msgs = ((InternalEObject)lessas).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - RPLPackage.FUTURE_REQUIREMENT_PATTERN__LESSAS, null, msgs);
-      if (newLessas != null)
-        msgs = ((InternalEObject)newLessas).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - RPLPackage.FUTURE_REQUIREMENT_PATTERN__LESSAS, null, msgs);
-      msgs = basicSetLessas(newLessas, msgs);
+      if (lemmas != null)
+        msgs = ((InternalEObject)lemmas).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - RPLPackage.FUTURE_REQUIREMENT_PATTERN__LEMMAS, null, msgs);
+      if (newLemmas != null)
+        msgs = ((InternalEObject)newLemmas).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - RPLPackage.FUTURE_REQUIREMENT_PATTERN__LEMMAS, null, msgs);
+      msgs = basicSetLemmas(newLemmas, msgs);
       if (msgs != null) msgs.dispatch();
     }
     else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, RPLPackage.FUTURE_REQUIREMENT_PATTERN__LESSAS, newLessas, newLessas));
+      eNotify(new ENotificationImpl(this, Notification.SET, RPLPackage.FUTURE_REQUIREMENT_PATTERN__LEMMAS, newLemmas, newLemmas));
   }
 
   /**
@@ -289,8 +243,8 @@ public class FutureRequirementPatternImpl extends ElementImpl implements FutureR
         return ((InternalEList<?>)getCParams()).basicRemove(otherEnd, msgs);
       case RPLPackage.FUTURE_REQUIREMENT_PATTERN__FM_PARAMS:
         return ((InternalEList<?>)getFmParams()).basicRemove(otherEnd, msgs);
-      case RPLPackage.FUTURE_REQUIREMENT_PATTERN__LESSAS:
-        return basicSetLessas(null, msgs);
+      case RPLPackage.FUTURE_REQUIREMENT_PATTERN__LEMMAS:
+        return basicSetLemmas(null, msgs);
     }
     return super.eInverseRemove(otherEnd, featureID, msgs);
   }
@@ -305,8 +259,6 @@ public class FutureRequirementPatternImpl extends ElementImpl implements FutureR
   {
     switch (featureID)
     {
-      case RPLPackage.FUTURE_REQUIREMENT_PATTERN__NAME:
-        return getName();
       case RPLPackage.FUTURE_REQUIREMENT_PATTERN__CPARAMS:
         return getCParams();
       case RPLPackage.FUTURE_REQUIREMENT_PATTERN__FM_PARAMS:
@@ -314,8 +266,8 @@ public class FutureRequirementPatternImpl extends ElementImpl implements FutureR
       case RPLPackage.FUTURE_REQUIREMENT_PATTERN__EXTRA_INV_PATTERN:
         if (resolve) return getExtraInvPattern();
         return basicGetExtraInvPattern();
-      case RPLPackage.FUTURE_REQUIREMENT_PATTERN__LESSAS:
-        return getLessas();
+      case RPLPackage.FUTURE_REQUIREMENT_PATTERN__LEMMAS:
+        return getLemmas();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -331,9 +283,6 @@ public class FutureRequirementPatternImpl extends ElementImpl implements FutureR
   {
     switch (featureID)
     {
-      case RPLPackage.FUTURE_REQUIREMENT_PATTERN__NAME:
-        setName((String)newValue);
-        return;
       case RPLPackage.FUTURE_REQUIREMENT_PATTERN__CPARAMS:
         getCParams().clear();
         getCParams().addAll((Collection<? extends ConstantParameter>)newValue);
@@ -345,8 +294,8 @@ public class FutureRequirementPatternImpl extends ElementImpl implements FutureR
       case RPLPackage.FUTURE_REQUIREMENT_PATTERN__EXTRA_INV_PATTERN:
         setExtraInvPattern((FutureExtraInvariantPattern)newValue);
         return;
-      case RPLPackage.FUTURE_REQUIREMENT_PATTERN__LESSAS:
-        setLessas((FutureLemmas)newValue);
+      case RPLPackage.FUTURE_REQUIREMENT_PATTERN__LEMMAS:
+        setLemmas((FutureLemmas)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -362,9 +311,6 @@ public class FutureRequirementPatternImpl extends ElementImpl implements FutureR
   {
     switch (featureID)
     {
-      case RPLPackage.FUTURE_REQUIREMENT_PATTERN__NAME:
-        setName(NAME_EDEFAULT);
-        return;
       case RPLPackage.FUTURE_REQUIREMENT_PATTERN__CPARAMS:
         getCParams().clear();
         return;
@@ -374,8 +320,8 @@ public class FutureRequirementPatternImpl extends ElementImpl implements FutureR
       case RPLPackage.FUTURE_REQUIREMENT_PATTERN__EXTRA_INV_PATTERN:
         setExtraInvPattern((FutureExtraInvariantPattern)null);
         return;
-      case RPLPackage.FUTURE_REQUIREMENT_PATTERN__LESSAS:
-        setLessas((FutureLemmas)null);
+      case RPLPackage.FUTURE_REQUIREMENT_PATTERN__LEMMAS:
+        setLemmas((FutureLemmas)null);
         return;
     }
     super.eUnset(featureID);
@@ -391,35 +337,16 @@ public class FutureRequirementPatternImpl extends ElementImpl implements FutureR
   {
     switch (featureID)
     {
-      case RPLPackage.FUTURE_REQUIREMENT_PATTERN__NAME:
-        return NAME_EDEFAULT == null ? name != null : !NAME_EDEFAULT.equals(name);
       case RPLPackage.FUTURE_REQUIREMENT_PATTERN__CPARAMS:
         return cParams != null && !cParams.isEmpty();
       case RPLPackage.FUTURE_REQUIREMENT_PATTERN__FM_PARAMS:
         return fmParams != null && !fmParams.isEmpty();
       case RPLPackage.FUTURE_REQUIREMENT_PATTERN__EXTRA_INV_PATTERN:
         return extraInvPattern != null;
-      case RPLPackage.FUTURE_REQUIREMENT_PATTERN__LESSAS:
-        return lessas != null;
+      case RPLPackage.FUTURE_REQUIREMENT_PATTERN__LEMMAS:
+        return lemmas != null;
     }
     return super.eIsSet(featureID);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public String toString()
-  {
-    if (eIsProxy()) return super.toString();
-
-    StringBuilder result = new StringBuilder(super.toString());
-    result.append(" (name: ");
-    result.append(name);
-    result.append(')');
-    return result.toString();
   }
 
 } //FutureRequirementPatternImpl

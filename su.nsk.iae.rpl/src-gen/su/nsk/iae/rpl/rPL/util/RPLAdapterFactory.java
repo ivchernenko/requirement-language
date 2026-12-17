@@ -101,21 +101,6 @@ public class RPLAdapterFactory extends AdapterFactoryImpl
         return createDerivedRequirementPatternAdapter();
       }
       @Override
-      public Adapter caseVariable(Variable object)
-      {
-        return createVariableAdapter();
-      }
-      @Override
-      public Adapter caseVarDeclaration(VarDeclaration object)
-      {
-        return createVarDeclarationAdapter();
-      }
-      @Override
-      public Adapter caseProgramVariable(ProgramVariable object)
-      {
-        return createProgramVariableAdapter();
-      }
-      @Override
       public Adapter caseUpdateStateVariable(UpdateStateVariable object)
       {
         return createUpdateStateVariableAdapter();
@@ -326,11 +311,6 @@ public class RPLAdapterFactory extends AdapterFactoryImpl
         return createRequirementAdapter();
       }
       @Override
-      public Adapter caseExtraInvariant(ExtraInvariant object)
-      {
-        return createExtraInvariantAdapter();
-      }
-      @Override
       public Adapter casePatternFreeFormulaParameterValue(PatternFreeFormulaParameterValue object)
       {
         return createPatternFreeFormulaParameterValueAdapter();
@@ -384,11 +364,6 @@ public class RPLAdapterFactory extends AdapterFactoryImpl
       public Adapter caseAlwaysImplicationParameterValue(AlwaysImplicationParameterValue object)
       {
         return createAlwaysImplicationParameterValueAdapter();
-      }
-      @Override
-      public Adapter casePastExtraInvariantPatternInstance(PastExtraInvariantPatternInstance object)
-      {
-        return createPastExtraInvariantPatternInstanceAdapter();
       }
       @Override
       public Adapter caseConjunction(Conjunction object)
@@ -488,51 +463,6 @@ public class RPLAdapterFactory extends AdapterFactoryImpl
    * @generated
    */
   public Adapter createDerivedRequirementPatternAdapter()
-  {
-    return null;
-  }
-
-  /**
-   * Creates a new adapter for an object of class '{@link su.nsk.iae.rpl.rPL.Variable <em>Variable</em>}'.
-   * <!-- begin-user-doc -->
-   * This default implementation returns null so that we can easily ignore cases;
-   * it's useful to ignore a case when inheritance will catch all the cases anyway.
-   * <!-- end-user-doc -->
-   * @return the new adapter.
-   * @see su.nsk.iae.rpl.rPL.Variable
-   * @generated
-   */
-  public Adapter createVariableAdapter()
-  {
-    return null;
-  }
-
-  /**
-   * Creates a new adapter for an object of class '{@link su.nsk.iae.rpl.rPL.VarDeclaration <em>Var Declaration</em>}'.
-   * <!-- begin-user-doc -->
-   * This default implementation returns null so that we can easily ignore cases;
-   * it's useful to ignore a case when inheritance will catch all the cases anyway.
-   * <!-- end-user-doc -->
-   * @return the new adapter.
-   * @see su.nsk.iae.rpl.rPL.VarDeclaration
-   * @generated
-   */
-  public Adapter createVarDeclarationAdapter()
-  {
-    return null;
-  }
-
-  /**
-   * Creates a new adapter for an object of class '{@link su.nsk.iae.rpl.rPL.ProgramVariable <em>Program Variable</em>}'.
-   * <!-- begin-user-doc -->
-   * This default implementation returns null so that we can easily ignore cases;
-   * it's useful to ignore a case when inheritance will catch all the cases anyway.
-   * <!-- end-user-doc -->
-   * @return the new adapter.
-   * @see su.nsk.iae.rpl.rPL.ProgramVariable
-   * @generated
-   */
-  public Adapter createProgramVariableAdapter()
   {
     return null;
   }
@@ -1168,21 +1098,6 @@ public class RPLAdapterFactory extends AdapterFactoryImpl
   }
 
   /**
-   * Creates a new adapter for an object of class '{@link su.nsk.iae.rpl.rPL.ExtraInvariant <em>Extra Invariant</em>}'.
-   * <!-- begin-user-doc -->
-   * This default implementation returns null so that we can easily ignore cases;
-   * it's useful to ignore a case when inheritance will catch all the cases anyway.
-   * <!-- end-user-doc -->
-   * @return the new adapter.
-   * @see su.nsk.iae.rpl.rPL.ExtraInvariant
-   * @generated
-   */
-  public Adapter createExtraInvariantAdapter()
-  {
-    return null;
-  }
-
-  /**
    * Creates a new adapter for an object of class '{@link su.nsk.iae.rpl.rPL.PatternFreeFormulaParameterValue <em>Pattern Free Formula Parameter Value</em>}'.
    * <!-- begin-user-doc -->
    * This default implementation returns null so that we can easily ignore cases;
@@ -1343,21 +1258,6 @@ public class RPLAdapterFactory extends AdapterFactoryImpl
    * @generated
    */
   public Adapter createAlwaysImplicationParameterValueAdapter()
-  {
-    return null;
-  }
-
-  /**
-   * Creates a new adapter for an object of class '{@link su.nsk.iae.rpl.rPL.PastExtraInvariantPatternInstance <em>Past Extra Invariant Pattern Instance</em>}'.
-   * <!-- begin-user-doc -->
-   * This default implementation returns null so that we can easily ignore cases;
-   * it's useful to ignore a case when inheritance will catch all the cases anyway.
-   * <!-- end-user-doc -->
-   * @return the new adapter.
-   * @see su.nsk.iae.rpl.rPL.PastExtraInvariantPatternInstance
-   * @generated
-   */
-  public Adapter createPastExtraInvariantPatternInstanceAdapter()
   {
     return null;
   }

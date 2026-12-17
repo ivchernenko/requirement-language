@@ -125,7 +125,6 @@ public class ExtraInvariantPattern {
 		UpdateStateVariable current = factory.createUpdateStateVariable();
 		current.setName("s1");
 		for (int i = 0; i < regFmParams.size(); i++) {
-			RegularFormulaParameter fmParam = regFmParams.get(i);
 			SimpleFormulaParameter sParam = factory.createSimpleFormulaParameter();
 			sParam.setName(reqParams.get(i).getName());
 			particularParams.add(sParam);

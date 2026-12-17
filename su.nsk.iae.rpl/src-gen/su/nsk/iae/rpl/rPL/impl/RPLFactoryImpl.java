@@ -71,9 +71,6 @@ public class RPLFactoryImpl extends EFactoryImpl implements RPLFactory
       case RPLPackage.ELEMENT: return createElement();
       case RPLPackage.BASIC_REQUIREMENT_PATTERN: return createBasicRequirementPattern();
       case RPLPackage.DERIVED_REQUIREMENT_PATTERN: return createDerivedRequirementPattern();
-      case RPLPackage.VARIABLE: return createVariable();
-      case RPLPackage.VAR_DECLARATION: return createVarDeclaration();
-      case RPLPackage.PROGRAM_VARIABLE: return createProgramVariable();
       case RPLPackage.UPDATE_STATE_VARIABLE: return createUpdateStateVariable();
       case RPLPackage.CONSTANT_PARAMETER: return createConstantParameter();
       case RPLPackage.FORMULA_PARAMETER: return createFormulaParameter();
@@ -116,7 +113,6 @@ public class RPLFactoryImpl extends EFactoryImpl implements RPLFactory
       case RPLPackage.CONJUNCTION_PATTERN_FREE_FORMULA: return createConjunctionPatternFreeFormula();
       case RPLPackage.PRIMARY_PATTERN_FREE_FORMULA: return createPrimaryPatternFreeFormula();
       case RPLPackage.REQUIREMENT: return createRequirement();
-      case RPLPackage.EXTRA_INVARIANT: return createExtraInvariant();
       case RPLPackage.PATTERN_FREE_FORMULA_PARAMETER_VALUE: return createPatternFreeFormulaParameterValue();
       case RPLPackage.FUTURE_LEMMAS: return createFutureLemmas();
       case RPLPackage.PAST_LEMMAS: return createPastLemmas();
@@ -128,7 +124,6 @@ public class RPLFactoryImpl extends EFactoryImpl implements RPLFactory
       case RPLPackage.PRIMARY_LEMMA_PREMISE_FORMULA: return createPrimaryLemmaPremiseFormula();
       case RPLPackage.ALWAYS_IMPLICATION: return createAlwaysImplication();
       case RPLPackage.ALWAYS_IMPLICATION_PARAMETER_VALUE: return createAlwaysImplicationParameterValue();
-      case RPLPackage.PAST_EXTRA_INVARIANT_PATTERN_INSTANCE: return createPastExtraInvariantPatternInstance();
       case RPLPackage.CONJUNCTION: return createConjunction();
       default:
         throw new IllegalArgumentException("The class '" + eClass.getName() + "' is not a valid classifier");
@@ -243,42 +238,6 @@ public class RPLFactoryImpl extends EFactoryImpl implements RPLFactory
   {
     DerivedRequirementPatternImpl derivedRequirementPattern = new DerivedRequirementPatternImpl();
     return derivedRequirementPattern;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public Variable createVariable()
-  {
-    VariableImpl variable = new VariableImpl();
-    return variable;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public VarDeclaration createVarDeclaration()
-  {
-    VarDeclarationImpl varDeclaration = new VarDeclarationImpl();
-    return varDeclaration;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public ProgramVariable createProgramVariable()
-  {
-    ProgramVariableImpl programVariable = new ProgramVariableImpl();
-    return programVariable;
   }
 
   /**
@@ -791,18 +750,6 @@ public class RPLFactoryImpl extends EFactoryImpl implements RPLFactory
    * @generated
    */
   @Override
-  public ExtraInvariant createExtraInvariant()
-  {
-    ExtraInvariantImpl extraInvariant = new ExtraInvariantImpl();
-    return extraInvariant;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public PatternFreeFormulaParameterValue createPatternFreeFormulaParameterValue()
   {
     PatternFreeFormulaParameterValueImpl patternFreeFormulaParameterValue = new PatternFreeFormulaParameterValueImpl();
@@ -927,18 +874,6 @@ public class RPLFactoryImpl extends EFactoryImpl implements RPLFactory
   {
     AlwaysImplicationParameterValueImpl alwaysImplicationParameterValue = new AlwaysImplicationParameterValueImpl();
     return alwaysImplicationParameterValue;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public PastExtraInvariantPatternInstance createPastExtraInvariantPatternInstance()
-  {
-    PastExtraInvariantPatternInstanceImpl pastExtraInvariantPatternInstance = new PastExtraInvariantPatternInstanceImpl();
-    return pastExtraInvariantPatternInstance;
   }
 
   /**

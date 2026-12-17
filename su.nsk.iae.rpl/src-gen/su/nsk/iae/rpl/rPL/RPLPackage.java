@@ -143,13 +143,22 @@ public interface RPLPackage extends EPackage
   int ELEMENT = 2;
 
   /**
+   * The feature id for the '<em><b>Name</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int ELEMENT__NAME = 0;
+
+  /**
    * The number of structural features of the '<em>Element</em>' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int ELEMENT_FEATURE_COUNT = 0;
+  int ELEMENT_FEATURE_COUNT = 1;
 
   /**
    * The meta object id for the '{@link su.nsk.iae.rpl.rPL.impl.BasicRequirementPatternImpl <em>Basic Requirement Pattern</em>}' class.
@@ -187,7 +196,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int DERIVED_REQUIREMENT_PATTERN__NAME = ELEMENT_FEATURE_COUNT + 0;
+  int DERIVED_REQUIREMENT_PATTERN__NAME = ELEMENT__NAME;
 
   /**
    * The feature id for the '<em><b>CParams</b></em>' containment reference list.
@@ -196,7 +205,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int DERIVED_REQUIREMENT_PATTERN__CPARAMS = ELEMENT_FEATURE_COUNT + 1;
+  int DERIVED_REQUIREMENT_PATTERN__CPARAMS = ELEMENT_FEATURE_COUNT + 0;
 
   /**
    * The feature id for the '<em><b>Simple Fm Params</b></em>' containment reference list.
@@ -205,7 +214,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int DERIVED_REQUIREMENT_PATTERN__SIMPLE_FM_PARAMS = ELEMENT_FEATURE_COUNT + 2;
+  int DERIVED_REQUIREMENT_PATTERN__SIMPLE_FM_PARAMS = ELEMENT_FEATURE_COUNT + 1;
 
   /**
    * The feature id for the '<em><b>Fm Params</b></em>' containment reference list.
@@ -214,7 +223,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int DERIVED_REQUIREMENT_PATTERN__FM_PARAMS = ELEMENT_FEATURE_COUNT + 3;
+  int DERIVED_REQUIREMENT_PATTERN__FM_PARAMS = ELEMENT_FEATURE_COUNT + 2;
 
   /**
    * The feature id for the '<em><b>Definition</b></em>' containment reference.
@@ -223,7 +232,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int DERIVED_REQUIREMENT_PATTERN__DEFINITION = ELEMENT_FEATURE_COUNT + 4;
+  int DERIVED_REQUIREMENT_PATTERN__DEFINITION = ELEMENT_FEATURE_COUNT + 3;
 
   /**
    * The feature id for the '<em><b>Extra Inv Pattern</b></em>' reference.
@@ -232,7 +241,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int DERIVED_REQUIREMENT_PATTERN__EXTRA_INV_PATTERN = ELEMENT_FEATURE_COUNT + 5;
+  int DERIVED_REQUIREMENT_PATTERN__EXTRA_INV_PATTERN = ELEMENT_FEATURE_COUNT + 4;
 
   /**
    * The feature id for the '<em><b>Lemmas</b></em>' containment reference.
@@ -241,7 +250,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int DERIVED_REQUIREMENT_PATTERN__LEMMAS = ELEMENT_FEATURE_COUNT + 6;
+  int DERIVED_REQUIREMENT_PATTERN__LEMMAS = ELEMENT_FEATURE_COUNT + 5;
 
   /**
    * The number of structural features of the '<em>Derived Requirement Pattern</em>' class.
@@ -250,91 +259,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int DERIVED_REQUIREMENT_PATTERN_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 7;
-
-  /**
-   * The meta object id for the '{@link su.nsk.iae.rpl.rPL.impl.VariableImpl <em>Variable</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see su.nsk.iae.rpl.rPL.impl.VariableImpl
-   * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getVariable()
-   * @generated
-   */
-  int VARIABLE = 5;
-
-  /**
-   * The feature id for the '<em><b>Name</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int VARIABLE__NAME = 0;
-
-  /**
-   * The number of structural features of the '<em>Variable</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int VARIABLE_FEATURE_COUNT = 1;
-
-  /**
-   * The meta object id for the '{@link su.nsk.iae.rpl.rPL.impl.VarDeclarationImpl <em>Var Declaration</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see su.nsk.iae.rpl.rPL.impl.VarDeclarationImpl
-   * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getVarDeclaration()
-   * @generated
-   */
-  int VAR_DECLARATION = 6;
-
-  /**
-   * The feature id for the '<em><b>Vars</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int VAR_DECLARATION__VARS = ELEMENT_FEATURE_COUNT + 0;
-
-  /**
-   * The number of structural features of the '<em>Var Declaration</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int VAR_DECLARATION_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 1;
-
-  /**
-   * The meta object id for the '{@link su.nsk.iae.rpl.rPL.impl.ProgramVariableImpl <em>Program Variable</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see su.nsk.iae.rpl.rPL.impl.ProgramVariableImpl
-   * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getProgramVariable()
-   * @generated
-   */
-  int PROGRAM_VARIABLE = 7;
-
-  /**
-   * The feature id for the '<em><b>Name</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int PROGRAM_VARIABLE__NAME = VARIABLE__NAME;
-
-  /**
-   * The number of structural features of the '<em>Program Variable</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int PROGRAM_VARIABLE_FEATURE_COUNT = VARIABLE_FEATURE_COUNT + 0;
+  int DERIVED_REQUIREMENT_PATTERN_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 6;
 
   /**
    * The meta object id for the '{@link su.nsk.iae.rpl.rPL.impl.UpdateStateVariableImpl <em>Update State Variable</em>}' class.
@@ -344,7 +269,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getUpdateStateVariable()
    * @generated
    */
-  int UPDATE_STATE_VARIABLE = 8;
+  int UPDATE_STATE_VARIABLE = 5;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -372,7 +297,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getConstantParameter()
    * @generated
    */
-  int CONSTANT_PARAMETER = 9;
+  int CONSTANT_PARAMETER = 6;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -381,7 +306,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int CONSTANT_PARAMETER__NAME = VARIABLE__NAME;
+  int CONSTANT_PARAMETER__NAME = 0;
 
   /**
    * The number of structural features of the '<em>Constant Parameter</em>' class.
@@ -390,7 +315,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int CONSTANT_PARAMETER_FEATURE_COUNT = VARIABLE_FEATURE_COUNT + 0;
+  int CONSTANT_PARAMETER_FEATURE_COUNT = 1;
 
   /**
    * The meta object id for the '{@link su.nsk.iae.rpl.rPL.impl.FormulaParameterImpl <em>Formula Parameter</em>}' class.
@@ -400,7 +325,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getFormulaParameter()
    * @generated
    */
-  int FORMULA_PARAMETER = 10;
+  int FORMULA_PARAMETER = 7;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -428,7 +353,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getSimpleFormulaParameter()
    * @generated
    */
-  int SIMPLE_FORMULA_PARAMETER = 11;
+  int SIMPLE_FORMULA_PARAMETER = 8;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -465,7 +390,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getRegularFormulaParameter()
    * @generated
    */
-  int REGULAR_FORMULA_PARAMETER = 12;
+  int REGULAR_FORMULA_PARAMETER = 9;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -493,7 +418,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getFunctionalParameter()
    * @generated
    */
-  int FUNCTIONAL_PARAMETER = 13;
+  int FUNCTIONAL_PARAMETER = 10;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -521,7 +446,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getFormula()
    * @generated
    */
-  int FORMULA = 14;
+  int FORMULA = 11;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -558,7 +483,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getConjunctionFormula()
    * @generated
    */
-  int CONJUNCTION_FORMULA = 15;
+  int CONJUNCTION_FORMULA = 12;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -595,7 +520,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getPrimaryFormula()
    * @generated
    */
-  int PRIMARY_FORMULA = 16;
+  int PRIMARY_FORMULA = 13;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -650,7 +575,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getOuterRequirementPatternInstance()
    * @generated
    */
-  int OUTER_REQUIREMENT_PATTERN_INSTANCE = 17;
+  int OUTER_REQUIREMENT_PATTERN_INSTANCE = 14;
 
   /**
    * The feature id for the '<em><b>Pattern</b></em>' reference.
@@ -705,7 +630,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getOuterRequirementPattern()
    * @generated
    */
-  int OUTER_REQUIREMENT_PATTERN = 18;
+  int OUTER_REQUIREMENT_PATTERN = 15;
 
   /**
    * The number of structural features of the '<em>Outer Requirement Pattern</em>' class.
@@ -724,7 +649,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getFormulaParameterValue()
    * @generated
    */
-  int FORMULA_PARAMETER_VALUE = 19;
+  int FORMULA_PARAMETER_VALUE = 16;
 
   /**
    * The feature id for the '<em><b>States</b></em>' containment reference list.
@@ -761,7 +686,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getInnerFormula()
    * @generated
    */
-  int INNER_FORMULA = 20;
+  int INNER_FORMULA = 17;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -798,7 +723,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getConjunctionInnerFormula()
    * @generated
    */
-  int CONJUNCTION_INNER_FORMULA = 21;
+  int CONJUNCTION_INNER_FORMULA = 18;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -835,7 +760,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getPrimaryInnerFormula()
    * @generated
    */
-  int PRIMARY_INNER_FORMULA = 22;
+  int PRIMARY_INNER_FORMULA = 19;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -899,7 +824,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getNegationFormula()
    * @generated
    */
-  int NEGATION_FORMULA = 23;
+  int NEGATION_FORMULA = 20;
 
   /**
    * The feature id for the '<em><b>Neg</b></em>' attribute.
@@ -936,7 +861,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getAtomicFormula()
    * @generated
    */
-  int ATOMIC_FORMULA = 24;
+  int ATOMIC_FORMULA = 21;
 
   /**
    * The feature id for the '<em><b>Bool Literal</b></em>' attribute.
@@ -991,7 +916,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getBasicRequirementPatternInstance()
    * @generated
    */
-  int BASIC_REQUIREMENT_PATTERN_INSTANCE = 25;
+  int BASIC_REQUIREMENT_PATTERN_INSTANCE = 22;
 
   /**
    * The feature id for the '<em><b>Pattern</b></em>' reference.
@@ -1055,7 +980,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getFutureRequirementPattern()
    * @generated
    */
-  int FUTURE_REQUIREMENT_PATTERN = 26;
+  int FUTURE_REQUIREMENT_PATTERN = 23;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -1064,7 +989,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int FUTURE_REQUIREMENT_PATTERN__NAME = ELEMENT_FEATURE_COUNT + 0;
+  int FUTURE_REQUIREMENT_PATTERN__NAME = ELEMENT__NAME;
 
   /**
    * The feature id for the '<em><b>CParams</b></em>' containment reference list.
@@ -1073,7 +998,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int FUTURE_REQUIREMENT_PATTERN__CPARAMS = ELEMENT_FEATURE_COUNT + 1;
+  int FUTURE_REQUIREMENT_PATTERN__CPARAMS = ELEMENT_FEATURE_COUNT + 0;
 
   /**
    * The feature id for the '<em><b>Fm Params</b></em>' containment reference list.
@@ -1082,7 +1007,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int FUTURE_REQUIREMENT_PATTERN__FM_PARAMS = ELEMENT_FEATURE_COUNT + 2;
+  int FUTURE_REQUIREMENT_PATTERN__FM_PARAMS = ELEMENT_FEATURE_COUNT + 1;
 
   /**
    * The feature id for the '<em><b>Extra Inv Pattern</b></em>' reference.
@@ -1091,16 +1016,16 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int FUTURE_REQUIREMENT_PATTERN__EXTRA_INV_PATTERN = ELEMENT_FEATURE_COUNT + 3;
+  int FUTURE_REQUIREMENT_PATTERN__EXTRA_INV_PATTERN = ELEMENT_FEATURE_COUNT + 2;
 
   /**
-   * The feature id for the '<em><b>Lessas</b></em>' containment reference.
+   * The feature id for the '<em><b>Lemmas</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int FUTURE_REQUIREMENT_PATTERN__LESSAS = ELEMENT_FEATURE_COUNT + 4;
+  int FUTURE_REQUIREMENT_PATTERN__LEMMAS = ELEMENT_FEATURE_COUNT + 3;
 
   /**
    * The number of structural features of the '<em>Future Requirement Pattern</em>' class.
@@ -1109,7 +1034,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int FUTURE_REQUIREMENT_PATTERN_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 5;
+  int FUTURE_REQUIREMENT_PATTERN_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 4;
 
   /**
    * The meta object id for the '{@link su.nsk.iae.rpl.rPL.impl.PastRequirementPatternImpl <em>Past Requirement Pattern</em>}' class.
@@ -1119,7 +1044,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getPastRequirementPattern()
    * @generated
    */
-  int PAST_REQUIREMENT_PATTERN = 27;
+  int PAST_REQUIREMENT_PATTERN = 24;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -1128,7 +1053,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int PAST_REQUIREMENT_PATTERN__NAME = ELEMENT_FEATURE_COUNT + 0;
+  int PAST_REQUIREMENT_PATTERN__NAME = ELEMENT__NAME;
 
   /**
    * The feature id for the '<em><b>CParams</b></em>' containment reference list.
@@ -1137,7 +1062,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int PAST_REQUIREMENT_PATTERN__CPARAMS = ELEMENT_FEATURE_COUNT + 1;
+  int PAST_REQUIREMENT_PATTERN__CPARAMS = ELEMENT_FEATURE_COUNT + 0;
 
   /**
    * The feature id for the '<em><b>Fm Params</b></em>' containment reference list.
@@ -1146,7 +1071,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int PAST_REQUIREMENT_PATTERN__FM_PARAMS = ELEMENT_FEATURE_COUNT + 2;
+  int PAST_REQUIREMENT_PATTERN__FM_PARAMS = ELEMENT_FEATURE_COUNT + 1;
 
   /**
    * The feature id for the '<em><b>Extra Inv Pattern</b></em>' reference.
@@ -1155,7 +1080,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int PAST_REQUIREMENT_PATTERN__EXTRA_INV_PATTERN = ELEMENT_FEATURE_COUNT + 3;
+  int PAST_REQUIREMENT_PATTERN__EXTRA_INV_PATTERN = ELEMENT_FEATURE_COUNT + 2;
 
   /**
    * The feature id for the '<em><b>Lemmas</b></em>' containment reference.
@@ -1164,7 +1089,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int PAST_REQUIREMENT_PATTERN__LEMMAS = ELEMENT_FEATURE_COUNT + 4;
+  int PAST_REQUIREMENT_PATTERN__LEMMAS = ELEMENT_FEATURE_COUNT + 3;
 
   /**
    * The number of structural features of the '<em>Past Requirement Pattern</em>' class.
@@ -1173,7 +1098,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int PAST_REQUIREMENT_PATTERN_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 5;
+  int PAST_REQUIREMENT_PATTERN_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 4;
 
   /**
    * The meta object id for the '{@link su.nsk.iae.rpl.rPL.impl.FutureExtraInvariantPatternImpl <em>Future Extra Invariant Pattern</em>}' class.
@@ -1183,7 +1108,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getFutureExtraInvariantPattern()
    * @generated
    */
-  int FUTURE_EXTRA_INVARIANT_PATTERN = 28;
+  int FUTURE_EXTRA_INVARIANT_PATTERN = 25;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -1192,7 +1117,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int FUTURE_EXTRA_INVARIANT_PATTERN__NAME = ELEMENT_FEATURE_COUNT + 0;
+  int FUTURE_EXTRA_INVARIANT_PATTERN__NAME = ELEMENT__NAME;
 
   /**
    * The feature id for the '<em><b>CParams</b></em>' containment reference list.
@@ -1201,7 +1126,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int FUTURE_EXTRA_INVARIANT_PATTERN__CPARAMS = ELEMENT_FEATURE_COUNT + 1;
+  int FUTURE_EXTRA_INVARIANT_PATTERN__CPARAMS = ELEMENT_FEATURE_COUNT + 0;
 
   /**
    * The feature id for the '<em><b>Fn Params</b></em>' containment reference list.
@@ -1210,7 +1135,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int FUTURE_EXTRA_INVARIANT_PATTERN__FN_PARAMS = ELEMENT_FEATURE_COUNT + 2;
+  int FUTURE_EXTRA_INVARIANT_PATTERN__FN_PARAMS = ELEMENT_FEATURE_COUNT + 1;
 
   /**
    * The feature id for the '<em><b>Fm Params</b></em>' containment reference list.
@@ -1219,7 +1144,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int FUTURE_EXTRA_INVARIANT_PATTERN__FM_PARAMS = ELEMENT_FEATURE_COUNT + 3;
+  int FUTURE_EXTRA_INVARIANT_PATTERN__FM_PARAMS = ELEMENT_FEATURE_COUNT + 2;
 
   /**
    * The feature id for the '<em><b>Lemmas</b></em>' containment reference.
@@ -1228,7 +1153,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int FUTURE_EXTRA_INVARIANT_PATTERN__LEMMAS = ELEMENT_FEATURE_COUNT + 4;
+  int FUTURE_EXTRA_INVARIANT_PATTERN__LEMMAS = ELEMENT_FEATURE_COUNT + 3;
 
   /**
    * The number of structural features of the '<em>Future Extra Invariant Pattern</em>' class.
@@ -1237,7 +1162,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int FUTURE_EXTRA_INVARIANT_PATTERN_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 5;
+  int FUTURE_EXTRA_INVARIANT_PATTERN_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 4;
 
   /**
    * The meta object id for the '{@link su.nsk.iae.rpl.rPL.impl.PastExtraInvariantPatternImpl <em>Past Extra Invariant Pattern</em>}' class.
@@ -1247,7 +1172,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getPastExtraInvariantPattern()
    * @generated
    */
-  int PAST_EXTRA_INVARIANT_PATTERN = 29;
+  int PAST_EXTRA_INVARIANT_PATTERN = 26;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -1256,7 +1181,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int PAST_EXTRA_INVARIANT_PATTERN__NAME = ELEMENT_FEATURE_COUNT + 0;
+  int PAST_EXTRA_INVARIANT_PATTERN__NAME = ELEMENT__NAME;
 
   /**
    * The feature id for the '<em><b>CParams</b></em>' containment reference list.
@@ -1265,7 +1190,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int PAST_EXTRA_INVARIANT_PATTERN__CPARAMS = ELEMENT_FEATURE_COUNT + 1;
+  int PAST_EXTRA_INVARIANT_PATTERN__CPARAMS = ELEMENT_FEATURE_COUNT + 0;
 
   /**
    * The feature id for the '<em><b>Fn Params</b></em>' containment reference list.
@@ -1274,7 +1199,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int PAST_EXTRA_INVARIANT_PATTERN__FN_PARAMS = ELEMENT_FEATURE_COUNT + 2;
+  int PAST_EXTRA_INVARIANT_PATTERN__FN_PARAMS = ELEMENT_FEATURE_COUNT + 1;
 
   /**
    * The feature id for the '<em><b>Fm Params</b></em>' containment reference list.
@@ -1283,7 +1208,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int PAST_EXTRA_INVARIANT_PATTERN__FM_PARAMS = ELEMENT_FEATURE_COUNT + 3;
+  int PAST_EXTRA_INVARIANT_PATTERN__FM_PARAMS = ELEMENT_FEATURE_COUNT + 2;
 
   /**
    * The feature id for the '<em><b>Lemmas</b></em>' containment reference.
@@ -1292,7 +1217,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int PAST_EXTRA_INVARIANT_PATTERN__LEMMAS = ELEMENT_FEATURE_COUNT + 4;
+  int PAST_EXTRA_INVARIANT_PATTERN__LEMMAS = ELEMENT_FEATURE_COUNT + 3;
 
   /**
    * The number of structural features of the '<em>Past Extra Invariant Pattern</em>' class.
@@ -1301,7 +1226,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int PAST_EXTRA_INVARIANT_PATTERN_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 5;
+  int PAST_EXTRA_INVARIANT_PATTERN_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 4;
 
   /**
    * The meta object id for the '{@link su.nsk.iae.rpl.rPL.impl.DerivedExtraInvariantPatternImpl <em>Derived Extra Invariant Pattern</em>}' class.
@@ -1311,7 +1236,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getDerivedExtraInvariantPattern()
    * @generated
    */
-  int DERIVED_EXTRA_INVARIANT_PATTERN = 30;
+  int DERIVED_EXTRA_INVARIANT_PATTERN = 27;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -1320,7 +1245,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int DERIVED_EXTRA_INVARIANT_PATTERN__NAME = ELEMENT_FEATURE_COUNT + 0;
+  int DERIVED_EXTRA_INVARIANT_PATTERN__NAME = ELEMENT__NAME;
 
   /**
    * The feature id for the '<em><b>CParams</b></em>' containment reference list.
@@ -1329,7 +1254,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int DERIVED_EXTRA_INVARIANT_PATTERN__CPARAMS = ELEMENT_FEATURE_COUNT + 1;
+  int DERIVED_EXTRA_INVARIANT_PATTERN__CPARAMS = ELEMENT_FEATURE_COUNT + 0;
 
   /**
    * The feature id for the '<em><b>Fn Params</b></em>' containment reference list.
@@ -1338,7 +1263,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int DERIVED_EXTRA_INVARIANT_PATTERN__FN_PARAMS = ELEMENT_FEATURE_COUNT + 2;
+  int DERIVED_EXTRA_INVARIANT_PATTERN__FN_PARAMS = ELEMENT_FEATURE_COUNT + 1;
 
   /**
    * The feature id for the '<em><b>Simple Fm Params</b></em>' containment reference list.
@@ -1347,7 +1272,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int DERIVED_EXTRA_INVARIANT_PATTERN__SIMPLE_FM_PARAMS = ELEMENT_FEATURE_COUNT + 3;
+  int DERIVED_EXTRA_INVARIANT_PATTERN__SIMPLE_FM_PARAMS = ELEMENT_FEATURE_COUNT + 2;
 
   /**
    * The feature id for the '<em><b>Fm Params</b></em>' containment reference list.
@@ -1356,7 +1281,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int DERIVED_EXTRA_INVARIANT_PATTERN__FM_PARAMS = ELEMENT_FEATURE_COUNT + 4;
+  int DERIVED_EXTRA_INVARIANT_PATTERN__FM_PARAMS = ELEMENT_FEATURE_COUNT + 3;
 
   /**
    * The feature id for the '<em><b>Lemmas</b></em>' containment reference.
@@ -1365,7 +1290,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int DERIVED_EXTRA_INVARIANT_PATTERN__LEMMAS = ELEMENT_FEATURE_COUNT + 5;
+  int DERIVED_EXTRA_INVARIANT_PATTERN__LEMMAS = ELEMENT_FEATURE_COUNT + 4;
 
   /**
    * The number of structural features of the '<em>Derived Extra Invariant Pattern</em>' class.
@@ -1374,7 +1299,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int DERIVED_EXTRA_INVARIANT_PATTERN_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 6;
+  int DERIVED_EXTRA_INVARIANT_PATTERN_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 5;
 
   /**
    * The meta object id for the '{@link su.nsk.iae.rpl.rPL.impl.TermImpl <em>Term</em>}' class.
@@ -1384,7 +1309,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getTerm()
    * @generated
    */
-  int TERM = 31;
+  int TERM = 28;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -1421,7 +1346,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getConjunctionTerm()
    * @generated
    */
-  int CONJUNCTION_TERM = 32;
+  int CONJUNCTION_TERM = 29;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -1458,7 +1383,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getNegationTerm()
    * @generated
    */
-  int NEGATION_TERM = 33;
+  int NEGATION_TERM = 30;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -1495,7 +1420,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getEqTerm()
    * @generated
    */
-  int EQ_TERM = 34;
+  int EQ_TERM = 31;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -1541,7 +1466,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getCompareTerm()
    * @generated
    */
-  int COMPARE_TERM = 35;
+  int COMPARE_TERM = 32;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -1596,7 +1521,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getAddTerm()
    * @generated
    */
-  int ADD_TERM = 36;
+  int ADD_TERM = 33;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -1660,7 +1585,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getMulTerm()
    * @generated
    */
-  int MUL_TERM = 37;
+  int MUL_TERM = 34;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -1733,7 +1658,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getPowerTerm()
    * @generated
    */
-  int POWER_TERM = 38;
+  int POWER_TERM = 35;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -1806,7 +1731,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getUnaryTerm()
    * @generated
    */
-  int UNARY_TERM = 39;
+  int UNARY_TERM = 36;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -1888,7 +1813,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getPrimaryTerm()
    * @generated
    */
-  int PRIMARY_TERM = 40;
+  int PRIMARY_TERM = 37;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -2006,7 +1931,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getFunApplication()
    * @generated
    */
-  int FUN_APPLICATION = 41;
+  int FUN_APPLICATION = 38;
 
   /**
    * The feature id for the '<em><b>Fn Param</b></em>' reference.
@@ -2043,7 +1968,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getConstant()
    * @generated
    */
-  int CONSTANT = 42;
+  int CONSTANT = 39;
 
   /**
    * The feature id for the '<em><b>Num</b></em>' containment reference.
@@ -2080,7 +2005,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getNumericLiteral()
    * @generated
    */
-  int NUMERIC_LITERAL = 43;
+  int NUMERIC_LITERAL = 40;
 
   /**
    * The feature id for the '<em><b>Sig</b></em>' attribute.
@@ -2117,7 +2042,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getIntegerLiteral()
    * @generated
    */
-  int INTEGER_LITERAL = 44;
+  int INTEGER_LITERAL = 41;
 
   /**
    * The feature id for the '<em><b>Sig</b></em>' attribute.
@@ -2154,7 +2079,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getRealLiteral()
    * @generated
    */
-  int REAL_LITERAL = 45;
+  int REAL_LITERAL = 42;
 
   /**
    * The feature id for the '<em><b>Sig</b></em>' attribute.
@@ -2191,7 +2116,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getPatternFreeFormula()
    * @generated
    */
-  int PATTERN_FREE_FORMULA = 46;
+  int PATTERN_FREE_FORMULA = 43;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -2228,7 +2153,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getConjunctionPatternFreeFormula()
    * @generated
    */
-  int CONJUNCTION_PATTERN_FREE_FORMULA = 47;
+  int CONJUNCTION_PATTERN_FREE_FORMULA = 44;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -2265,7 +2190,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getPrimaryPatternFreeFormula()
    * @generated
    */
-  int PRIMARY_PATTERN_FREE_FORMULA = 48;
+  int PRIMARY_PATTERN_FREE_FORMULA = 45;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -2320,7 +2245,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getRequirement()
    * @generated
    */
-  int REQUIREMENT = 49;
+  int REQUIREMENT = 46;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -2329,7 +2254,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int REQUIREMENT__NAME = ELEMENT_FEATURE_COUNT + 0;
+  int REQUIREMENT__NAME = ELEMENT__NAME;
 
   /**
    * The feature id for the '<em><b>Pattern</b></em>' reference.
@@ -2338,16 +2263,16 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int REQUIREMENT__PATTERN = ELEMENT_FEATURE_COUNT + 1;
+  int REQUIREMENT__PATTERN = ELEMENT_FEATURE_COUNT + 0;
 
   /**
-   * The feature id for the '<em><b>Extra Inv</b></em>' reference.
+   * The feature id for the '<em><b>Extra Inv</b></em>' attribute.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int REQUIREMENT__EXTRA_INV = ELEMENT_FEATURE_COUNT + 2;
+  int REQUIREMENT__EXTRA_INV = ELEMENT_FEATURE_COUNT + 1;
 
   /**
    * The number of structural features of the '<em>Requirement</em>' class.
@@ -2356,44 +2281,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int REQUIREMENT_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 3;
-
-  /**
-   * The meta object id for the '{@link su.nsk.iae.rpl.rPL.impl.ExtraInvariantImpl <em>Extra Invariant</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see su.nsk.iae.rpl.rPL.impl.ExtraInvariantImpl
-   * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getExtraInvariant()
-   * @generated
-   */
-  int EXTRA_INVARIANT = 50;
-
-  /**
-   * The feature id for the '<em><b>Name</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int EXTRA_INVARIANT__NAME = ELEMENT_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Pattern</b></em>' reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int EXTRA_INVARIANT__PATTERN = ELEMENT_FEATURE_COUNT + 1;
-
-  /**
-   * The number of structural features of the '<em>Extra Invariant</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int EXTRA_INVARIANT_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 2;
+  int REQUIREMENT_FEATURE_COUNT = ELEMENT_FEATURE_COUNT + 2;
 
   /**
    * The meta object id for the '{@link su.nsk.iae.rpl.rPL.impl.PatternFreeFormulaParameterValueImpl <em>Pattern Free Formula Parameter Value</em>}' class.
@@ -2403,7 +2291,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getPatternFreeFormulaParameterValue()
    * @generated
    */
-  int PATTERN_FREE_FORMULA_PARAMETER_VALUE = 51;
+  int PATTERN_FREE_FORMULA_PARAMETER_VALUE = 47;
 
   /**
    * The feature id for the '<em><b>States</b></em>' containment reference list.
@@ -2440,7 +2328,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getFutureLemmas()
    * @generated
    */
-  int FUTURE_LEMMAS = 52;
+  int FUTURE_LEMMAS = 48;
 
   /**
    * The feature id for the '<em><b>L1</b></em>' containment reference.
@@ -2486,7 +2374,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getPastLemmas()
    * @generated
    */
-  int PAST_LEMMAS = 53;
+  int PAST_LEMMAS = 49;
 
   /**
    * The feature id for the '<em><b>L4</b></em>' containment reference.
@@ -2525,13 +2413,22 @@ public interface RPLPackage extends EPackage
   int PAST_LEMMAS__L7 = 3;
 
   /**
+   * The feature id for the '<em><b>L9</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int PAST_LEMMAS__L9 = 4;
+
+  /**
    * The number of structural features of the '<em>Past Lemmas</em>' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int PAST_LEMMAS_FEATURE_COUNT = 4;
+  int PAST_LEMMAS_FEATURE_COUNT = 5;
 
   /**
    * The meta object id for the '{@link su.nsk.iae.rpl.rPL.impl.DerivedLemmasImpl <em>Derived Lemmas</em>}' class.
@@ -2541,7 +2438,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getDerivedLemmas()
    * @generated
    */
-  int DERIVED_LEMMAS = 54;
+  int DERIVED_LEMMAS = 50;
 
   /**
    * The feature id for the '<em><b>L8</b></em>' containment reference.
@@ -2578,7 +2475,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getLemma()
    * @generated
    */
-  int LEMMA = 55;
+  int LEMMA = 51;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -2678,7 +2575,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getLemmaPremiseFormula()
    * @generated
    */
-  int LEMMA_PREMISE_FORMULA = 56;
+  int LEMMA_PREMISE_FORMULA = 52;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -2715,7 +2612,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getDisjunctionLemmaPremiseFormula()
    * @generated
    */
-  int DISJUNCTION_LEMMA_PREMISE_FORMULA = 57;
+  int DISJUNCTION_LEMMA_PREMISE_FORMULA = 53;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -2752,7 +2649,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getConjunctionLemmaPremiseFormula()
    * @generated
    */
-  int CONJUNCTION_LEMMA_PREMISE_FORMULA = 58;
+  int CONJUNCTION_LEMMA_PREMISE_FORMULA = 54;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -2789,7 +2686,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getPrimaryLemmaPremiseFormula()
    * @generated
    */
-  int PRIMARY_LEMMA_PREMISE_FORMULA = 59;
+  int PRIMARY_LEMMA_PREMISE_FORMULA = 55;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -2828,22 +2725,13 @@ public interface RPLPackage extends EPackage
   int PRIMARY_LEMMA_PREMISE_FORMULA__ALWAYS_IMP = CONJUNCTION_LEMMA_PREMISE_FORMULA_FEATURE_COUNT + 1;
 
   /**
-   * The feature id for the '<em><b>Inst</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int PRIMARY_LEMMA_PREMISE_FORMULA__INST = CONJUNCTION_LEMMA_PREMISE_FORMULA_FEATURE_COUNT + 2;
-
-  /**
    * The feature id for the '<em><b>Nested Formula</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int PRIMARY_LEMMA_PREMISE_FORMULA__NESTED_FORMULA = CONJUNCTION_LEMMA_PREMISE_FORMULA_FEATURE_COUNT + 3;
+  int PRIMARY_LEMMA_PREMISE_FORMULA__NESTED_FORMULA = CONJUNCTION_LEMMA_PREMISE_FORMULA_FEATURE_COUNT + 2;
 
   /**
    * The number of structural features of the '<em>Primary Lemma Premise Formula</em>' class.
@@ -2852,7 +2740,7 @@ public interface RPLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int PRIMARY_LEMMA_PREMISE_FORMULA_FEATURE_COUNT = CONJUNCTION_LEMMA_PREMISE_FORMULA_FEATURE_COUNT + 4;
+  int PRIMARY_LEMMA_PREMISE_FORMULA_FEATURE_COUNT = CONJUNCTION_LEMMA_PREMISE_FORMULA_FEATURE_COUNT + 3;
 
   /**
    * The meta object id for the '{@link su.nsk.iae.rpl.rPL.impl.AlwaysImplicationImpl <em>Always Implication</em>}' class.
@@ -2862,7 +2750,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getAlwaysImplication()
    * @generated
    */
-  int ALWAYS_IMPLICATION = 60;
+  int ALWAYS_IMPLICATION = 56;
 
   /**
    * The feature id for the '<em><b>State</b></em>' reference.
@@ -2908,7 +2796,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getAlwaysImplicationParameterValue()
    * @generated
    */
-  int ALWAYS_IMPLICATION_PARAMETER_VALUE = 61;
+  int ALWAYS_IMPLICATION_PARAMETER_VALUE = 57;
 
   /**
    * The feature id for the '<em><b>State</b></em>' containment reference.
@@ -2938,70 +2826,6 @@ public interface RPLPackage extends EPackage
   int ALWAYS_IMPLICATION_PARAMETER_VALUE_FEATURE_COUNT = 2;
 
   /**
-   * The meta object id for the '{@link su.nsk.iae.rpl.rPL.impl.PastExtraInvariantPatternInstanceImpl <em>Past Extra Invariant Pattern Instance</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see su.nsk.iae.rpl.rPL.impl.PastExtraInvariantPatternInstanceImpl
-   * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getPastExtraInvariantPatternInstance()
-   * @generated
-   */
-  int PAST_EXTRA_INVARIANT_PATTERN_INSTANCE = 62;
-
-  /**
-   * The feature id for the '<em><b>Pattern</b></em>' reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int PAST_EXTRA_INVARIANT_PATTERN_INSTANCE__PATTERN = 0;
-
-  /**
-   * The feature id for the '<em><b>CParams</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int PAST_EXTRA_INVARIANT_PATTERN_INSTANCE__CPARAMS = 1;
-
-  /**
-   * The feature id for the '<em><b>Fn Params</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int PAST_EXTRA_INVARIANT_PATTERN_INSTANCE__FN_PARAMS = 2;
-
-  /**
-   * The feature id for the '<em><b>Fm Params</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int PAST_EXTRA_INVARIANT_PATTERN_INSTANCE__FM_PARAMS = 3;
-
-  /**
-   * The feature id for the '<em><b>State</b></em>' reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int PAST_EXTRA_INVARIANT_PATTERN_INSTANCE__STATE = 4;
-
-  /**
-   * The number of structural features of the '<em>Past Extra Invariant Pattern Instance</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int PAST_EXTRA_INVARIANT_PATTERN_INSTANCE_FEATURE_COUNT = 5;
-
-  /**
    * The meta object id for the '{@link su.nsk.iae.rpl.rPL.impl.ConjunctionImpl <em>Conjunction</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -3009,7 +2833,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getConjunction()
    * @generated
    */
-  int CONJUNCTION = 63;
+  int CONJUNCTION = 58;
 
   /**
    * The feature id for the '<em><b>Left</b></em>' containment reference.
@@ -3046,7 +2870,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getEqPredicate()
    * @generated
    */
-  int EQ_PREDICATE = 64;
+  int EQ_PREDICATE = 59;
 
   /**
    * The meta object id for the '{@link su.nsk.iae.rpl.rPL.CompPredicate <em>Comp Predicate</em>}' enum.
@@ -3056,7 +2880,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getCompPredicate()
    * @generated
    */
-  int COMP_PREDICATE = 65;
+  int COMP_PREDICATE = 60;
 
   /**
    * The meta object id for the '{@link su.nsk.iae.rpl.rPL.AddOperator <em>Add Operator</em>}' enum.
@@ -3066,7 +2890,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getAddOperator()
    * @generated
    */
-  int ADD_OPERATOR = 66;
+  int ADD_OPERATOR = 61;
 
   /**
    * The meta object id for the '{@link su.nsk.iae.rpl.rPL.MulOperator <em>Mul Operator</em>}' enum.
@@ -3076,7 +2900,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getMulOperator()
    * @generated
    */
-  int MUL_OPERATOR = 67;
+  int MUL_OPERATOR = 62;
 
   /**
    * The meta object id for the '{@link su.nsk.iae.rpl.rPL.UnMinus <em>Un Minus</em>}' enum.
@@ -3086,7 +2910,7 @@ public interface RPLPackage extends EPackage
    * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getUnMinus()
    * @generated
    */
-  int UN_MINUS = 68;
+  int UN_MINUS = 63;
 
 
   /**
@@ -3164,6 +2988,17 @@ public interface RPLPackage extends EPackage
   EClass getElement();
 
   /**
+   * Returns the meta object for the attribute '{@link su.nsk.iae.rpl.rPL.Element#getName <em>Name</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Name</em>'.
+   * @see su.nsk.iae.rpl.rPL.Element#getName()
+   * @see #getElement()
+   * @generated
+   */
+  EAttribute getElement_Name();
+
+  /**
    * Returns the meta object for class '{@link su.nsk.iae.rpl.rPL.BasicRequirementPattern <em>Basic Requirement Pattern</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -3182,17 +3017,6 @@ public interface RPLPackage extends EPackage
    * @generated
    */
   EClass getDerivedRequirementPattern();
-
-  /**
-   * Returns the meta object for the attribute '{@link su.nsk.iae.rpl.rPL.DerivedRequirementPattern#getName <em>Name</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Name</em>'.
-   * @see su.nsk.iae.rpl.rPL.DerivedRequirementPattern#getName()
-   * @see #getDerivedRequirementPattern()
-   * @generated
-   */
-  EAttribute getDerivedRequirementPattern_Name();
 
   /**
    * Returns the meta object for the containment reference list '{@link su.nsk.iae.rpl.rPL.DerivedRequirementPattern#getCParams <em>CParams</em>}'.
@@ -3261,58 +3085,6 @@ public interface RPLPackage extends EPackage
   EReference getDerivedRequirementPattern_Lemmas();
 
   /**
-   * Returns the meta object for class '{@link su.nsk.iae.rpl.rPL.Variable <em>Variable</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Variable</em>'.
-   * @see su.nsk.iae.rpl.rPL.Variable
-   * @generated
-   */
-  EClass getVariable();
-
-  /**
-   * Returns the meta object for the attribute '{@link su.nsk.iae.rpl.rPL.Variable#getName <em>Name</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Name</em>'.
-   * @see su.nsk.iae.rpl.rPL.Variable#getName()
-   * @see #getVariable()
-   * @generated
-   */
-  EAttribute getVariable_Name();
-
-  /**
-   * Returns the meta object for class '{@link su.nsk.iae.rpl.rPL.VarDeclaration <em>Var Declaration</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Var Declaration</em>'.
-   * @see su.nsk.iae.rpl.rPL.VarDeclaration
-   * @generated
-   */
-  EClass getVarDeclaration();
-
-  /**
-   * Returns the meta object for the containment reference list '{@link su.nsk.iae.rpl.rPL.VarDeclaration#getVars <em>Vars</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference list '<em>Vars</em>'.
-   * @see su.nsk.iae.rpl.rPL.VarDeclaration#getVars()
-   * @see #getVarDeclaration()
-   * @generated
-   */
-  EReference getVarDeclaration_Vars();
-
-  /**
-   * Returns the meta object for class '{@link su.nsk.iae.rpl.rPL.ProgramVariable <em>Program Variable</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Program Variable</em>'.
-   * @see su.nsk.iae.rpl.rPL.ProgramVariable
-   * @generated
-   */
-  EClass getProgramVariable();
-
-  /**
    * Returns the meta object for class '{@link su.nsk.iae.rpl.rPL.UpdateStateVariable <em>Update State Variable</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -3342,6 +3114,17 @@ public interface RPLPackage extends EPackage
    * @generated
    */
   EClass getConstantParameter();
+
+  /**
+   * Returns the meta object for the attribute '{@link su.nsk.iae.rpl.rPL.ConstantParameter#getName <em>Name</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Name</em>'.
+   * @see su.nsk.iae.rpl.rPL.ConstantParameter#getName()
+   * @see #getConstantParameter()
+   * @generated
+   */
+  EAttribute getConstantParameter_Name();
 
   /**
    * Returns the meta object for class '{@link su.nsk.iae.rpl.rPL.FormulaParameter <em>Formula Parameter</em>}'.
@@ -3833,17 +3616,6 @@ public interface RPLPackage extends EPackage
   EClass getFutureRequirementPattern();
 
   /**
-   * Returns the meta object for the attribute '{@link su.nsk.iae.rpl.rPL.FutureRequirementPattern#getName <em>Name</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Name</em>'.
-   * @see su.nsk.iae.rpl.rPL.FutureRequirementPattern#getName()
-   * @see #getFutureRequirementPattern()
-   * @generated
-   */
-  EAttribute getFutureRequirementPattern_Name();
-
-  /**
    * Returns the meta object for the containment reference list '{@link su.nsk.iae.rpl.rPL.FutureRequirementPattern#getCParams <em>CParams</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -3877,15 +3649,15 @@ public interface RPLPackage extends EPackage
   EReference getFutureRequirementPattern_ExtraInvPattern();
 
   /**
-   * Returns the meta object for the containment reference '{@link su.nsk.iae.rpl.rPL.FutureRequirementPattern#getLessas <em>Lessas</em>}'.
+   * Returns the meta object for the containment reference '{@link su.nsk.iae.rpl.rPL.FutureRequirementPattern#getLemmas <em>Lemmas</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Lessas</em>'.
-   * @see su.nsk.iae.rpl.rPL.FutureRequirementPattern#getLessas()
+   * @return the meta object for the containment reference '<em>Lemmas</em>'.
+   * @see su.nsk.iae.rpl.rPL.FutureRequirementPattern#getLemmas()
    * @see #getFutureRequirementPattern()
    * @generated
    */
-  EReference getFutureRequirementPattern_Lessas();
+  EReference getFutureRequirementPattern_Lemmas();
 
   /**
    * Returns the meta object for class '{@link su.nsk.iae.rpl.rPL.PastRequirementPattern <em>Past Requirement Pattern</em>}'.
@@ -3896,17 +3668,6 @@ public interface RPLPackage extends EPackage
    * @generated
    */
   EClass getPastRequirementPattern();
-
-  /**
-   * Returns the meta object for the attribute '{@link su.nsk.iae.rpl.rPL.PastRequirementPattern#getName <em>Name</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Name</em>'.
-   * @see su.nsk.iae.rpl.rPL.PastRequirementPattern#getName()
-   * @see #getPastRequirementPattern()
-   * @generated
-   */
-  EAttribute getPastRequirementPattern_Name();
 
   /**
    * Returns the meta object for the containment reference list '{@link su.nsk.iae.rpl.rPL.PastRequirementPattern#getCParams <em>CParams</em>}'.
@@ -3963,17 +3724,6 @@ public interface RPLPackage extends EPackage
   EClass getFutureExtraInvariantPattern();
 
   /**
-   * Returns the meta object for the attribute '{@link su.nsk.iae.rpl.rPL.FutureExtraInvariantPattern#getName <em>Name</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Name</em>'.
-   * @see su.nsk.iae.rpl.rPL.FutureExtraInvariantPattern#getName()
-   * @see #getFutureExtraInvariantPattern()
-   * @generated
-   */
-  EAttribute getFutureExtraInvariantPattern_Name();
-
-  /**
    * Returns the meta object for the containment reference list '{@link su.nsk.iae.rpl.rPL.FutureExtraInvariantPattern#getCParams <em>CParams</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -4028,17 +3778,6 @@ public interface RPLPackage extends EPackage
   EClass getPastExtraInvariantPattern();
 
   /**
-   * Returns the meta object for the attribute '{@link su.nsk.iae.rpl.rPL.PastExtraInvariantPattern#getName <em>Name</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Name</em>'.
-   * @see su.nsk.iae.rpl.rPL.PastExtraInvariantPattern#getName()
-   * @see #getPastExtraInvariantPattern()
-   * @generated
-   */
-  EAttribute getPastExtraInvariantPattern_Name();
-
-  /**
    * Returns the meta object for the containment reference list '{@link su.nsk.iae.rpl.rPL.PastExtraInvariantPattern#getCParams <em>CParams</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -4091,17 +3830,6 @@ public interface RPLPackage extends EPackage
    * @generated
    */
   EClass getDerivedExtraInvariantPattern();
-
-  /**
-   * Returns the meta object for the attribute '{@link su.nsk.iae.rpl.rPL.DerivedExtraInvariantPattern#getName <em>Name</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Name</em>'.
-   * @see su.nsk.iae.rpl.rPL.DerivedExtraInvariantPattern#getName()
-   * @see #getDerivedExtraInvariantPattern()
-   * @generated
-   */
-  EAttribute getDerivedExtraInvariantPattern_Name();
 
   /**
    * Returns the meta object for the containment reference list '{@link su.nsk.iae.rpl.rPL.DerivedExtraInvariantPattern#getCParams <em>CParams</em>}'.
@@ -4580,17 +4308,6 @@ public interface RPLPackage extends EPackage
   EClass getRequirement();
 
   /**
-   * Returns the meta object for the attribute '{@link su.nsk.iae.rpl.rPL.Requirement#getName <em>Name</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Name</em>'.
-   * @see su.nsk.iae.rpl.rPL.Requirement#getName()
-   * @see #getRequirement()
-   * @generated
-   */
-  EAttribute getRequirement_Name();
-
-  /**
    * Returns the meta object for the reference '{@link su.nsk.iae.rpl.rPL.Requirement#getPattern <em>Pattern</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -4602,47 +4319,15 @@ public interface RPLPackage extends EPackage
   EReference getRequirement_Pattern();
 
   /**
-   * Returns the meta object for the reference '{@link su.nsk.iae.rpl.rPL.Requirement#getExtraInv <em>Extra Inv</em>}'.
+   * Returns the meta object for the attribute '{@link su.nsk.iae.rpl.rPL.Requirement#getExtraInv <em>Extra Inv</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for the reference '<em>Extra Inv</em>'.
+   * @return the meta object for the attribute '<em>Extra Inv</em>'.
    * @see su.nsk.iae.rpl.rPL.Requirement#getExtraInv()
    * @see #getRequirement()
    * @generated
    */
-  EReference getRequirement_ExtraInv();
-
-  /**
-   * Returns the meta object for class '{@link su.nsk.iae.rpl.rPL.ExtraInvariant <em>Extra Invariant</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Extra Invariant</em>'.
-   * @see su.nsk.iae.rpl.rPL.ExtraInvariant
-   * @generated
-   */
-  EClass getExtraInvariant();
-
-  /**
-   * Returns the meta object for the attribute '{@link su.nsk.iae.rpl.rPL.ExtraInvariant#getName <em>Name</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Name</em>'.
-   * @see su.nsk.iae.rpl.rPL.ExtraInvariant#getName()
-   * @see #getExtraInvariant()
-   * @generated
-   */
-  EAttribute getExtraInvariant_Name();
-
-  /**
-   * Returns the meta object for the reference '{@link su.nsk.iae.rpl.rPL.ExtraInvariant#getPattern <em>Pattern</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the reference '<em>Pattern</em>'.
-   * @see su.nsk.iae.rpl.rPL.ExtraInvariant#getPattern()
-   * @see #getExtraInvariant()
-   * @generated
-   */
-  EReference getExtraInvariant_Pattern();
+  EAttribute getRequirement_ExtraInv();
 
   /**
    * Returns the meta object for class '{@link su.nsk.iae.rpl.rPL.PatternFreeFormulaParameterValue <em>Pattern Free Formula Parameter Value</em>}'.
@@ -4772,6 +4457,17 @@ public interface RPLPackage extends EPackage
    * @generated
    */
   EReference getPastLemmas_L7();
+
+  /**
+   * Returns the meta object for the containment reference '{@link su.nsk.iae.rpl.rPL.PastLemmas#getL9 <em>L9</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>L9</em>'.
+   * @see su.nsk.iae.rpl.rPL.PastLemmas#getL9()
+   * @see #getPastLemmas()
+   * @generated
+   */
+  EReference getPastLemmas_L9();
 
   /**
    * Returns the meta object for class '{@link su.nsk.iae.rpl.rPL.DerivedLemmas <em>Derived Lemmas</em>}'.
@@ -4999,17 +4695,6 @@ public interface RPLPackage extends EPackage
   EReference getPrimaryLemmaPremiseFormula_AlwaysImp();
 
   /**
-   * Returns the meta object for the containment reference '{@link su.nsk.iae.rpl.rPL.PrimaryLemmaPremiseFormula#getInst <em>Inst</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Inst</em>'.
-   * @see su.nsk.iae.rpl.rPL.PrimaryLemmaPremiseFormula#getInst()
-   * @see #getPrimaryLemmaPremiseFormula()
-   * @generated
-   */
-  EReference getPrimaryLemmaPremiseFormula_Inst();
-
-  /**
    * Returns the meta object for the containment reference '{@link su.nsk.iae.rpl.rPL.PrimaryLemmaPremiseFormula#getNestedFormula <em>Nested Formula</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -5094,71 +4779,6 @@ public interface RPLPackage extends EPackage
    * @generated
    */
   EReference getAlwaysImplicationParameterValue_Formula();
-
-  /**
-   * Returns the meta object for class '{@link su.nsk.iae.rpl.rPL.PastExtraInvariantPatternInstance <em>Past Extra Invariant Pattern Instance</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Past Extra Invariant Pattern Instance</em>'.
-   * @see su.nsk.iae.rpl.rPL.PastExtraInvariantPatternInstance
-   * @generated
-   */
-  EClass getPastExtraInvariantPatternInstance();
-
-  /**
-   * Returns the meta object for the reference '{@link su.nsk.iae.rpl.rPL.PastExtraInvariantPatternInstance#getPattern <em>Pattern</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the reference '<em>Pattern</em>'.
-   * @see su.nsk.iae.rpl.rPL.PastExtraInvariantPatternInstance#getPattern()
-   * @see #getPastExtraInvariantPatternInstance()
-   * @generated
-   */
-  EReference getPastExtraInvariantPatternInstance_Pattern();
-
-  /**
-   * Returns the meta object for the containment reference list '{@link su.nsk.iae.rpl.rPL.PastExtraInvariantPatternInstance#getCParams <em>CParams</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference list '<em>CParams</em>'.
-   * @see su.nsk.iae.rpl.rPL.PastExtraInvariantPatternInstance#getCParams()
-   * @see #getPastExtraInvariantPatternInstance()
-   * @generated
-   */
-  EReference getPastExtraInvariantPatternInstance_CParams();
-
-  /**
-   * Returns the meta object for the containment reference list '{@link su.nsk.iae.rpl.rPL.PastExtraInvariantPatternInstance#getFnParams <em>Fn Params</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference list '<em>Fn Params</em>'.
-   * @see su.nsk.iae.rpl.rPL.PastExtraInvariantPatternInstance#getFnParams()
-   * @see #getPastExtraInvariantPatternInstance()
-   * @generated
-   */
-  EReference getPastExtraInvariantPatternInstance_FnParams();
-
-  /**
-   * Returns the meta object for the containment reference list '{@link su.nsk.iae.rpl.rPL.PastExtraInvariantPatternInstance#getFmParams <em>Fm Params</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference list '<em>Fm Params</em>'.
-   * @see su.nsk.iae.rpl.rPL.PastExtraInvariantPatternInstance#getFmParams()
-   * @see #getPastExtraInvariantPatternInstance()
-   * @generated
-   */
-  EReference getPastExtraInvariantPatternInstance_FmParams();
-
-  /**
-   * Returns the meta object for the reference '{@link su.nsk.iae.rpl.rPL.PastExtraInvariantPatternInstance#getState <em>State</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the reference '<em>State</em>'.
-   * @see su.nsk.iae.rpl.rPL.PastExtraInvariantPatternInstance#getState()
-   * @see #getPastExtraInvariantPatternInstance()
-   * @generated
-   */
-  EReference getPastExtraInvariantPatternInstance_State();
 
   /**
    * Returns the meta object for class '{@link su.nsk.iae.rpl.rPL.Conjunction <em>Conjunction</em>}'.
@@ -5306,6 +4926,14 @@ public interface RPLPackage extends EPackage
     EClass ELEMENT = eINSTANCE.getElement();
 
     /**
+     * The meta object literal for the '<em><b>Name</b></em>' attribute feature.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @generated
+     */
+    EAttribute ELEMENT__NAME = eINSTANCE.getElement_Name();
+
+    /**
      * The meta object literal for the '{@link su.nsk.iae.rpl.rPL.impl.BasicRequirementPatternImpl <em>Basic Requirement Pattern</em>}' class.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
@@ -5324,14 +4952,6 @@ public interface RPLPackage extends EPackage
      * @generated
      */
     EClass DERIVED_REQUIREMENT_PATTERN = eINSTANCE.getDerivedRequirementPattern();
-
-    /**
-     * The meta object literal for the '<em><b>Name</b></em>' attribute feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EAttribute DERIVED_REQUIREMENT_PATTERN__NAME = eINSTANCE.getDerivedRequirementPattern_Name();
 
     /**
      * The meta object literal for the '<em><b>CParams</b></em>' containment reference list feature.
@@ -5382,52 +5002,6 @@ public interface RPLPackage extends EPackage
     EReference DERIVED_REQUIREMENT_PATTERN__LEMMAS = eINSTANCE.getDerivedRequirementPattern_Lemmas();
 
     /**
-     * The meta object literal for the '{@link su.nsk.iae.rpl.rPL.impl.VariableImpl <em>Variable</em>}' class.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @see su.nsk.iae.rpl.rPL.impl.VariableImpl
-     * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getVariable()
-     * @generated
-     */
-    EClass VARIABLE = eINSTANCE.getVariable();
-
-    /**
-     * The meta object literal for the '<em><b>Name</b></em>' attribute feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EAttribute VARIABLE__NAME = eINSTANCE.getVariable_Name();
-
-    /**
-     * The meta object literal for the '{@link su.nsk.iae.rpl.rPL.impl.VarDeclarationImpl <em>Var Declaration</em>}' class.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @see su.nsk.iae.rpl.rPL.impl.VarDeclarationImpl
-     * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getVarDeclaration()
-     * @generated
-     */
-    EClass VAR_DECLARATION = eINSTANCE.getVarDeclaration();
-
-    /**
-     * The meta object literal for the '<em><b>Vars</b></em>' containment reference list feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EReference VAR_DECLARATION__VARS = eINSTANCE.getVarDeclaration_Vars();
-
-    /**
-     * The meta object literal for the '{@link su.nsk.iae.rpl.rPL.impl.ProgramVariableImpl <em>Program Variable</em>}' class.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @see su.nsk.iae.rpl.rPL.impl.ProgramVariableImpl
-     * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getProgramVariable()
-     * @generated
-     */
-    EClass PROGRAM_VARIABLE = eINSTANCE.getProgramVariable();
-
-    /**
      * The meta object literal for the '{@link su.nsk.iae.rpl.rPL.impl.UpdateStateVariableImpl <em>Update State Variable</em>}' class.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
@@ -5454,6 +5028,14 @@ public interface RPLPackage extends EPackage
      * @generated
      */
     EClass CONSTANT_PARAMETER = eINSTANCE.getConstantParameter();
+
+    /**
+     * The meta object literal for the '<em><b>Name</b></em>' attribute feature.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @generated
+     */
+    EAttribute CONSTANT_PARAMETER__NAME = eINSTANCE.getConstantParameter_Name();
 
     /**
      * The meta object literal for the '{@link su.nsk.iae.rpl.rPL.impl.FormulaParameterImpl <em>Formula Parameter</em>}' class.
@@ -5858,14 +5440,6 @@ public interface RPLPackage extends EPackage
     EClass FUTURE_REQUIREMENT_PATTERN = eINSTANCE.getFutureRequirementPattern();
 
     /**
-     * The meta object literal for the '<em><b>Name</b></em>' attribute feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EAttribute FUTURE_REQUIREMENT_PATTERN__NAME = eINSTANCE.getFutureRequirementPattern_Name();
-
-    /**
      * The meta object literal for the '<em><b>CParams</b></em>' containment reference list feature.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
@@ -5890,12 +5464,12 @@ public interface RPLPackage extends EPackage
     EReference FUTURE_REQUIREMENT_PATTERN__EXTRA_INV_PATTERN = eINSTANCE.getFutureRequirementPattern_ExtraInvPattern();
 
     /**
-     * The meta object literal for the '<em><b>Lessas</b></em>' containment reference feature.
+     * The meta object literal for the '<em><b>Lemmas</b></em>' containment reference feature.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
      * @generated
      */
-    EReference FUTURE_REQUIREMENT_PATTERN__LESSAS = eINSTANCE.getFutureRequirementPattern_Lessas();
+    EReference FUTURE_REQUIREMENT_PATTERN__LEMMAS = eINSTANCE.getFutureRequirementPattern_Lemmas();
 
     /**
      * The meta object literal for the '{@link su.nsk.iae.rpl.rPL.impl.PastRequirementPatternImpl <em>Past Requirement Pattern</em>}' class.
@@ -5906,14 +5480,6 @@ public interface RPLPackage extends EPackage
      * @generated
      */
     EClass PAST_REQUIREMENT_PATTERN = eINSTANCE.getPastRequirementPattern();
-
-    /**
-     * The meta object literal for the '<em><b>Name</b></em>' attribute feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EAttribute PAST_REQUIREMENT_PATTERN__NAME = eINSTANCE.getPastRequirementPattern_Name();
 
     /**
      * The meta object literal for the '<em><b>CParams</b></em>' containment reference list feature.
@@ -5958,14 +5524,6 @@ public interface RPLPackage extends EPackage
     EClass FUTURE_EXTRA_INVARIANT_PATTERN = eINSTANCE.getFutureExtraInvariantPattern();
 
     /**
-     * The meta object literal for the '<em><b>Name</b></em>' attribute feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EAttribute FUTURE_EXTRA_INVARIANT_PATTERN__NAME = eINSTANCE.getFutureExtraInvariantPattern_Name();
-
-    /**
      * The meta object literal for the '<em><b>CParams</b></em>' containment reference list feature.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
@@ -6008,14 +5566,6 @@ public interface RPLPackage extends EPackage
     EClass PAST_EXTRA_INVARIANT_PATTERN = eINSTANCE.getPastExtraInvariantPattern();
 
     /**
-     * The meta object literal for the '<em><b>Name</b></em>' attribute feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EAttribute PAST_EXTRA_INVARIANT_PATTERN__NAME = eINSTANCE.getPastExtraInvariantPattern_Name();
-
-    /**
      * The meta object literal for the '<em><b>CParams</b></em>' containment reference list feature.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
@@ -6056,14 +5606,6 @@ public interface RPLPackage extends EPackage
      * @generated
      */
     EClass DERIVED_EXTRA_INVARIANT_PATTERN = eINSTANCE.getDerivedExtraInvariantPattern();
-
-    /**
-     * The meta object literal for the '<em><b>Name</b></em>' attribute feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EAttribute DERIVED_EXTRA_INVARIANT_PATTERN__NAME = eINSTANCE.getDerivedExtraInvariantPattern_Name();
 
     /**
      * The meta object literal for the '<em><b>CParams</b></em>' containment reference list feature.
@@ -6464,14 +6006,6 @@ public interface RPLPackage extends EPackage
     EClass REQUIREMENT = eINSTANCE.getRequirement();
 
     /**
-     * The meta object literal for the '<em><b>Name</b></em>' attribute feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EAttribute REQUIREMENT__NAME = eINSTANCE.getRequirement_Name();
-
-    /**
      * The meta object literal for the '<em><b>Pattern</b></em>' reference feature.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
@@ -6480,38 +6014,12 @@ public interface RPLPackage extends EPackage
     EReference REQUIREMENT__PATTERN = eINSTANCE.getRequirement_Pattern();
 
     /**
-     * The meta object literal for the '<em><b>Extra Inv</b></em>' reference feature.
+     * The meta object literal for the '<em><b>Extra Inv</b></em>' attribute feature.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
      * @generated
      */
-    EReference REQUIREMENT__EXTRA_INV = eINSTANCE.getRequirement_ExtraInv();
-
-    /**
-     * The meta object literal for the '{@link su.nsk.iae.rpl.rPL.impl.ExtraInvariantImpl <em>Extra Invariant</em>}' class.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @see su.nsk.iae.rpl.rPL.impl.ExtraInvariantImpl
-     * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getExtraInvariant()
-     * @generated
-     */
-    EClass EXTRA_INVARIANT = eINSTANCE.getExtraInvariant();
-
-    /**
-     * The meta object literal for the '<em><b>Name</b></em>' attribute feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EAttribute EXTRA_INVARIANT__NAME = eINSTANCE.getExtraInvariant_Name();
-
-    /**
-     * The meta object literal for the '<em><b>Pattern</b></em>' reference feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EReference EXTRA_INVARIANT__PATTERN = eINSTANCE.getExtraInvariant_Pattern();
+    EAttribute REQUIREMENT__EXTRA_INV = eINSTANCE.getRequirement_ExtraInv();
 
     /**
      * The meta object literal for the '{@link su.nsk.iae.rpl.rPL.impl.PatternFreeFormulaParameterValueImpl <em>Pattern Free Formula Parameter Value</em>}' class.
@@ -6614,6 +6122,14 @@ public interface RPLPackage extends EPackage
      * @generated
      */
     EReference PAST_LEMMAS__L7 = eINSTANCE.getPastLemmas_L7();
+
+    /**
+     * The meta object literal for the '<em><b>L9</b></em>' containment reference feature.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @generated
+     */
+    EReference PAST_LEMMAS__L9 = eINSTANCE.getPastLemmas_L9();
 
     /**
      * The meta object literal for the '{@link su.nsk.iae.rpl.rPL.impl.DerivedLemmasImpl <em>Derived Lemmas</em>}' class.
@@ -6796,14 +6312,6 @@ public interface RPLPackage extends EPackage
     EReference PRIMARY_LEMMA_PREMISE_FORMULA__ALWAYS_IMP = eINSTANCE.getPrimaryLemmaPremiseFormula_AlwaysImp();
 
     /**
-     * The meta object literal for the '<em><b>Inst</b></em>' containment reference feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EReference PRIMARY_LEMMA_PREMISE_FORMULA__INST = eINSTANCE.getPrimaryLemmaPremiseFormula_Inst();
-
-    /**
      * The meta object literal for the '<em><b>Nested Formula</b></em>' containment reference feature.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
@@ -6870,56 +6378,6 @@ public interface RPLPackage extends EPackage
      * @generated
      */
     EReference ALWAYS_IMPLICATION_PARAMETER_VALUE__FORMULA = eINSTANCE.getAlwaysImplicationParameterValue_Formula();
-
-    /**
-     * The meta object literal for the '{@link su.nsk.iae.rpl.rPL.impl.PastExtraInvariantPatternInstanceImpl <em>Past Extra Invariant Pattern Instance</em>}' class.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @see su.nsk.iae.rpl.rPL.impl.PastExtraInvariantPatternInstanceImpl
-     * @see su.nsk.iae.rpl.rPL.impl.RPLPackageImpl#getPastExtraInvariantPatternInstance()
-     * @generated
-     */
-    EClass PAST_EXTRA_INVARIANT_PATTERN_INSTANCE = eINSTANCE.getPastExtraInvariantPatternInstance();
-
-    /**
-     * The meta object literal for the '<em><b>Pattern</b></em>' reference feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EReference PAST_EXTRA_INVARIANT_PATTERN_INSTANCE__PATTERN = eINSTANCE.getPastExtraInvariantPatternInstance_Pattern();
-
-    /**
-     * The meta object literal for the '<em><b>CParams</b></em>' containment reference list feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EReference PAST_EXTRA_INVARIANT_PATTERN_INSTANCE__CPARAMS = eINSTANCE.getPastExtraInvariantPatternInstance_CParams();
-
-    /**
-     * The meta object literal for the '<em><b>Fn Params</b></em>' containment reference list feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EReference PAST_EXTRA_INVARIANT_PATTERN_INSTANCE__FN_PARAMS = eINSTANCE.getPastExtraInvariantPatternInstance_FnParams();
-
-    /**
-     * The meta object literal for the '<em><b>Fm Params</b></em>' containment reference list feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EReference PAST_EXTRA_INVARIANT_PATTERN_INSTANCE__FM_PARAMS = eINSTANCE.getPastExtraInvariantPatternInstance_FmParams();
-
-    /**
-     * The meta object literal for the '<em><b>State</b></em>' reference feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EReference PAST_EXTRA_INVARIANT_PATTERN_INSTANCE__STATE = eINSTANCE.getPastExtraInvariantPatternInstance_State();
 
     /**
      * The meta object literal for the '{@link su.nsk.iae.rpl.rPL.impl.ConjunctionImpl <em>Conjunction</em>}' class.

@@ -35,7 +35,6 @@ import su.nsk.iae.rpl.rPL.DisjunctionLemmaPremiseFormula;
 import su.nsk.iae.rpl.rPL.Element;
 import su.nsk.iae.rpl.rPL.EqPredicate;
 import su.nsk.iae.rpl.rPL.EqTerm;
-import su.nsk.iae.rpl.rPL.ExtraInvariant;
 import su.nsk.iae.rpl.rPL.Formula;
 import su.nsk.iae.rpl.rPL.FormulaParameter;
 import su.nsk.iae.rpl.rPL.FormulaParameterValue;
@@ -58,7 +57,6 @@ import su.nsk.iae.rpl.rPL.NumericLiteral;
 import su.nsk.iae.rpl.rPL.OuterRequirementPattern;
 import su.nsk.iae.rpl.rPL.OuterRequirementPatternInstance;
 import su.nsk.iae.rpl.rPL.PastExtraInvariantPattern;
-import su.nsk.iae.rpl.rPL.PastExtraInvariantPatternInstance;
 import su.nsk.iae.rpl.rPL.PastLemmas;
 import su.nsk.iae.rpl.rPL.PastRequirementPattern;
 import su.nsk.iae.rpl.rPL.PatternFreeFormula;
@@ -69,7 +67,6 @@ import su.nsk.iae.rpl.rPL.PrimaryInnerFormula;
 import su.nsk.iae.rpl.rPL.PrimaryLemmaPremiseFormula;
 import su.nsk.iae.rpl.rPL.PrimaryPatternFreeFormula;
 import su.nsk.iae.rpl.rPL.PrimaryTerm;
-import su.nsk.iae.rpl.rPL.ProgramVariable;
 import su.nsk.iae.rpl.rPL.RPLFactory;
 import su.nsk.iae.rpl.rPL.RPLPackage;
 import su.nsk.iae.rpl.rPL.RealLiteral;
@@ -80,8 +77,6 @@ import su.nsk.iae.rpl.rPL.Term;
 import su.nsk.iae.rpl.rPL.UnMinus;
 import su.nsk.iae.rpl.rPL.UnaryTerm;
 import su.nsk.iae.rpl.rPL.UpdateStateVariable;
-import su.nsk.iae.rpl.rPL.VarDeclaration;
-import su.nsk.iae.rpl.rPL.Variable;
 
 /**
  * <!-- begin-user-doc -->
@@ -125,27 +120,6 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
    * @generated
    */
   private EClass derivedRequirementPatternEClass = null;
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  private EClass variableEClass = null;
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  private EClass varDeclarationEClass = null;
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  private EClass programVariableEClass = null;
 
   /**
    * <!-- begin-user-doc -->
@@ -446,13 +420,6 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
    * <!-- end-user-doc -->
    * @generated
    */
-  private EClass extraInvariantEClass = null;
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
   private EClass patternFreeFormulaParameterValueEClass = null;
 
   /**
@@ -524,13 +491,6 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
    * @generated
    */
   private EClass alwaysImplicationParameterValueEClass = null;
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  private EClass pastExtraInvariantPatternInstanceEClass = null;
 
   /**
    * <!-- begin-user-doc -->
@@ -719,6 +679,17 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
    * @generated
    */
   @Override
+  public EAttribute getElement_Name()
+  {
+    return (EAttribute)elementEClass.getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public EClass getBasicRequirementPattern()
   {
     return basicRequirementPatternEClass;
@@ -741,20 +712,9 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
    * @generated
    */
   @Override
-  public EAttribute getDerivedRequirementPattern_Name()
-  {
-    return (EAttribute)derivedRequirementPatternEClass.getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EReference getDerivedRequirementPattern_CParams()
   {
-    return (EReference)derivedRequirementPatternEClass.getEStructuralFeatures().get(1);
+    return (EReference)derivedRequirementPatternEClass.getEStructuralFeatures().get(0);
   }
 
   /**
@@ -765,7 +725,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
   @Override
   public EReference getDerivedRequirementPattern_SimpleFmParams()
   {
-    return (EReference)derivedRequirementPatternEClass.getEStructuralFeatures().get(2);
+    return (EReference)derivedRequirementPatternEClass.getEStructuralFeatures().get(1);
   }
 
   /**
@@ -776,7 +736,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
   @Override
   public EReference getDerivedRequirementPattern_FmParams()
   {
-    return (EReference)derivedRequirementPatternEClass.getEStructuralFeatures().get(3);
+    return (EReference)derivedRequirementPatternEClass.getEStructuralFeatures().get(2);
   }
 
   /**
@@ -787,7 +747,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
   @Override
   public EReference getDerivedRequirementPattern_Definition()
   {
-    return (EReference)derivedRequirementPatternEClass.getEStructuralFeatures().get(4);
+    return (EReference)derivedRequirementPatternEClass.getEStructuralFeatures().get(3);
   }
 
   /**
@@ -798,7 +758,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
   @Override
   public EReference getDerivedRequirementPattern_ExtraInvPattern()
   {
-    return (EReference)derivedRequirementPatternEClass.getEStructuralFeatures().get(5);
+    return (EReference)derivedRequirementPatternEClass.getEStructuralFeatures().get(4);
   }
 
   /**
@@ -809,62 +769,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
   @Override
   public EReference getDerivedRequirementPattern_Lemmas()
   {
-    return (EReference)derivedRequirementPatternEClass.getEStructuralFeatures().get(6);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EClass getVariable()
-  {
-    return variableEClass;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EAttribute getVariable_Name()
-  {
-    return (EAttribute)variableEClass.getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EClass getVarDeclaration()
-  {
-    return varDeclarationEClass;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EReference getVarDeclaration_Vars()
-  {
-    return (EReference)varDeclarationEClass.getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EClass getProgramVariable()
-  {
-    return programVariableEClass;
+    return (EReference)derivedRequirementPatternEClass.getEStructuralFeatures().get(5);
   }
 
   /**
@@ -898,6 +803,17 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
   public EClass getConstantParameter()
   {
     return constantParameterEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getConstantParameter_Name()
+  {
+    return (EAttribute)constantParameterEClass.getEStructuralFeatures().get(0);
   }
 
   /**
@@ -1412,20 +1328,9 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
    * @generated
    */
   @Override
-  public EAttribute getFutureRequirementPattern_Name()
-  {
-    return (EAttribute)futureRequirementPatternEClass.getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EReference getFutureRequirementPattern_CParams()
   {
-    return (EReference)futureRequirementPatternEClass.getEStructuralFeatures().get(1);
+    return (EReference)futureRequirementPatternEClass.getEStructuralFeatures().get(0);
   }
 
   /**
@@ -1436,7 +1341,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
   @Override
   public EReference getFutureRequirementPattern_FmParams()
   {
-    return (EReference)futureRequirementPatternEClass.getEStructuralFeatures().get(2);
+    return (EReference)futureRequirementPatternEClass.getEStructuralFeatures().get(1);
   }
 
   /**
@@ -1447,7 +1352,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
   @Override
   public EReference getFutureRequirementPattern_ExtraInvPattern()
   {
-    return (EReference)futureRequirementPatternEClass.getEStructuralFeatures().get(3);
+    return (EReference)futureRequirementPatternEClass.getEStructuralFeatures().get(2);
   }
 
   /**
@@ -1456,9 +1361,9 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
    * @generated
    */
   @Override
-  public EReference getFutureRequirementPattern_Lessas()
+  public EReference getFutureRequirementPattern_Lemmas()
   {
-    return (EReference)futureRequirementPatternEClass.getEStructuralFeatures().get(4);
+    return (EReference)futureRequirementPatternEClass.getEStructuralFeatures().get(3);
   }
 
   /**
@@ -1478,20 +1383,9 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
    * @generated
    */
   @Override
-  public EAttribute getPastRequirementPattern_Name()
-  {
-    return (EAttribute)pastRequirementPatternEClass.getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EReference getPastRequirementPattern_CParams()
   {
-    return (EReference)pastRequirementPatternEClass.getEStructuralFeatures().get(1);
+    return (EReference)pastRequirementPatternEClass.getEStructuralFeatures().get(0);
   }
 
   /**
@@ -1502,7 +1396,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
   @Override
   public EReference getPastRequirementPattern_FmParams()
   {
-    return (EReference)pastRequirementPatternEClass.getEStructuralFeatures().get(2);
+    return (EReference)pastRequirementPatternEClass.getEStructuralFeatures().get(1);
   }
 
   /**
@@ -1513,7 +1407,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
   @Override
   public EReference getPastRequirementPattern_ExtraInvPattern()
   {
-    return (EReference)pastRequirementPatternEClass.getEStructuralFeatures().get(3);
+    return (EReference)pastRequirementPatternEClass.getEStructuralFeatures().get(2);
   }
 
   /**
@@ -1524,7 +1418,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
   @Override
   public EReference getPastRequirementPattern_Lemmas()
   {
-    return (EReference)pastRequirementPatternEClass.getEStructuralFeatures().get(4);
+    return (EReference)pastRequirementPatternEClass.getEStructuralFeatures().get(3);
   }
 
   /**
@@ -1544,20 +1438,9 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
    * @generated
    */
   @Override
-  public EAttribute getFutureExtraInvariantPattern_Name()
-  {
-    return (EAttribute)futureExtraInvariantPatternEClass.getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EReference getFutureExtraInvariantPattern_CParams()
   {
-    return (EReference)futureExtraInvariantPatternEClass.getEStructuralFeatures().get(1);
+    return (EReference)futureExtraInvariantPatternEClass.getEStructuralFeatures().get(0);
   }
 
   /**
@@ -1568,7 +1451,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
   @Override
   public EReference getFutureExtraInvariantPattern_FnParams()
   {
-    return (EReference)futureExtraInvariantPatternEClass.getEStructuralFeatures().get(2);
+    return (EReference)futureExtraInvariantPatternEClass.getEStructuralFeatures().get(1);
   }
 
   /**
@@ -1579,7 +1462,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
   @Override
   public EReference getFutureExtraInvariantPattern_FmParams()
   {
-    return (EReference)futureExtraInvariantPatternEClass.getEStructuralFeatures().get(3);
+    return (EReference)futureExtraInvariantPatternEClass.getEStructuralFeatures().get(2);
   }
 
   /**
@@ -1590,7 +1473,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
   @Override
   public EReference getFutureExtraInvariantPattern_Lemmas()
   {
-    return (EReference)futureExtraInvariantPatternEClass.getEStructuralFeatures().get(4);
+    return (EReference)futureExtraInvariantPatternEClass.getEStructuralFeatures().get(3);
   }
 
   /**
@@ -1610,20 +1493,9 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
    * @generated
    */
   @Override
-  public EAttribute getPastExtraInvariantPattern_Name()
-  {
-    return (EAttribute)pastExtraInvariantPatternEClass.getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EReference getPastExtraInvariantPattern_CParams()
   {
-    return (EReference)pastExtraInvariantPatternEClass.getEStructuralFeatures().get(1);
+    return (EReference)pastExtraInvariantPatternEClass.getEStructuralFeatures().get(0);
   }
 
   /**
@@ -1634,7 +1506,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
   @Override
   public EReference getPastExtraInvariantPattern_FnParams()
   {
-    return (EReference)pastExtraInvariantPatternEClass.getEStructuralFeatures().get(2);
+    return (EReference)pastExtraInvariantPatternEClass.getEStructuralFeatures().get(1);
   }
 
   /**
@@ -1645,7 +1517,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
   @Override
   public EReference getPastExtraInvariantPattern_FmParams()
   {
-    return (EReference)pastExtraInvariantPatternEClass.getEStructuralFeatures().get(3);
+    return (EReference)pastExtraInvariantPatternEClass.getEStructuralFeatures().get(2);
   }
 
   /**
@@ -1656,7 +1528,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
   @Override
   public EReference getPastExtraInvariantPattern_Lemmas()
   {
-    return (EReference)pastExtraInvariantPatternEClass.getEStructuralFeatures().get(4);
+    return (EReference)pastExtraInvariantPatternEClass.getEStructuralFeatures().get(3);
   }
 
   /**
@@ -1676,20 +1548,9 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
    * @generated
    */
   @Override
-  public EAttribute getDerivedExtraInvariantPattern_Name()
-  {
-    return (EAttribute)derivedExtraInvariantPatternEClass.getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EReference getDerivedExtraInvariantPattern_CParams()
   {
-    return (EReference)derivedExtraInvariantPatternEClass.getEStructuralFeatures().get(1);
+    return (EReference)derivedExtraInvariantPatternEClass.getEStructuralFeatures().get(0);
   }
 
   /**
@@ -1700,7 +1561,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
   @Override
   public EReference getDerivedExtraInvariantPattern_FnParams()
   {
-    return (EReference)derivedExtraInvariantPatternEClass.getEStructuralFeatures().get(2);
+    return (EReference)derivedExtraInvariantPatternEClass.getEStructuralFeatures().get(1);
   }
 
   /**
@@ -1711,7 +1572,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
   @Override
   public EReference getDerivedExtraInvariantPattern_SimpleFmParams()
   {
-    return (EReference)derivedExtraInvariantPatternEClass.getEStructuralFeatures().get(3);
+    return (EReference)derivedExtraInvariantPatternEClass.getEStructuralFeatures().get(2);
   }
 
   /**
@@ -1722,7 +1583,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
   @Override
   public EReference getDerivedExtraInvariantPattern_FmParams()
   {
-    return (EReference)derivedExtraInvariantPatternEClass.getEStructuralFeatures().get(4);
+    return (EReference)derivedExtraInvariantPatternEClass.getEStructuralFeatures().get(3);
   }
 
   /**
@@ -1733,7 +1594,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
   @Override
   public EReference getDerivedExtraInvariantPattern_Lemmas()
   {
-    return (EReference)derivedExtraInvariantPatternEClass.getEStructuralFeatures().get(5);
+    return (EReference)derivedExtraInvariantPatternEClass.getEStructuralFeatures().get(4);
   }
 
   /**
@@ -2182,20 +2043,9 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
    * @generated
    */
   @Override
-  public EAttribute getRequirement_Name()
-  {
-    return (EAttribute)requirementEClass.getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EReference getRequirement_Pattern()
   {
-    return (EReference)requirementEClass.getEStructuralFeatures().get(1);
+    return (EReference)requirementEClass.getEStructuralFeatures().get(0);
   }
 
   /**
@@ -2204,42 +2054,9 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
    * @generated
    */
   @Override
-  public EReference getRequirement_ExtraInv()
+  public EAttribute getRequirement_ExtraInv()
   {
-    return (EReference)requirementEClass.getEStructuralFeatures().get(2);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EClass getExtraInvariant()
-  {
-    return extraInvariantEClass;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EAttribute getExtraInvariant_Name()
-  {
-    return (EAttribute)extraInvariantEClass.getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EReference getExtraInvariant_Pattern()
-  {
-    return (EReference)extraInvariantEClass.getEStructuralFeatures().get(1);
+    return (EAttribute)requirementEClass.getEStructuralFeatures().get(1);
   }
 
   /**
@@ -2372,6 +2189,17 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
   public EReference getPastLemmas_L7()
   {
     return (EReference)pastLemmasEClass.getEStructuralFeatures().get(3);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getPastLemmas_L9()
+  {
+    return (EReference)pastLemmasEClass.getEStructuralFeatures().get(4);
   }
 
   /**
@@ -2611,20 +2439,9 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
    * @generated
    */
   @Override
-  public EReference getPrimaryLemmaPremiseFormula_Inst()
-  {
-    return (EReference)primaryLemmaPremiseFormulaEClass.getEStructuralFeatures().get(2);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EReference getPrimaryLemmaPremiseFormula_NestedFormula()
   {
-    return (EReference)primaryLemmaPremiseFormulaEClass.getEStructuralFeatures().get(3);
+    return (EReference)primaryLemmaPremiseFormulaEClass.getEStructuralFeatures().get(2);
   }
 
   /**
@@ -2702,72 +2519,6 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
   public EReference getAlwaysImplicationParameterValue_Formula()
   {
     return (EReference)alwaysImplicationParameterValueEClass.getEStructuralFeatures().get(1);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EClass getPastExtraInvariantPatternInstance()
-  {
-    return pastExtraInvariantPatternInstanceEClass;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EReference getPastExtraInvariantPatternInstance_Pattern()
-  {
-    return (EReference)pastExtraInvariantPatternInstanceEClass.getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EReference getPastExtraInvariantPatternInstance_CParams()
-  {
-    return (EReference)pastExtraInvariantPatternInstanceEClass.getEStructuralFeatures().get(1);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EReference getPastExtraInvariantPatternInstance_FnParams()
-  {
-    return (EReference)pastExtraInvariantPatternInstanceEClass.getEStructuralFeatures().get(2);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EReference getPastExtraInvariantPatternInstance_FmParams()
-  {
-    return (EReference)pastExtraInvariantPatternInstanceEClass.getEStructuralFeatures().get(3);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EReference getPastExtraInvariantPatternInstance_State()
-  {
-    return (EReference)pastExtraInvariantPatternInstanceEClass.getEStructuralFeatures().get(4);
   }
 
   /**
@@ -2876,11 +2627,11 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
     createEAttribute(importEClass, IMPORT__SESSION);
 
     elementEClass = createEClass(ELEMENT);
+    createEAttribute(elementEClass, ELEMENT__NAME);
 
     basicRequirementPatternEClass = createEClass(BASIC_REQUIREMENT_PATTERN);
 
     derivedRequirementPatternEClass = createEClass(DERIVED_REQUIREMENT_PATTERN);
-    createEAttribute(derivedRequirementPatternEClass, DERIVED_REQUIREMENT_PATTERN__NAME);
     createEReference(derivedRequirementPatternEClass, DERIVED_REQUIREMENT_PATTERN__CPARAMS);
     createEReference(derivedRequirementPatternEClass, DERIVED_REQUIREMENT_PATTERN__SIMPLE_FM_PARAMS);
     createEReference(derivedRequirementPatternEClass, DERIVED_REQUIREMENT_PATTERN__FM_PARAMS);
@@ -2888,18 +2639,11 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
     createEReference(derivedRequirementPatternEClass, DERIVED_REQUIREMENT_PATTERN__EXTRA_INV_PATTERN);
     createEReference(derivedRequirementPatternEClass, DERIVED_REQUIREMENT_PATTERN__LEMMAS);
 
-    variableEClass = createEClass(VARIABLE);
-    createEAttribute(variableEClass, VARIABLE__NAME);
-
-    varDeclarationEClass = createEClass(VAR_DECLARATION);
-    createEReference(varDeclarationEClass, VAR_DECLARATION__VARS);
-
-    programVariableEClass = createEClass(PROGRAM_VARIABLE);
-
     updateStateVariableEClass = createEClass(UPDATE_STATE_VARIABLE);
     createEAttribute(updateStateVariableEClass, UPDATE_STATE_VARIABLE__NAME);
 
     constantParameterEClass = createEClass(CONSTANT_PARAMETER);
+    createEAttribute(constantParameterEClass, CONSTANT_PARAMETER__NAME);
 
     formulaParameterEClass = createEClass(FORMULA_PARAMETER);
     createEAttribute(formulaParameterEClass, FORMULA_PARAMETER__NAME);
@@ -2963,35 +2707,30 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
     createEReference(basicRequirementPatternInstanceEClass, BASIC_REQUIREMENT_PATTERN_INSTANCE__CUR_STATE);
 
     futureRequirementPatternEClass = createEClass(FUTURE_REQUIREMENT_PATTERN);
-    createEAttribute(futureRequirementPatternEClass, FUTURE_REQUIREMENT_PATTERN__NAME);
     createEReference(futureRequirementPatternEClass, FUTURE_REQUIREMENT_PATTERN__CPARAMS);
     createEReference(futureRequirementPatternEClass, FUTURE_REQUIREMENT_PATTERN__FM_PARAMS);
     createEReference(futureRequirementPatternEClass, FUTURE_REQUIREMENT_PATTERN__EXTRA_INV_PATTERN);
-    createEReference(futureRequirementPatternEClass, FUTURE_REQUIREMENT_PATTERN__LESSAS);
+    createEReference(futureRequirementPatternEClass, FUTURE_REQUIREMENT_PATTERN__LEMMAS);
 
     pastRequirementPatternEClass = createEClass(PAST_REQUIREMENT_PATTERN);
-    createEAttribute(pastRequirementPatternEClass, PAST_REQUIREMENT_PATTERN__NAME);
     createEReference(pastRequirementPatternEClass, PAST_REQUIREMENT_PATTERN__CPARAMS);
     createEReference(pastRequirementPatternEClass, PAST_REQUIREMENT_PATTERN__FM_PARAMS);
     createEReference(pastRequirementPatternEClass, PAST_REQUIREMENT_PATTERN__EXTRA_INV_PATTERN);
     createEReference(pastRequirementPatternEClass, PAST_REQUIREMENT_PATTERN__LEMMAS);
 
     futureExtraInvariantPatternEClass = createEClass(FUTURE_EXTRA_INVARIANT_PATTERN);
-    createEAttribute(futureExtraInvariantPatternEClass, FUTURE_EXTRA_INVARIANT_PATTERN__NAME);
     createEReference(futureExtraInvariantPatternEClass, FUTURE_EXTRA_INVARIANT_PATTERN__CPARAMS);
     createEReference(futureExtraInvariantPatternEClass, FUTURE_EXTRA_INVARIANT_PATTERN__FN_PARAMS);
     createEReference(futureExtraInvariantPatternEClass, FUTURE_EXTRA_INVARIANT_PATTERN__FM_PARAMS);
     createEReference(futureExtraInvariantPatternEClass, FUTURE_EXTRA_INVARIANT_PATTERN__LEMMAS);
 
     pastExtraInvariantPatternEClass = createEClass(PAST_EXTRA_INVARIANT_PATTERN);
-    createEAttribute(pastExtraInvariantPatternEClass, PAST_EXTRA_INVARIANT_PATTERN__NAME);
     createEReference(pastExtraInvariantPatternEClass, PAST_EXTRA_INVARIANT_PATTERN__CPARAMS);
     createEReference(pastExtraInvariantPatternEClass, PAST_EXTRA_INVARIANT_PATTERN__FN_PARAMS);
     createEReference(pastExtraInvariantPatternEClass, PAST_EXTRA_INVARIANT_PATTERN__FM_PARAMS);
     createEReference(pastExtraInvariantPatternEClass, PAST_EXTRA_INVARIANT_PATTERN__LEMMAS);
 
     derivedExtraInvariantPatternEClass = createEClass(DERIVED_EXTRA_INVARIANT_PATTERN);
-    createEAttribute(derivedExtraInvariantPatternEClass, DERIVED_EXTRA_INVARIANT_PATTERN__NAME);
     createEReference(derivedExtraInvariantPatternEClass, DERIVED_EXTRA_INVARIANT_PATTERN__CPARAMS);
     createEReference(derivedExtraInvariantPatternEClass, DERIVED_EXTRA_INVARIANT_PATTERN__FN_PARAMS);
     createEReference(derivedExtraInvariantPatternEClass, DERIVED_EXTRA_INVARIANT_PATTERN__SIMPLE_FM_PARAMS);
@@ -3056,13 +2795,8 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
     createEReference(primaryPatternFreeFormulaEClass, PRIMARY_PATTERN_FREE_FORMULA__NESTED_FORMULA);
 
     requirementEClass = createEClass(REQUIREMENT);
-    createEAttribute(requirementEClass, REQUIREMENT__NAME);
     createEReference(requirementEClass, REQUIREMENT__PATTERN);
-    createEReference(requirementEClass, REQUIREMENT__EXTRA_INV);
-
-    extraInvariantEClass = createEClass(EXTRA_INVARIANT);
-    createEAttribute(extraInvariantEClass, EXTRA_INVARIANT__NAME);
-    createEReference(extraInvariantEClass, EXTRA_INVARIANT__PATTERN);
+    createEAttribute(requirementEClass, REQUIREMENT__EXTRA_INV);
 
     patternFreeFormulaParameterValueEClass = createEClass(PATTERN_FREE_FORMULA_PARAMETER_VALUE);
     createEReference(patternFreeFormulaParameterValueEClass, PATTERN_FREE_FORMULA_PARAMETER_VALUE__STATES);
@@ -3078,6 +2812,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
     createEReference(pastLemmasEClass, PAST_LEMMAS__L5);
     createEReference(pastLemmasEClass, PAST_LEMMAS__L6);
     createEReference(pastLemmasEClass, PAST_LEMMAS__L7);
+    createEReference(pastLemmasEClass, PAST_LEMMAS__L9);
 
     derivedLemmasEClass = createEClass(DERIVED_LEMMAS);
     createEReference(derivedLemmasEClass, DERIVED_LEMMAS__L8);
@@ -3105,7 +2840,6 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
     primaryLemmaPremiseFormulaEClass = createEClass(PRIMARY_LEMMA_PREMISE_FORMULA);
     createEReference(primaryLemmaPremiseFormulaEClass, PRIMARY_LEMMA_PREMISE_FORMULA__ATOMIC);
     createEReference(primaryLemmaPremiseFormulaEClass, PRIMARY_LEMMA_PREMISE_FORMULA__ALWAYS_IMP);
-    createEReference(primaryLemmaPremiseFormulaEClass, PRIMARY_LEMMA_PREMISE_FORMULA__INST);
     createEReference(primaryLemmaPremiseFormulaEClass, PRIMARY_LEMMA_PREMISE_FORMULA__NESTED_FORMULA);
 
     alwaysImplicationEClass = createEClass(ALWAYS_IMPLICATION);
@@ -3116,13 +2850,6 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
     alwaysImplicationParameterValueEClass = createEClass(ALWAYS_IMPLICATION_PARAMETER_VALUE);
     createEReference(alwaysImplicationParameterValueEClass, ALWAYS_IMPLICATION_PARAMETER_VALUE__STATE);
     createEReference(alwaysImplicationParameterValueEClass, ALWAYS_IMPLICATION_PARAMETER_VALUE__FORMULA);
-
-    pastExtraInvariantPatternInstanceEClass = createEClass(PAST_EXTRA_INVARIANT_PATTERN_INSTANCE);
-    createEReference(pastExtraInvariantPatternInstanceEClass, PAST_EXTRA_INVARIANT_PATTERN_INSTANCE__PATTERN);
-    createEReference(pastExtraInvariantPatternInstanceEClass, PAST_EXTRA_INVARIANT_PATTERN_INSTANCE__CPARAMS);
-    createEReference(pastExtraInvariantPatternInstanceEClass, PAST_EXTRA_INVARIANT_PATTERN_INSTANCE__FN_PARAMS);
-    createEReference(pastExtraInvariantPatternInstanceEClass, PAST_EXTRA_INVARIANT_PATTERN_INSTANCE__FM_PARAMS);
-    createEReference(pastExtraInvariantPatternInstanceEClass, PAST_EXTRA_INVARIANT_PATTERN_INSTANCE__STATE);
 
     conjunctionEClass = createEClass(CONJUNCTION);
 
@@ -3164,11 +2891,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
 
     // Add supertypes to classes
     derivedRequirementPatternEClass.getESuperTypes().add(this.getElement());
-    derivedRequirementPatternEClass.getESuperTypes().add(this.getBasicRequirementPattern());
     derivedRequirementPatternEClass.getESuperTypes().add(this.getOuterRequirementPattern());
-    varDeclarationEClass.getESuperTypes().add(this.getElement());
-    programVariableEClass.getESuperTypes().add(this.getVariable());
-    constantParameterEClass.getESuperTypes().add(this.getVariable());
     simpleFormulaParameterEClass.getESuperTypes().add(this.getFormulaParameter());
     regularFormulaParameterEClass.getESuperTypes().add(this.getFormulaParameter());
     conjunctionFormulaEClass.getESuperTypes().add(this.getFormula());
@@ -3197,7 +2920,6 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
     conjunctionPatternFreeFormulaEClass.getESuperTypes().add(this.getPatternFreeFormula());
     primaryPatternFreeFormulaEClass.getESuperTypes().add(this.getConjunctionPatternFreeFormula());
     requirementEClass.getESuperTypes().add(this.getElement());
-    extraInvariantEClass.getESuperTypes().add(this.getElement());
     disjunctionLemmaPremiseFormulaEClass.getESuperTypes().add(this.getLemmaPremiseFormula());
     conjunctionLemmaPremiseFormulaEClass.getESuperTypes().add(this.getDisjunctionLemmaPremiseFormula());
     primaryLemmaPremiseFormulaEClass.getESuperTypes().add(this.getConjunctionLemmaPremiseFormula());
@@ -3213,11 +2935,11 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
     initEAttribute(getImport_Session(), ecorePackage.getEString(), "session", null, 0, 1, Import.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(elementEClass, Element.class, "Element", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+    initEAttribute(getElement_Name(), ecorePackage.getEString(), "name", null, 0, 1, Element.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(basicRequirementPatternEClass, BasicRequirementPattern.class, "BasicRequirementPattern", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 
     initEClass(derivedRequirementPatternEClass, DerivedRequirementPattern.class, "DerivedRequirementPattern", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEAttribute(getDerivedRequirementPattern_Name(), ecorePackage.getEString(), "name", null, 0, 1, DerivedRequirementPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getDerivedRequirementPattern_CParams(), this.getConstantParameter(), null, "cParams", null, 0, -1, DerivedRequirementPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getDerivedRequirementPattern_SimpleFmParams(), this.getSimpleFormulaParameter(), null, "simpleFmParams", null, 0, -1, DerivedRequirementPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getDerivedRequirementPattern_FmParams(), this.getRegularFormulaParameter(), null, "fmParams", null, 0, -1, DerivedRequirementPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
@@ -3225,18 +2947,11 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
     initEReference(getDerivedRequirementPattern_ExtraInvPattern(), this.getDerivedExtraInvariantPattern(), null, "extraInvPattern", null, 0, 1, DerivedRequirementPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getDerivedRequirementPattern_Lemmas(), this.getDerivedLemmas(), null, "lemmas", null, 0, 1, DerivedRequirementPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
-    initEClass(variableEClass, Variable.class, "Variable", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEAttribute(getVariable_Name(), ecorePackage.getEString(), "name", null, 0, 1, Variable.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-
-    initEClass(varDeclarationEClass, VarDeclaration.class, "VarDeclaration", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEReference(getVarDeclaration_Vars(), this.getProgramVariable(), null, "vars", null, 0, -1, VarDeclaration.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-
-    initEClass(programVariableEClass, ProgramVariable.class, "ProgramVariable", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-
     initEClass(updateStateVariableEClass, UpdateStateVariable.class, "UpdateStateVariable", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEAttribute(getUpdateStateVariable_Name(), ecorePackage.getEString(), "name", null, 0, 1, UpdateStateVariable.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(constantParameterEClass, ConstantParameter.class, "ConstantParameter", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+    initEAttribute(getConstantParameter_Name(), ecorePackage.getEString(), "name", null, 0, 1, ConstantParameter.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(formulaParameterEClass, FormulaParameter.class, "FormulaParameter", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEAttribute(getFormulaParameter_Name(), ecorePackage.getEString(), "name", null, 0, 1, FormulaParameter.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
@@ -3300,35 +3015,30 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
     initEReference(getBasicRequirementPatternInstance_CurState(), this.getUpdateStateVariable(), null, "curState", null, 0, 1, BasicRequirementPatternInstance.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(futureRequirementPatternEClass, FutureRequirementPattern.class, "FutureRequirementPattern", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEAttribute(getFutureRequirementPattern_Name(), ecorePackage.getEString(), "name", null, 0, 1, FutureRequirementPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getFutureRequirementPattern_CParams(), this.getConstantParameter(), null, "cParams", null, 0, -1, FutureRequirementPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getFutureRequirementPattern_FmParams(), this.getRegularFormulaParameter(), null, "fmParams", null, 0, -1, FutureRequirementPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getFutureRequirementPattern_ExtraInvPattern(), this.getFutureExtraInvariantPattern(), null, "extraInvPattern", null, 0, 1, FutureRequirementPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEReference(getFutureRequirementPattern_Lessas(), this.getFutureLemmas(), null, "lessas", null, 0, 1, FutureRequirementPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEReference(getFutureRequirementPattern_Lemmas(), this.getFutureLemmas(), null, "lemmas", null, 0, 1, FutureRequirementPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(pastRequirementPatternEClass, PastRequirementPattern.class, "PastRequirementPattern", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEAttribute(getPastRequirementPattern_Name(), ecorePackage.getEString(), "name", null, 0, 1, PastRequirementPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getPastRequirementPattern_CParams(), this.getConstantParameter(), null, "cParams", null, 0, -1, PastRequirementPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getPastRequirementPattern_FmParams(), this.getRegularFormulaParameter(), null, "fmParams", null, 0, -1, PastRequirementPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getPastRequirementPattern_ExtraInvPattern(), this.getPastExtraInvariantPattern(), null, "extraInvPattern", null, 0, 1, PastRequirementPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getPastRequirementPattern_Lemmas(), this.getPastLemmas(), null, "lemmas", null, 0, 1, PastRequirementPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(futureExtraInvariantPatternEClass, FutureExtraInvariantPattern.class, "FutureExtraInvariantPattern", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEAttribute(getFutureExtraInvariantPattern_Name(), ecorePackage.getEString(), "name", null, 0, 1, FutureExtraInvariantPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getFutureExtraInvariantPattern_CParams(), this.getConstantParameter(), null, "cParams", null, 0, -1, FutureExtraInvariantPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getFutureExtraInvariantPattern_FnParams(), this.getFunctionalParameter(), null, "fnParams", null, 0, -1, FutureExtraInvariantPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getFutureExtraInvariantPattern_FmParams(), this.getRegularFormulaParameter(), null, "fmParams", null, 0, -1, FutureExtraInvariantPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getFutureExtraInvariantPattern_Lemmas(), this.getFutureLemmas(), null, "lemmas", null, 0, 1, FutureExtraInvariantPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(pastExtraInvariantPatternEClass, PastExtraInvariantPattern.class, "PastExtraInvariantPattern", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEAttribute(getPastExtraInvariantPattern_Name(), ecorePackage.getEString(), "name", null, 0, 1, PastExtraInvariantPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getPastExtraInvariantPattern_CParams(), this.getConstantParameter(), null, "cParams", null, 0, -1, PastExtraInvariantPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getPastExtraInvariantPattern_FnParams(), this.getFunctionalParameter(), null, "fnParams", null, 0, -1, PastExtraInvariantPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getPastExtraInvariantPattern_FmParams(), this.getRegularFormulaParameter(), null, "fmParams", null, 0, -1, PastExtraInvariantPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getPastExtraInvariantPattern_Lemmas(), this.getPastLemmas(), null, "lemmas", null, 0, 1, PastExtraInvariantPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(derivedExtraInvariantPatternEClass, DerivedExtraInvariantPattern.class, "DerivedExtraInvariantPattern", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEAttribute(getDerivedExtraInvariantPattern_Name(), ecorePackage.getEString(), "name", null, 0, 1, DerivedExtraInvariantPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getDerivedExtraInvariantPattern_CParams(), this.getConstantParameter(), null, "cParams", null, 0, -1, DerivedExtraInvariantPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getDerivedExtraInvariantPattern_FnParams(), this.getFunctionalParameter(), null, "fnParams", null, 0, -1, DerivedExtraInvariantPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getDerivedExtraInvariantPattern_SimpleFmParams(), this.getSimpleFormulaParameter(), null, "simpleFmParams", null, 0, -1, DerivedExtraInvariantPattern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
@@ -3362,7 +3072,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
 
     initEClass(primaryTermEClass, PrimaryTerm.class, "PrimaryTerm", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEReference(getPrimaryTerm_Const(), this.getConstant(), null, "const", null, 0, 1, PrimaryTerm.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEReference(getPrimaryTerm_Variable(), this.getVariable(), null, "variable", null, 0, 1, PrimaryTerm.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEReference(getPrimaryTerm_Variable(), this.getConstantParameter(), null, "variable", null, 0, 1, PrimaryTerm.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getPrimaryTerm_FunApp(), this.getFunApplication(), null, "funApp", null, 0, 1, PrimaryTerm.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getPrimaryTerm_NestedTerm(), this.getTerm(), null, "nestedTerm", null, 0, 1, PrimaryTerm.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
@@ -3393,13 +3103,8 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
     initEReference(getPrimaryPatternFreeFormula_NestedFormula(), this.getPatternFreeFormula(), null, "nestedFormula", null, 0, 1, PrimaryPatternFreeFormula.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(requirementEClass, Requirement.class, "Requirement", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEAttribute(getRequirement_Name(), ecorePackage.getEString(), "name", null, 0, 1, Requirement.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getRequirement_Pattern(), this.getDerivedRequirementPattern(), null, "pattern", null, 0, 1, Requirement.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEReference(getRequirement_ExtraInv(), this.getExtraInvariant(), null, "extraInv", null, 0, 1, Requirement.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-
-    initEClass(extraInvariantEClass, ExtraInvariant.class, "ExtraInvariant", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEAttribute(getExtraInvariant_Name(), ecorePackage.getEString(), "name", null, 0, 1, ExtraInvariant.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEReference(getExtraInvariant_Pattern(), this.getDerivedExtraInvariantPattern(), null, "pattern", null, 0, 1, ExtraInvariant.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEAttribute(getRequirement_ExtraInv(), ecorePackage.getEString(), "extraInv", null, 0, 1, Requirement.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(patternFreeFormulaParameterValueEClass, PatternFreeFormulaParameterValue.class, "PatternFreeFormulaParameterValue", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEReference(getPatternFreeFormulaParameterValue_States(), this.getUpdateStateVariable(), null, "states", null, 0, -1, PatternFreeFormulaParameterValue.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
@@ -3415,6 +3120,7 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
     initEReference(getPastLemmas_L5(), this.getLemma(), null, "L5", null, 0, 1, PastLemmas.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getPastLemmas_L6(), this.getLemma(), null, "L6", null, 0, 1, PastLemmas.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getPastLemmas_L7(), this.getLemma(), null, "L7", null, 0, 1, PastLemmas.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEReference(getPastLemmas_L9(), this.getLemma(), null, "L9", null, 0, 1, PastLemmas.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(derivedLemmasEClass, DerivedLemmas.class, "DerivedLemmas", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEReference(getDerivedLemmas_L8(), this.getLemma(), null, "L8", null, 0, 1, DerivedLemmas.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
@@ -3442,7 +3148,6 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
     initEClass(primaryLemmaPremiseFormulaEClass, PrimaryLemmaPremiseFormula.class, "PrimaryLemmaPremiseFormula", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEReference(getPrimaryLemmaPremiseFormula_Atomic(), this.getNegationFormula(), null, "atomic", null, 0, 1, PrimaryLemmaPremiseFormula.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getPrimaryLemmaPremiseFormula_AlwaysImp(), this.getAlwaysImplication(), null, "alwaysImp", null, 0, 1, PrimaryLemmaPremiseFormula.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEReference(getPrimaryLemmaPremiseFormula_Inst(), this.getPastExtraInvariantPatternInstance(), null, "inst", null, 0, 1, PrimaryLemmaPremiseFormula.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getPrimaryLemmaPremiseFormula_NestedFormula(), this.getLemmaPremiseFormula(), null, "nestedFormula", null, 0, 1, PrimaryLemmaPremiseFormula.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(alwaysImplicationEClass, AlwaysImplication.class, "AlwaysImplication", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
@@ -3453,13 +3158,6 @@ public class RPLPackageImpl extends EPackageImpl implements RPLPackage
     initEClass(alwaysImplicationParameterValueEClass, AlwaysImplicationParameterValue.class, "AlwaysImplicationParameterValue", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEReference(getAlwaysImplicationParameterValue_State(), this.getUpdateStateVariable(), null, "state", null, 0, 1, AlwaysImplicationParameterValue.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getAlwaysImplicationParameterValue_Formula(), this.getNegationFormula(), null, "formula", null, 0, 1, AlwaysImplicationParameterValue.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-
-    initEClass(pastExtraInvariantPatternInstanceEClass, PastExtraInvariantPatternInstance.class, "PastExtraInvariantPatternInstance", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEReference(getPastExtraInvariantPatternInstance_Pattern(), this.getPastExtraInvariantPattern(), null, "pattern", null, 0, 1, PastExtraInvariantPatternInstance.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEReference(getPastExtraInvariantPatternInstance_CParams(), this.getConstantParameter(), null, "cParams", null, 0, -1, PastExtraInvariantPatternInstance.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEReference(getPastExtraInvariantPatternInstance_FnParams(), this.getFunctionalParameter(), null, "fnParams", null, 0, -1, PastExtraInvariantPatternInstance.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEReference(getPastExtraInvariantPatternInstance_FmParams(), this.getRegularFormulaParameter(), null, "fmParams", null, 0, -1, PastExtraInvariantPatternInstance.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEReference(getPastExtraInvariantPatternInstance_State(), this.getUpdateStateVariable(), null, "state", null, 0, 1, PastExtraInvariantPatternInstance.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(conjunctionEClass, Conjunction.class, "Conjunction", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 

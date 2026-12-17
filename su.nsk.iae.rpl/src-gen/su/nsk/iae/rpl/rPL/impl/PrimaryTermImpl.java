@@ -13,11 +13,11 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
 
 import su.nsk.iae.rpl.invpatterngenerator.TermConverter;
 import su.nsk.iae.rpl.rPL.Constant;
+import su.nsk.iae.rpl.rPL.ConstantParameter;
 import su.nsk.iae.rpl.rPL.FunApplication;
 import su.nsk.iae.rpl.rPL.PrimaryTerm;
 import su.nsk.iae.rpl.rPL.RPLPackage;
 import su.nsk.iae.rpl.rPL.Term;
-import su.nsk.iae.rpl.rPL.Variable;
 
 /**
  * <!-- begin-user-doc -->
@@ -55,7 +55,7 @@ public class PrimaryTermImpl extends UnaryTermImpl implements PrimaryTerm
    * @generated
    * @ordered
    */
-  protected Variable variable;
+  protected ConstantParameter variable;
 
   /**
    * The cached value of the '{@link #getFunApp() <em>Fun App</em>}' containment reference.
@@ -89,7 +89,7 @@ public class PrimaryTermImpl extends UnaryTermImpl implements PrimaryTerm
 
   @Override
 public su.nsk.iae.rpl.invpatterngenerator.Term convert(TermConverter converter) {
-	return converter.convertTerm(this);
+	  return converter.convertTerm(this);
 }
 
 /**
@@ -159,12 +159,12 @@ public su.nsk.iae.rpl.invpatterngenerator.Term convert(TermConverter converter) 
    * @generated
    */
   @Override
-  public Variable getVariable()
+  public ConstantParameter getVariable()
   {
     if (variable != null && variable.eIsProxy())
     {
       InternalEObject oldVariable = (InternalEObject)variable;
-      variable = (Variable)eResolveProxy(oldVariable);
+      variable = (ConstantParameter)eResolveProxy(oldVariable);
       if (variable != oldVariable)
       {
         if (eNotificationRequired())
@@ -179,7 +179,7 @@ public su.nsk.iae.rpl.invpatterngenerator.Term convert(TermConverter converter) 
    * <!-- end-user-doc -->
    * @generated
    */
-  public Variable basicGetVariable()
+  public ConstantParameter basicGetVariable()
   {
     return variable;
   }
@@ -190,9 +190,9 @@ public su.nsk.iae.rpl.invpatterngenerator.Term convert(TermConverter converter) 
    * @generated
    */
   @Override
-  public void setVariable(Variable newVariable)
+  public void setVariable(ConstantParameter newVariable)
   {
-    Variable oldVariable = variable;
+    ConstantParameter oldVariable = variable;
     variable = newVariable;
     if (eNotificationRequired())
       eNotify(new ENotificationImpl(this, Notification.SET, RPLPackage.PRIMARY_TERM__VARIABLE, oldVariable, variable));
@@ -355,7 +355,7 @@ public su.nsk.iae.rpl.invpatterngenerator.Term convert(TermConverter converter) 
         setConst((Constant)newValue);
         return;
       case RPLPackage.PRIMARY_TERM__VARIABLE:
-        setVariable((Variable)newValue);
+        setVariable((ConstantParameter)newValue);
         return;
       case RPLPackage.PRIMARY_TERM__FUN_APP:
         setFunApp((FunApplication)newValue);
@@ -381,7 +381,7 @@ public su.nsk.iae.rpl.invpatterngenerator.Term convert(TermConverter converter) 
         setConst((Constant)null);
         return;
       case RPLPackage.PRIMARY_TERM__VARIABLE:
-        setVariable((Variable)null);
+        setVariable((ConstantParameter)null);
         return;
       case RPLPackage.PRIMARY_TERM__FUN_APP:
         setFunApp((FunApplication)null);

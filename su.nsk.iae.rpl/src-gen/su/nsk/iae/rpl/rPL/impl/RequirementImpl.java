@@ -11,7 +11,6 @@ import org.eclipse.emf.ecore.InternalEObject;
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
 
 import su.nsk.iae.rpl.rPL.DerivedRequirementPattern;
-import su.nsk.iae.rpl.rPL.ExtraInvariant;
 import su.nsk.iae.rpl.rPL.RPLPackage;
 import su.nsk.iae.rpl.rPL.Requirement;
 
@@ -23,7 +22,6 @@ import su.nsk.iae.rpl.rPL.Requirement;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link su.nsk.iae.rpl.rPL.impl.RequirementImpl#getName <em>Name</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.impl.RequirementImpl#getPattern <em>Pattern</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.impl.RequirementImpl#getExtraInv <em>Extra Inv</em>}</li>
  * </ul>
@@ -32,26 +30,6 @@ import su.nsk.iae.rpl.rPL.Requirement;
  */
 public class RequirementImpl extends ElementImpl implements Requirement
 {
-  /**
-   * The default value of the '{@link #getName() <em>Name</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getName()
-   * @generated
-   * @ordered
-   */
-  protected static final String NAME_EDEFAULT = null;
-
-  /**
-   * The cached value of the '{@link #getName() <em>Name</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getName()
-   * @generated
-   * @ordered
-   */
-  protected String name = NAME_EDEFAULT;
-
   /**
    * The cached value of the '{@link #getPattern() <em>Pattern</em>}' reference.
    * <!-- begin-user-doc -->
@@ -63,14 +41,24 @@ public class RequirementImpl extends ElementImpl implements Requirement
   protected DerivedRequirementPattern pattern;
 
   /**
-   * The cached value of the '{@link #getExtraInv() <em>Extra Inv</em>}' reference.
+   * The default value of the '{@link #getExtraInv() <em>Extra Inv</em>}' attribute.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @see #getExtraInv()
    * @generated
    * @ordered
    */
-  protected ExtraInvariant extraInv;
+  protected static final String EXTRA_INV_EDEFAULT = null;
+
+  /**
+   * The cached value of the '{@link #getExtraInv() <em>Extra Inv</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getExtraInv()
+   * @generated
+   * @ordered
+   */
+  protected String extraInv = EXTRA_INV_EDEFAULT;
 
   /**
    * <!-- begin-user-doc -->
@@ -91,31 +79,6 @@ public class RequirementImpl extends ElementImpl implements Requirement
   protected EClass eStaticClass()
   {
     return RPLPackage.Literals.REQUIREMENT;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public String getName()
-  {
-    return name;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setName(String newName)
-  {
-    String oldName = name;
-    name = newName;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, RPLPackage.REQUIREMENT__NAME, oldName, name));
   }
 
   /**
@@ -169,27 +132,7 @@ public class RequirementImpl extends ElementImpl implements Requirement
    * @generated
    */
   @Override
-  public ExtraInvariant getExtraInv()
-  {
-    if (extraInv != null && extraInv.eIsProxy())
-    {
-      InternalEObject oldExtraInv = (InternalEObject)extraInv;
-      extraInv = (ExtraInvariant)eResolveProxy(oldExtraInv);
-      if (extraInv != oldExtraInv)
-      {
-        if (eNotificationRequired())
-          eNotify(new ENotificationImpl(this, Notification.RESOLVE, RPLPackage.REQUIREMENT__EXTRA_INV, oldExtraInv, extraInv));
-      }
-    }
-    return extraInv;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public ExtraInvariant basicGetExtraInv()
+  public String getExtraInv()
   {
     return extraInv;
   }
@@ -200,9 +143,9 @@ public class RequirementImpl extends ElementImpl implements Requirement
    * @generated
    */
   @Override
-  public void setExtraInv(ExtraInvariant newExtraInv)
+  public void setExtraInv(String newExtraInv)
   {
-    ExtraInvariant oldExtraInv = extraInv;
+    String oldExtraInv = extraInv;
     extraInv = newExtraInv;
     if (eNotificationRequired())
       eNotify(new ENotificationImpl(this, Notification.SET, RPLPackage.REQUIREMENT__EXTRA_INV, oldExtraInv, extraInv));
@@ -218,14 +161,11 @@ public class RequirementImpl extends ElementImpl implements Requirement
   {
     switch (featureID)
     {
-      case RPLPackage.REQUIREMENT__NAME:
-        return getName();
       case RPLPackage.REQUIREMENT__PATTERN:
         if (resolve) return getPattern();
         return basicGetPattern();
       case RPLPackage.REQUIREMENT__EXTRA_INV:
-        if (resolve) return getExtraInv();
-        return basicGetExtraInv();
+        return getExtraInv();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -240,14 +180,11 @@ public class RequirementImpl extends ElementImpl implements Requirement
   {
     switch (featureID)
     {
-      case RPLPackage.REQUIREMENT__NAME:
-        setName((String)newValue);
-        return;
       case RPLPackage.REQUIREMENT__PATTERN:
         setPattern((DerivedRequirementPattern)newValue);
         return;
       case RPLPackage.REQUIREMENT__EXTRA_INV:
-        setExtraInv((ExtraInvariant)newValue);
+        setExtraInv((String)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -263,14 +200,11 @@ public class RequirementImpl extends ElementImpl implements Requirement
   {
     switch (featureID)
     {
-      case RPLPackage.REQUIREMENT__NAME:
-        setName(NAME_EDEFAULT);
-        return;
       case RPLPackage.REQUIREMENT__PATTERN:
         setPattern((DerivedRequirementPattern)null);
         return;
       case RPLPackage.REQUIREMENT__EXTRA_INV:
-        setExtraInv((ExtraInvariant)null);
+        setExtraInv(EXTRA_INV_EDEFAULT);
         return;
     }
     super.eUnset(featureID);
@@ -286,12 +220,10 @@ public class RequirementImpl extends ElementImpl implements Requirement
   {
     switch (featureID)
     {
-      case RPLPackage.REQUIREMENT__NAME:
-        return NAME_EDEFAULT == null ? name != null : !NAME_EDEFAULT.equals(name);
       case RPLPackage.REQUIREMENT__PATTERN:
         return pattern != null;
       case RPLPackage.REQUIREMENT__EXTRA_INV:
-        return extraInv != null;
+        return EXTRA_INV_EDEFAULT == null ? extraInv != null : !EXTRA_INV_EDEFAULT.equals(extraInv);
     }
     return super.eIsSet(featureID);
   }
@@ -307,8 +239,8 @@ public class RequirementImpl extends ElementImpl implements Requirement
     if (eIsProxy()) return super.toString();
 
     StringBuilder result = new StringBuilder(super.toString());
-    result.append(" (name: ");
-    result.append(name);
+    result.append(" (extraInv: ");
+    result.append(extraInv);
     result.append(')');
     return result.toString();
   }

@@ -1,12 +1,9 @@
 package su.nsk.iae.rpl.invpatterngenerator;
 
-import java.util.Map;
-
 import su.nsk.iae.rpl.rPL.FunApplication;
 import su.nsk.iae.rpl.rPL.LemmaPremiseFormula;
 import su.nsk.iae.rpl.rPL.PrimaryTerm;
 import su.nsk.iae.rpl.rPL.RPLFactory;
-import su.nsk.iae.rpl.rPL.RegularFormulaParameter;
 import su.nsk.iae.rpl.rPL.UpdateStateVariable;
 
 public class ImplicationLemmaPremise implements LemmaPremise {

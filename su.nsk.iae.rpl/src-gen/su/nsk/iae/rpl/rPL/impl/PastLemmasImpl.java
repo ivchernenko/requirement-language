@@ -28,6 +28,7 @@ import su.nsk.iae.rpl.rPL.RPLPackage;
  *   <li>{@link su.nsk.iae.rpl.rPL.impl.PastLemmasImpl#getL5 <em>L5</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.impl.PastLemmasImpl#getL6 <em>L6</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.impl.PastLemmasImpl#getL7 <em>L7</em>}</li>
+ *   <li>{@link su.nsk.iae.rpl.rPL.impl.PastLemmasImpl#getL9 <em>L9</em>}</li>
  * </ul>
  *
  * @generated
@@ -73,6 +74,16 @@ public class PastLemmasImpl extends MinimalEObjectImpl.Container implements Past
    * @ordered
    */
   protected Lemma l7;
+
+  /**
+   * The cached value of the '{@link #getL9() <em>L9</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getL9()
+   * @generated
+   * @ordered
+   */
+  protected Lemma l9;
 
   /**
    * <!-- begin-user-doc -->
@@ -301,6 +312,56 @@ public class PastLemmasImpl extends MinimalEObjectImpl.Container implements Past
    * @generated
    */
   @Override
+  public Lemma getL9()
+  {
+    return l9;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public NotificationChain basicSetL9(Lemma newL9, NotificationChain msgs)
+  {
+    Lemma oldL9 = l9;
+    l9 = newL9;
+    if (eNotificationRequired())
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, RPLPackage.PAST_LEMMAS__L9, oldL9, newL9);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setL9(Lemma newL9)
+  {
+    if (newL9 != l9)
+    {
+      NotificationChain msgs = null;
+      if (l9 != null)
+        msgs = ((InternalEObject)l9).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - RPLPackage.PAST_LEMMAS__L9, null, msgs);
+      if (newL9 != null)
+        msgs = ((InternalEObject)newL9).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - RPLPackage.PAST_LEMMAS__L9, null, msgs);
+      msgs = basicSetL9(newL9, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, RPLPackage.PAST_LEMMAS__L9, newL9, newL9));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs)
   {
     switch (featureID)
@@ -313,6 +374,8 @@ public class PastLemmasImpl extends MinimalEObjectImpl.Container implements Past
         return basicSetL6(null, msgs);
       case RPLPackage.PAST_LEMMAS__L7:
         return basicSetL7(null, msgs);
+      case RPLPackage.PAST_LEMMAS__L9:
+        return basicSetL9(null, msgs);
     }
     return super.eInverseRemove(otherEnd, featureID, msgs);
   }
@@ -335,6 +398,8 @@ public class PastLemmasImpl extends MinimalEObjectImpl.Container implements Past
         return getL6();
       case RPLPackage.PAST_LEMMAS__L7:
         return getL7();
+      case RPLPackage.PAST_LEMMAS__L9:
+        return getL9();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -360,6 +425,9 @@ public class PastLemmasImpl extends MinimalEObjectImpl.Container implements Past
         return;
       case RPLPackage.PAST_LEMMAS__L7:
         setL7((Lemma)newValue);
+        return;
+      case RPLPackage.PAST_LEMMAS__L9:
+        setL9((Lemma)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -387,6 +455,9 @@ public class PastLemmasImpl extends MinimalEObjectImpl.Container implements Past
       case RPLPackage.PAST_LEMMAS__L7:
         setL7((Lemma)null);
         return;
+      case RPLPackage.PAST_LEMMAS__L9:
+        setL9((Lemma)null);
+        return;
     }
     super.eUnset(featureID);
   }
@@ -409,6 +480,8 @@ public class PastLemmasImpl extends MinimalEObjectImpl.Container implements Past
         return l6 != null;
       case RPLPackage.PAST_LEMMAS__L7:
         return l7 != null;
+      case RPLPackage.PAST_LEMMAS__L9:
+        return l9 != null;
     }
     return super.eIsSet(featureID);
   }

@@ -70,6 +70,6 @@ public interface Formula extends EObject
    */
   void setRight(Formula value);
 
-<T> T generateFormula(OuterFormulaGenerator<T> generator);
+<T> T generateFormula(OuterFormulaGenerator<T> outerFormulaGenerator);
 
 } // Formula

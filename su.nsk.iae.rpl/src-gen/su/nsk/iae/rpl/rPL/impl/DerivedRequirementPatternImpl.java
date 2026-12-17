@@ -35,7 +35,6 @@ import su.nsk.iae.rpl.rPL.SimpleFormulaParameter;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link su.nsk.iae.rpl.rPL.impl.DerivedRequirementPatternImpl#getName <em>Name</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.impl.DerivedRequirementPatternImpl#getCParams <em>CParams</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.impl.DerivedRequirementPatternImpl#getSimpleFmParams <em>Simple Fm Params</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.impl.DerivedRequirementPatternImpl#getFmParams <em>Fm Params</em>}</li>
@@ -48,26 +47,6 @@ import su.nsk.iae.rpl.rPL.SimpleFormulaParameter;
  */
 public class DerivedRequirementPatternImpl extends ElementImpl implements DerivedRequirementPattern
 {
-  /**
-   * The default value of the '{@link #getName() <em>Name</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getName()
-   * @generated
-   * @ordered
-   */
-  protected static final String NAME_EDEFAULT = null;
-
-  /**
-   * The cached value of the '{@link #getName() <em>Name</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getName()
-   * @generated
-   * @ordered
-   */
-  protected String name = NAME_EDEFAULT;
-
   /**
    * The cached value of the '{@link #getCParams() <em>CParams</em>}' containment reference list.
    * <!-- begin-user-doc -->
@@ -147,31 +126,6 @@ public class DerivedRequirementPatternImpl extends ElementImpl implements Derive
   protected EClass eStaticClass()
   {
     return RPLPackage.Literals.DERIVED_REQUIREMENT_PATTERN;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public String getName()
-  {
-    return name;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setName(String newName)
-  {
-    String oldName = name;
-    name = newName;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, RPLPackage.DERIVED_REQUIREMENT_PATTERN__NAME, oldName, name));
   }
 
   /**
@@ -398,8 +352,6 @@ public class DerivedRequirementPatternImpl extends ElementImpl implements Derive
   {
     switch (featureID)
     {
-      case RPLPackage.DERIVED_REQUIREMENT_PATTERN__NAME:
-        return getName();
       case RPLPackage.DERIVED_REQUIREMENT_PATTERN__CPARAMS:
         return getCParams();
       case RPLPackage.DERIVED_REQUIREMENT_PATTERN__SIMPLE_FM_PARAMS:
@@ -428,9 +380,6 @@ public class DerivedRequirementPatternImpl extends ElementImpl implements Derive
   {
     switch (featureID)
     {
-      case RPLPackage.DERIVED_REQUIREMENT_PATTERN__NAME:
-        setName((String)newValue);
-        return;
       case RPLPackage.DERIVED_REQUIREMENT_PATTERN__CPARAMS:
         getCParams().clear();
         getCParams().addAll((Collection<? extends ConstantParameter>)newValue);
@@ -466,9 +415,6 @@ public class DerivedRequirementPatternImpl extends ElementImpl implements Derive
   {
     switch (featureID)
     {
-      case RPLPackage.DERIVED_REQUIREMENT_PATTERN__NAME:
-        setName(NAME_EDEFAULT);
-        return;
       case RPLPackage.DERIVED_REQUIREMENT_PATTERN__CPARAMS:
         getCParams().clear();
         return;
@@ -501,8 +447,6 @@ public class DerivedRequirementPatternImpl extends ElementImpl implements Derive
   {
     switch (featureID)
     {
-      case RPLPackage.DERIVED_REQUIREMENT_PATTERN__NAME:
-        return NAME_EDEFAULT == null ? name != null : !NAME_EDEFAULT.equals(name);
       case RPLPackage.DERIVED_REQUIREMENT_PATTERN__CPARAMS:
         return cParams != null && !cParams.isEmpty();
       case RPLPackage.DERIVED_REQUIREMENT_PATTERN__SIMPLE_FM_PARAMS:
@@ -517,23 +461,6 @@ public class DerivedRequirementPatternImpl extends ElementImpl implements Derive
         return lemmas != null;
     }
     return super.eIsSet(featureID);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public String toString()
-  {
-    if (eIsProxy()) return super.toString();
-
-    StringBuilder result = new StringBuilder(super.toString());
-    result.append(" (name: ");
-    result.append(name);
-    result.append(')');
-    return result.toString();
   }
 
 } //DerivedRequirementPatternImpl

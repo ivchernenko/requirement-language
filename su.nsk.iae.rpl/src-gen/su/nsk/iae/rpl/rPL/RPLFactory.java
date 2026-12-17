@@ -69,33 +69,6 @@ public interface RPLFactory extends EFactory
   DerivedRequirementPattern createDerivedRequirementPattern();
 
   /**
-   * Returns a new object of class '<em>Variable</em>'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return a new object of class '<em>Variable</em>'.
-   * @generated
-   */
-  Variable createVariable();
-
-  /**
-   * Returns a new object of class '<em>Var Declaration</em>'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return a new object of class '<em>Var Declaration</em>'.
-   * @generated
-   */
-  VarDeclaration createVarDeclaration();
-
-  /**
-   * Returns a new object of class '<em>Program Variable</em>'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return a new object of class '<em>Program Variable</em>'.
-   * @generated
-   */
-  ProgramVariable createProgramVariable();
-
-  /**
    * Returns a new object of class '<em>Update State Variable</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -474,15 +447,6 @@ public interface RPLFactory extends EFactory
   Requirement createRequirement();
 
   /**
-   * Returns a new object of class '<em>Extra Invariant</em>'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return a new object of class '<em>Extra Invariant</em>'.
-   * @generated
-   */
-  ExtraInvariant createExtraInvariant();
-
-  /**
    * Returns a new object of class '<em>Pattern Free Formula Parameter Value</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -580,15 +544,6 @@ public interface RPLFactory extends EFactory
    * @generated
    */
   AlwaysImplicationParameterValue createAlwaysImplicationParameterValue();
-
-  /**
-   * Returns a new object of class '<em>Past Extra Invariant Pattern Instance</em>'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return a new object of class '<em>Past Extra Invariant Pattern Instance</em>'.
-   * @generated
-   */
-  PastExtraInvariantPatternInstance createPastExtraInvariantPatternInstance();
 
   /**
    * Returns a new object of class '<em>Conjunction</em>'.

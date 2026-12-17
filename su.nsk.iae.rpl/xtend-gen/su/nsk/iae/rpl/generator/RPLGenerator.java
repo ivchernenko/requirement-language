@@ -73,13 +73,13 @@ public class RPLGenerator extends AbstractGenerator {
     fsa.generateFile((commonExtraInvProofTheory + RPLGenerator.THEORY_EXTENSION), 
       this.generateCommonExtraInvariantProofs(commonExtraInvTheory, commonExtraInvProofTheory));
     final Procedure1<Requirement> _function = (Requirement requirement) -> {
-      String _name = requirement.getExtraInv().getName();
-      String _plus = (_name + "_");
+      String _extraInv = requirement.getExtraInv();
+      String _plus = (_extraInv + "_");
       final String extraInvariantProofTheory = (_plus + this.VCTheoryName);
       fsa.generateFile((extraInvariantProofTheory + RPLGenerator.THEORY_EXTENSION), 
         this.generateExtraInvariantProofs(requirement, commonExtraInvProofTheory, extraInvariantProofTheory));
-      String _name_1 = requirement.getName();
-      String _plus_1 = (_name_1 + "_");
+      String _name = requirement.getName();
+      String _plus_1 = (_name + "_");
       final String requirementProofTheory = (_plus_1 + this.VCTheoryName);
       fsa.generateFile((requirementProofTheory + RPLGenerator.THEORY_EXTENSION), 
         this.generateRequirementProofs(requirement, extraInvariantProofTheory, requirementProofTheory));
@@ -202,7 +202,7 @@ public class RPLGenerator extends AbstractGenerator {
 
   private String generateLoopPathForExtraInvariant(final int i, final Requirement requirement) {
     final DerivedRequirementPattern reqPattern = requirement.getPattern();
-    final String einv = requirement.getExtraInv().getName();
+    final String einv = requirement.getExtraInv();
     Lemma L8 = ((Lemma) null);
     DerivedLemmas lemmas = reqPattern.getLemmas();
     if ((lemmas != null)) {
@@ -264,7 +264,7 @@ public class RPLGenerator extends AbstractGenerator {
   }
 
   private String generateLoopPathForRequirement(final int i, final Requirement req, final String extendedInvName) {
-    final String einv = req.getExtraInv().getName();
+    final String einv = req.getExtraInv();
     DerivedLemmas lemmas = req.getPattern().getLemmas();
     Lemma L9 = ((Lemma) null);
     if ((lemmas != null)) {
@@ -357,7 +357,7 @@ public class RPLGenerator extends AbstractGenerator {
   }
 
   private String generateInitVcProofForExtraInvariant(final Requirement requirement) {
-    final String einv = requirement.getExtraInv().getName();
+    final String einv = requirement.getExtraInv();
     StringConcatenation _builder = new StringConcatenation();
     _builder.append("theorem extra1: \"VC1 ");
     _builder.append(einv);
@@ -387,20 +387,20 @@ public class RPLGenerator extends AbstractGenerator {
     _builder.append("unfolding VC1_def ");
     _builder.append(extendedInvName);
     _builder.append("_def ");
-    String _name = requirement.getExtraInv().getName();
-    _builder.append(_name);
+    String _extraInv = requirement.getExtraInv();
+    _builder.append(_extraInv);
     _builder.append("_def");
     _builder.newLineIfNotEmpty();
-    String _name_1 = requirement.getName();
-    _builder.append(_name_1);
+    String _name = requirement.getName();
+    _builder.append(_name);
     _builder.append("_def ");
-    String _name_2 = requirement.getPattern().getExtraInvPattern().getName();
-    _builder.append(_name_2);
+    String _name_1 = requirement.getPattern().getExtraInvPattern().getName();
+    _builder.append(_name_1);
     _builder.append("_used_patterns ");
     _builder.newLineIfNotEmpty();
     _builder.append("  ");
-    String _name_3 = requirement.getPattern().getName();
-    _builder.append(_name_3, "  ");
+    String _name_2 = requirement.getPattern().getName();
+    _builder.append(_name_2, "  ");
     _builder.append("_used_patterns ");
     _builder.append(this.commonExtraInv, "  ");
     _builder.append("_def Let_def");
@@ -457,11 +457,11 @@ public class RPLGenerator extends AbstractGenerator {
     _builder.append("where \"");
     _builder.append(extendedInv, "  ");
     _builder.append(" s \\<equiv> ");
-    String _name = requirement.getExtraInv().getName();
-    _builder.append(_name, "  ");
+    String _extraInv = requirement.getExtraInv();
+    _builder.append(_extraInv, "  ");
     _builder.append(" s \\<and> ");
-    String _name_1 = requirement.getName();
-    _builder.append(_name_1, "  ");
+    String _name = requirement.getName();
+    _builder.append(_name, "  ");
     _builder.append(" s\"");
     _builder.newLineIfNotEmpty();
     _builder.newLine();

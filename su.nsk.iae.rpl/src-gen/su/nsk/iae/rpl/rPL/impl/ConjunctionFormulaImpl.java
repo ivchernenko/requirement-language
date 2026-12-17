@@ -27,13 +27,13 @@ public class ConjunctionFormulaImpl extends FormulaImpl implements ConjunctionFo
   {
     super();
   }
-
+  
   @Override
-public <T> T generateFormula(OuterFormulaGenerator<T> generator) {
-	return generator.generateFormula(this);
-}
+  public <T> T generateFormula(OuterFormulaGenerator<T> generator) {
+  	return generator.generateFormula(this);
+  }
 
-/**
+  /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated

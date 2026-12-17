@@ -3177,9 +3177,15 @@ theorem cei31793: "VC31793 common_extra_invariant env s0 v_iLowLevel'value v_iHi
 unfolding VC31793_def common_extra_invariant_def
 using toEnvP_imp_toEnvNum_geq_1 by (simp;force)
 *)
+
+lemma toEnvP_imp_toEnvNum_gt_0[simp]: "toEnvP s \<Longrightarrow> toEnvNum emptyState s > 0"
+  apply(cases s)
+           apply auto
+  done
+
 theorem cei31794: "VC31794 common_extra_invariant env s0 v_iLowLevel'value v_iHighLevel'value v_iLowTemp'value v_iHighTemp'value v_iBottleLevel'value v_iBottlePosition'value "
 unfolding VC31794_def common_extra_invariant_def
-using toEnvP_imp_toEnvNum_geq_1 by (simp;force)
+ by (simp;force)
 (*
 theorem cei31795: "VC31795 common_extra_invariant env s0 v_iLowLevel'value v_iHighLevel'value v_iLowTemp'value v_iHighTemp'value v_iBottleLevel'value v_iBottlePosition'value "
 unfolding VC31795_def common_extra_invariant_def

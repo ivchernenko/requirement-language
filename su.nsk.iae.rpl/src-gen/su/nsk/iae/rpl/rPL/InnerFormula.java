@@ -71,6 +71,6 @@ public interface InnerFormula extends EObject
    */
   void setRight(InnerFormula value);
 
-<T extends Formula> T generateFormula(InnerFormulaGenerator<T> generator);
+<T extends Formula> T generateFormula(InnerFormulaGenerator<T> innerFormulaGenerator);
 
 } // InnerFormula

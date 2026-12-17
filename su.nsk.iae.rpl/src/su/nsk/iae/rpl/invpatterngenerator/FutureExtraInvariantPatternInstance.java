@@ -9,7 +9,6 @@ import su.nsk.iae.rpl.rPL.FutureExtraInvariantPattern;
 import su.nsk.iae.rpl.rPL.FutureLemmas;
 import su.nsk.iae.rpl.rPL.Lemma;
 import su.nsk.iae.rpl.rPL.LemmaPremiseFormula;
-import su.nsk.iae.rpl.rPL.RegularFormulaParameter;
 import su.nsk.iae.rpl.rPL.UpdateStateVariable;
 
 public class FutureExtraInvariantPatternInstance implements InnerExtraInvariantFormula {
@@ -128,7 +127,7 @@ public class FutureExtraInvariantPatternInstance implements InnerExtraInvariantF
 			FutureRequirementPatternInstance frRight = (FutureRequirementPatternInstance) right;
 			L = pattern.getLemmas().getL3();
 			if (L == null)
-				L = frRight.getPattern().getLessas().getL3();
+				L = frRight.getPattern().getLemmas().getL3();
 			params = new ParameterValueMap(L, cParams, fnParams, new ArrayList<>(), fmParams, frRight.getFmParams(), 
 					null, finState);
 		}
@@ -142,7 +141,7 @@ public class FutureExtraInvariantPatternInstance implements InnerExtraInvariantF
 		else {
 			FutureRequirementPatternInstance frRight = (FutureRequirementPatternInstance) right;
 			Lemma L = null;
-			FutureLemmas lemmas = frRight.getPattern().getLessas();
+			FutureLemmas lemmas = frRight.getPattern().getLemmas();
 			if(lemmas != null)
 				L = lemmas.getL3();
 			if (L == null)

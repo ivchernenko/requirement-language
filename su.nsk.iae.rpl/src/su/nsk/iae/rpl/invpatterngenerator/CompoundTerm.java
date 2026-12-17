@@ -1,13 +1,11 @@
 package su.nsk.iae.rpl.invpatterngenerator;
 
-import java.util.List;
 import java.util.Map;
 
 import su.nsk.iae.rpl.rPL.AddOperator;
 import su.nsk.iae.rpl.rPL.AddTerm;
 import su.nsk.iae.rpl.rPL.CompPredicate;
 import su.nsk.iae.rpl.rPL.CompareTerm;
-import su.nsk.iae.rpl.rPL.ConstantParameter;
 import su.nsk.iae.rpl.rPL.EqPredicate;
 import su.nsk.iae.rpl.rPL.EqTerm;
 import su.nsk.iae.rpl.rPL.FunctionalParameter;

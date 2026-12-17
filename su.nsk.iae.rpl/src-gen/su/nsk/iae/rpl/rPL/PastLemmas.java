@@ -18,6 +18,7 @@ import org.eclipse.emf.ecore.EObject;
  *   <li>{@link su.nsk.iae.rpl.rPL.PastLemmas#getL5 <em>L5</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.PastLemmas#getL6 <em>L6</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.PastLemmas#getL7 <em>L7</em>}</li>
+ *   <li>{@link su.nsk.iae.rpl.rPL.PastLemmas#getL9 <em>L9</em>}</li>
  * </ul>
  *
  * @see su.nsk.iae.rpl.rPL.RPLPackage#getPastLemmas()
@@ -113,5 +114,27 @@ public interface PastLemmas extends EObject
    * @generated
    */
   void setL7(Lemma value);
+
+  /**
+   * Returns the value of the '<em><b>L9</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>L9</em>' containment reference.
+   * @see #setL9(Lemma)
+   * @see su.nsk.iae.rpl.rPL.RPLPackage#getPastLemmas_L9()
+   * @model containment="true"
+   * @generated
+   */
+  Lemma getL9();
+
+  /**
+   * Sets the value of the '{@link su.nsk.iae.rpl.rPL.PastLemmas#getL9 <em>L9</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>L9</em>' containment reference.
+   * @see #getL9()
+   * @generated
+   */
+  void setL9(Lemma value);
 
 } // PastLemmas

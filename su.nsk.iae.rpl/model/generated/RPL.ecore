@@ -11,10 +11,11 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="importURI" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="session" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Element"/>
-  <eClassifiers xsi:type="ecore:EClass" name="BasicRequirementPattern"/>
-  <eClassifiers xsi:type="ecore:EClass" name="DerivedRequirementPattern" eSuperTypes="#//Element #//BasicRequirementPattern #//OuterRequirementPattern">
+  <eClassifiers xsi:type="ecore:EClass" name="Element">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="BasicRequirementPattern"/>
+  <eClassifiers xsi:type="ecore:EClass" name="DerivedRequirementPattern" eSuperTypes="#//Element #//OuterRequirementPattern">
     <eStructuralFeatures xsi:type="ecore:EReference" name="cParams" upperBound="-1"
         eType="#//ConstantParameter" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="simpleFmParams" upperBound="-1"
@@ -27,18 +28,12 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="lemmas" eType="#//DerivedLemmas"
         containment="true"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Variable">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="VarDeclaration" eSuperTypes="#//Element">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="vars" upperBound="-1" eType="#//ProgramVariable"
-        containment="true"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="ProgramVariable" eSuperTypes="#//Variable"/>
   <eClassifiers xsi:type="ecore:EClass" name="UpdateStateVariable">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="ConstantParameter" eSuperTypes="#//Variable"/>
+  <eClassifiers xsi:type="ecore:EClass" name="ConstantParameter">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="FormulaParameter">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
   </eClassifiers>
@@ -116,17 +111,15 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="curState" eType="#//UpdateStateVariable"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="FutureRequirementPattern" eSuperTypes="#//Element #//BasicRequirementPattern">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="cParams" upperBound="-1"
         eType="#//ConstantParameter" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="fmParams" upperBound="-1"
         eType="#//RegularFormulaParameter" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="extraInvPattern" eType="#//FutureExtraInvariantPattern"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="lessas" eType="#//FutureLemmas"
+    <eStructuralFeatures xsi:type="ecore:EReference" name="lemmas" eType="#//FutureLemmas"
         containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="PastRequirementPattern" eSuperTypes="#//Element #//BasicRequirementPattern #//OuterRequirementPattern">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="cParams" upperBound="-1"
         eType="#//ConstantParameter" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="fmParams" upperBound="-1"
@@ -136,7 +129,6 @@
         containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="FutureExtraInvariantPattern" eSuperTypes="#//Element">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="cParams" upperBound="-1"
         eType="#//ConstantParameter" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="fnParams" upperBound="-1"
@@ -147,7 +139,6 @@
         containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="PastExtraInvariantPattern" eSuperTypes="#//Element">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="cParams" upperBound="-1"
         eType="#//ConstantParameter" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="fnParams" upperBound="-1"
@@ -158,7 +149,6 @@
         containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="DerivedExtraInvariantPattern" eSuperTypes="#//Element">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="cParams" upperBound="-1"
         eType="#//ConstantParameter" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="fnParams" upperBound="-1"
@@ -218,7 +208,7 @@
   <eClassifiers xsi:type="ecore:EClass" name="PrimaryTerm" eSuperTypes="#//UnaryTerm">
     <eStructuralFeatures xsi:type="ecore:EReference" name="const" eType="#//Constant"
         containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="variable" eType="#//Variable"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="variable" eType="#//ConstantParameter"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="funApp" eType="#//FunApplication"
         containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="nestedTerm" eType="#//Term"
@@ -253,13 +243,8 @@
         containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Requirement" eSuperTypes="#//Element">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="pattern" eType="#//DerivedRequirementPattern"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="extraInv" eType="#//ExtraInvariant"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="ExtraInvariant" eSuperTypes="#//Element">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="pattern" eType="#//DerivedExtraInvariantPattern"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="extraInv" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="PatternFreeFormulaParameterValue">
     <eStructuralFeatures xsi:type="ecore:EReference" name="states" upperBound="-1"
@@ -277,6 +262,7 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="L5" eType="#//Lemma" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="L6" eType="#//Lemma" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="L7" eType="#//Lemma" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="L9" eType="#//Lemma" containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="DerivedLemmas">
     <eStructuralFeatures xsi:type="ecore:EReference" name="L8" eType="#//Lemma" containment="true"/>
@@ -314,8 +300,6 @@
         containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="alwaysImp" eType="#//AlwaysImplication"
         containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="inst" eType="#//PastExtraInvariantPatternInstance"
-        containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="nestedFormula" eType="#//LemmaPremiseFormula"
         containment="true"/>
   </eClassifiers>
@@ -331,16 +315,6 @@
         containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="formula" eType="#//NegationFormula"
         containment="true"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="PastExtraInvariantPatternInstance">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="pattern" eType="#//PastExtraInvariantPattern"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="cParams" upperBound="-1"
-        eType="#//ConstantParameter" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="fnParams" upperBound="-1"
-        eType="#//FunctionalParameter" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="fmParams" upperBound="-1"
-        eType="#//RegularFormulaParameter" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="state" eType="#//UpdateStateVariable"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Conjunction" eSuperTypes="#//ConjunctionFormula"/>
 </ecore:EPackage>

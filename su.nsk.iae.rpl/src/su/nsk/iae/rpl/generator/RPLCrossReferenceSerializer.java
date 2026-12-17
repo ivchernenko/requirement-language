@@ -12,7 +12,6 @@ import su.nsk.iae.rpl.rPL.FunctionalParameter;
 import su.nsk.iae.rpl.rPL.RegularFormulaParameter;
 import su.nsk.iae.rpl.rPL.SimpleFormulaParameter;
 import su.nsk.iae.rpl.rPL.UpdateStateVariable;
-import su.nsk.iae.rpl.rPL.Variable;
 
 public class RPLCrossReferenceSerializer extends CrossReferenceSerializer {
 
@@ -21,7 +20,7 @@ public class RPLCrossReferenceSerializer extends CrossReferenceSerializer {
 			Acceptor errors) {
 		if (target instanceof UpdateStateVariable state)
 			return state.getName();
-		if (target instanceof Variable cParam)
+		if (target instanceof ConstantParameter cParam)
 			return cParam.getName();
 		if (target instanceof FunctionalParameter fnParam)
 			return fnParam.getName();

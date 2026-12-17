@@ -72,6 +72,6 @@ public interface LemmaPremiseFormula extends EObject
    */
   void setRight(LemmaPremiseFormula value);
 
-LemmaPremise substitiuteParams(LemmaPremiseInstanceCreator creator, ParameterValueMap l8Params);
+LemmaPremise substitiuteParams(LemmaPremiseInstanceCreator instCreator, ParameterValueMap params);
 
 } // LemmaPremiseFormula

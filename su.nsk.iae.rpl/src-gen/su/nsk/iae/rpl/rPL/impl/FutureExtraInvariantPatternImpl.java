@@ -33,7 +33,6 @@ import su.nsk.iae.rpl.rPL.RegularFormulaParameter;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link su.nsk.iae.rpl.rPL.impl.FutureExtraInvariantPatternImpl#getName <em>Name</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.impl.FutureExtraInvariantPatternImpl#getCParams <em>CParams</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.impl.FutureExtraInvariantPatternImpl#getFnParams <em>Fn Params</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.impl.FutureExtraInvariantPatternImpl#getFmParams <em>Fm Params</em>}</li>
@@ -44,26 +43,6 @@ import su.nsk.iae.rpl.rPL.RegularFormulaParameter;
  */
 public class FutureExtraInvariantPatternImpl extends ElementImpl implements FutureExtraInvariantPattern
 {
-  /**
-   * The default value of the '{@link #getName() <em>Name</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getName()
-   * @generated
-   * @ordered
-   */
-  protected static final String NAME_EDEFAULT = null;
-
-  /**
-   * The cached value of the '{@link #getName() <em>Name</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getName()
-   * @generated
-   * @ordered
-   */
-  protected String name = NAME_EDEFAULT;
-
   /**
    * The cached value of the '{@link #getCParams() <em>CParams</em>}' containment reference list.
    * <!-- begin-user-doc -->
@@ -123,31 +102,6 @@ public class FutureExtraInvariantPatternImpl extends ElementImpl implements Futu
   protected EClass eStaticClass()
   {
     return RPLPackage.Literals.FUTURE_EXTRA_INVARIANT_PATTERN;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public String getName()
-  {
-    return name;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setName(String newName)
-  {
-    String oldName = name;
-    name = newName;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, RPLPackage.FUTURE_EXTRA_INVARIANT_PATTERN__NAME, oldName, name));
   }
 
   /**
@@ -277,8 +231,6 @@ public class FutureExtraInvariantPatternImpl extends ElementImpl implements Futu
   {
     switch (featureID)
     {
-      case RPLPackage.FUTURE_EXTRA_INVARIANT_PATTERN__NAME:
-        return getName();
       case RPLPackage.FUTURE_EXTRA_INVARIANT_PATTERN__CPARAMS:
         return getCParams();
       case RPLPackage.FUTURE_EXTRA_INVARIANT_PATTERN__FN_PARAMS:
@@ -302,9 +254,6 @@ public class FutureExtraInvariantPatternImpl extends ElementImpl implements Futu
   {
     switch (featureID)
     {
-      case RPLPackage.FUTURE_EXTRA_INVARIANT_PATTERN__NAME:
-        setName((String)newValue);
-        return;
       case RPLPackage.FUTURE_EXTRA_INVARIANT_PATTERN__CPARAMS:
         getCParams().clear();
         getCParams().addAll((Collection<? extends ConstantParameter>)newValue);
@@ -334,9 +283,6 @@ public class FutureExtraInvariantPatternImpl extends ElementImpl implements Futu
   {
     switch (featureID)
     {
-      case RPLPackage.FUTURE_EXTRA_INVARIANT_PATTERN__NAME:
-        setName(NAME_EDEFAULT);
-        return;
       case RPLPackage.FUTURE_EXTRA_INVARIANT_PATTERN__CPARAMS:
         getCParams().clear();
         return;
@@ -363,8 +309,6 @@ public class FutureExtraInvariantPatternImpl extends ElementImpl implements Futu
   {
     switch (featureID)
     {
-      case RPLPackage.FUTURE_EXTRA_INVARIANT_PATTERN__NAME:
-        return NAME_EDEFAULT == null ? name != null : !NAME_EDEFAULT.equals(name);
       case RPLPackage.FUTURE_EXTRA_INVARIANT_PATTERN__CPARAMS:
         return cParams != null && !cParams.isEmpty();
       case RPLPackage.FUTURE_EXTRA_INVARIANT_PATTERN__FN_PARAMS:
@@ -375,23 +319,6 @@ public class FutureExtraInvariantPatternImpl extends ElementImpl implements Futu
         return lemmas != null;
     }
     return super.eIsSet(featureID);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public String toString()
-  {
-    if (eIsProxy()) return super.toString();
-
-    StringBuilder result = new StringBuilder(super.toString());
-    result.append(" (name: ");
-    result.append(name);
-    result.append(')');
-    return result.toString();
   }
 
 } //FutureExtraInvariantPatternImpl

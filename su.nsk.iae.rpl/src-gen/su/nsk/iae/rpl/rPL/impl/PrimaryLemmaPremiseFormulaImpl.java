@@ -17,7 +17,6 @@ import su.nsk.iae.rpl.invpatterngenerator.ParameterValueMap;
 import su.nsk.iae.rpl.rPL.AlwaysImplication;
 import su.nsk.iae.rpl.rPL.LemmaPremiseFormula;
 import su.nsk.iae.rpl.rPL.NegationFormula;
-import su.nsk.iae.rpl.rPL.PastExtraInvariantPatternInstance;
 import su.nsk.iae.rpl.rPL.PrimaryLemmaPremiseFormula;
 import su.nsk.iae.rpl.rPL.RPLPackage;
 
@@ -31,7 +30,6 @@ import su.nsk.iae.rpl.rPL.RPLPackage;
  * <ul>
  *   <li>{@link su.nsk.iae.rpl.rPL.impl.PrimaryLemmaPremiseFormulaImpl#getAtomic <em>Atomic</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.impl.PrimaryLemmaPremiseFormulaImpl#getAlwaysImp <em>Always Imp</em>}</li>
- *   <li>{@link su.nsk.iae.rpl.rPL.impl.PrimaryLemmaPremiseFormulaImpl#getInst <em>Inst</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.impl.PrimaryLemmaPremiseFormulaImpl#getNestedFormula <em>Nested Formula</em>}</li>
  * </ul>
  *
@@ -60,16 +58,6 @@ public class PrimaryLemmaPremiseFormulaImpl extends ConjunctionLemmaPremiseFormu
   protected AlwaysImplication alwaysImp;
 
   /**
-   * The cached value of the '{@link #getInst() <em>Inst</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getInst()
-   * @generated
-   * @ordered
-   */
-  protected PastExtraInvariantPatternInstance inst;
-
-  /**
    * The cached value of the '{@link #getNestedFormula() <em>Nested Formula</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -88,11 +76,15 @@ public class PrimaryLemmaPremiseFormulaImpl extends ConjunctionLemmaPremiseFormu
   {
     super();
   }
+  
+  
 
   @Override
-public LemmaPremise substitiuteParams(LemmaPremiseInstanceCreator creator, ParameterValueMap l8Params) {
-	return creator.substituteParams(this, l8Params);
+public LemmaPremise substitiuteParams(LemmaPremiseInstanceCreator creator, ParameterValueMap params) {
+	  return creator.substituteParams(this, params);
 }
+
+
 
 /**
    * <!-- begin-user-doc -->
@@ -211,56 +203,6 @@ public LemmaPremise substitiuteParams(LemmaPremiseInstanceCreator creator, Param
    * @generated
    */
   @Override
-  public PastExtraInvariantPatternInstance getInst()
-  {
-    return inst;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public NotificationChain basicSetInst(PastExtraInvariantPatternInstance newInst, NotificationChain msgs)
-  {
-    PastExtraInvariantPatternInstance oldInst = inst;
-    inst = newInst;
-    if (eNotificationRequired())
-    {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, RPLPackage.PRIMARY_LEMMA_PREMISE_FORMULA__INST, oldInst, newInst);
-      if (msgs == null) msgs = notification; else msgs.add(notification);
-    }
-    return msgs;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setInst(PastExtraInvariantPatternInstance newInst)
-  {
-    if (newInst != inst)
-    {
-      NotificationChain msgs = null;
-      if (inst != null)
-        msgs = ((InternalEObject)inst).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - RPLPackage.PRIMARY_LEMMA_PREMISE_FORMULA__INST, null, msgs);
-      if (newInst != null)
-        msgs = ((InternalEObject)newInst).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - RPLPackage.PRIMARY_LEMMA_PREMISE_FORMULA__INST, null, msgs);
-      msgs = basicSetInst(newInst, msgs);
-      if (msgs != null) msgs.dispatch();
-    }
-    else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, RPLPackage.PRIMARY_LEMMA_PREMISE_FORMULA__INST, newInst, newInst));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public LemmaPremiseFormula getNestedFormula()
   {
     return nestedFormula;
@@ -319,8 +261,6 @@ public LemmaPremise substitiuteParams(LemmaPremiseInstanceCreator creator, Param
         return basicSetAtomic(null, msgs);
       case RPLPackage.PRIMARY_LEMMA_PREMISE_FORMULA__ALWAYS_IMP:
         return basicSetAlwaysImp(null, msgs);
-      case RPLPackage.PRIMARY_LEMMA_PREMISE_FORMULA__INST:
-        return basicSetInst(null, msgs);
       case RPLPackage.PRIMARY_LEMMA_PREMISE_FORMULA__NESTED_FORMULA:
         return basicSetNestedFormula(null, msgs);
     }
@@ -341,8 +281,6 @@ public LemmaPremise substitiuteParams(LemmaPremiseInstanceCreator creator, Param
         return getAtomic();
       case RPLPackage.PRIMARY_LEMMA_PREMISE_FORMULA__ALWAYS_IMP:
         return getAlwaysImp();
-      case RPLPackage.PRIMARY_LEMMA_PREMISE_FORMULA__INST:
-        return getInst();
       case RPLPackage.PRIMARY_LEMMA_PREMISE_FORMULA__NESTED_FORMULA:
         return getNestedFormula();
     }
@@ -364,9 +302,6 @@ public LemmaPremise substitiuteParams(LemmaPremiseInstanceCreator creator, Param
         return;
       case RPLPackage.PRIMARY_LEMMA_PREMISE_FORMULA__ALWAYS_IMP:
         setAlwaysImp((AlwaysImplication)newValue);
-        return;
-      case RPLPackage.PRIMARY_LEMMA_PREMISE_FORMULA__INST:
-        setInst((PastExtraInvariantPatternInstance)newValue);
         return;
       case RPLPackage.PRIMARY_LEMMA_PREMISE_FORMULA__NESTED_FORMULA:
         setNestedFormula((LemmaPremiseFormula)newValue);
@@ -391,9 +326,6 @@ public LemmaPremise substitiuteParams(LemmaPremiseInstanceCreator creator, Param
       case RPLPackage.PRIMARY_LEMMA_PREMISE_FORMULA__ALWAYS_IMP:
         setAlwaysImp((AlwaysImplication)null);
         return;
-      case RPLPackage.PRIMARY_LEMMA_PREMISE_FORMULA__INST:
-        setInst((PastExtraInvariantPatternInstance)null);
-        return;
       case RPLPackage.PRIMARY_LEMMA_PREMISE_FORMULA__NESTED_FORMULA:
         setNestedFormula((LemmaPremiseFormula)null);
         return;
@@ -415,8 +347,6 @@ public LemmaPremise substitiuteParams(LemmaPremiseInstanceCreator creator, Param
         return atomic != null;
       case RPLPackage.PRIMARY_LEMMA_PREMISE_FORMULA__ALWAYS_IMP:
         return alwaysImp != null;
-      case RPLPackage.PRIMARY_LEMMA_PREMISE_FORMULA__INST:
-        return inst != null;
       case RPLPackage.PRIMARY_LEMMA_PREMISE_FORMULA__NESTED_FORMULA:
         return nestedFormula != null;
     }

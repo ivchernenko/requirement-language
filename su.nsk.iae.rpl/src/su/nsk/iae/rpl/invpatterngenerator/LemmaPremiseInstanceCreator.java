@@ -69,11 +69,6 @@ public class LemmaPremiseInstanceCreator {
 			state = params.getStateSubstitution().getOrDefault(state.getName(), state);
 			return new GeneralizedAlwaysImplication(state, instantiatedLeft, instantiatedRight);
 		}
-		else if (premise.getInst() != null) {
-			throw new InvalidTypeException();
-			//su.nsk.iae.rpl.rPL.PastExtraInvariantPatternInstance patternInst = premise.getInst();
-			//return pastExtraInvariantPatternInstance(patternInst, params);
-		}
 		else // nested formula
 			return premise.getNestedFormula().substitiuteParams(this, params);
 

@@ -106,31 +106,7 @@ public class RPLSwitch<T> extends Switch<T>
         DerivedRequirementPattern derivedRequirementPattern = (DerivedRequirementPattern)theEObject;
         T result = caseDerivedRequirementPattern(derivedRequirementPattern);
         if (result == null) result = caseElement(derivedRequirementPattern);
-        if (result == null) result = caseBasicRequirementPattern(derivedRequirementPattern);
         if (result == null) result = caseOuterRequirementPattern(derivedRequirementPattern);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case RPLPackage.VARIABLE:
-      {
-        Variable variable = (Variable)theEObject;
-        T result = caseVariable(variable);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case RPLPackage.VAR_DECLARATION:
-      {
-        VarDeclaration varDeclaration = (VarDeclaration)theEObject;
-        T result = caseVarDeclaration(varDeclaration);
-        if (result == null) result = caseElement(varDeclaration);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case RPLPackage.PROGRAM_VARIABLE:
-      {
-        ProgramVariable programVariable = (ProgramVariable)theEObject;
-        T result = caseProgramVariable(programVariable);
-        if (result == null) result = caseVariable(programVariable);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -145,7 +121,6 @@ public class RPLSwitch<T> extends Switch<T>
       {
         ConstantParameter constantParameter = (ConstantParameter)theEObject;
         T result = caseConstantParameter(constantParameter);
-        if (result == null) result = caseVariable(constantParameter);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -496,14 +471,6 @@ public class RPLSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case RPLPackage.EXTRA_INVARIANT:
-      {
-        ExtraInvariant extraInvariant = (ExtraInvariant)theEObject;
-        T result = caseExtraInvariant(extraInvariant);
-        if (result == null) result = caseElement(extraInvariant);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
       case RPLPackage.PATTERN_FREE_FORMULA_PARAMETER_VALUE:
       {
         PatternFreeFormulaParameterValue patternFreeFormulaParameterValue = (PatternFreeFormulaParameterValue)theEObject;
@@ -584,13 +551,6 @@ public class RPLSwitch<T> extends Switch<T>
       {
         AlwaysImplicationParameterValue alwaysImplicationParameterValue = (AlwaysImplicationParameterValue)theEObject;
         T result = caseAlwaysImplicationParameterValue(alwaysImplicationParameterValue);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case RPLPackage.PAST_EXTRA_INVARIANT_PATTERN_INSTANCE:
-      {
-        PastExtraInvariantPatternInstance pastExtraInvariantPatternInstance = (PastExtraInvariantPatternInstance)theEObject;
-        T result = casePastExtraInvariantPatternInstance(pastExtraInvariantPatternInstance);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -683,54 +643,6 @@ public class RPLSwitch<T> extends Switch<T>
    * @generated
    */
   public T caseDerivedRequirementPattern(DerivedRequirementPattern object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Variable</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Variable</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseVariable(Variable object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Var Declaration</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Var Declaration</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseVarDeclaration(VarDeclaration object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Program Variable</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Program Variable</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseProgramVariable(ProgramVariable object)
   {
     return null;
   }
@@ -1408,22 +1320,6 @@ public class RPLSwitch<T> extends Switch<T>
   }
 
   /**
-   * Returns the result of interpreting the object as an instance of '<em>Extra Invariant</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Extra Invariant</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseExtraInvariant(ExtraInvariant object)
-  {
-    return null;
-  }
-
-  /**
    * Returns the result of interpreting the object as an instance of '<em>Pattern Free Formula Parameter Value</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
@@ -1595,22 +1491,6 @@ public class RPLSwitch<T> extends Switch<T>
    * @generated
    */
   public T caseAlwaysImplicationParameterValue(AlwaysImplicationParameterValue object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Past Extra Invariant Pattern Instance</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Past Extra Invariant Pattern Instance</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T casePastExtraInvariantPatternInstance(PastExtraInvariantPatternInstance object)
   {
     return null;
   }

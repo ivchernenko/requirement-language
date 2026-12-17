@@ -1,6 +1,5 @@
 package su.nsk.iae.rpl.invpatterngenerator;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import su.nsk.iae.rpl.rPL.ConstantParameter;

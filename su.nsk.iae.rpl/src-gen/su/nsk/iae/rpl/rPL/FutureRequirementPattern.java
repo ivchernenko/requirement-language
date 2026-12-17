@@ -14,11 +14,10 @@ import org.eclipse.emf.common.util.EList;
  * The following features are supported:
  * </p>
  * <ul>
- *   <li>{@link su.nsk.iae.rpl.rPL.FutureRequirementPattern#getName <em>Name</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.FutureRequirementPattern#getCParams <em>CParams</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.FutureRequirementPattern#getFmParams <em>Fm Params</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.FutureRequirementPattern#getExtraInvPattern <em>Extra Inv Pattern</em>}</li>
- *   <li>{@link su.nsk.iae.rpl.rPL.FutureRequirementPattern#getLessas <em>Lessas</em>}</li>
+ *   <li>{@link su.nsk.iae.rpl.rPL.FutureRequirementPattern#getLemmas <em>Lemmas</em>}</li>
  * </ul>
  *
  * @see su.nsk.iae.rpl.rPL.RPLPackage#getFutureRequirementPattern()
@@ -27,28 +26,6 @@ import org.eclipse.emf.common.util.EList;
  */
 public interface FutureRequirementPattern extends Element, BasicRequirementPattern
 {
-  /**
-   * Returns the value of the '<em><b>Name</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Name</em>' attribute.
-   * @see #setName(String)
-   * @see su.nsk.iae.rpl.rPL.RPLPackage#getFutureRequirementPattern_Name()
-   * @model
-   * @generated
-   */
-  String getName();
-
-  /**
-   * Sets the value of the '{@link su.nsk.iae.rpl.rPL.FutureRequirementPattern#getName <em>Name</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Name</em>' attribute.
-   * @see #getName()
-   * @generated
-   */
-  void setName(String value);
-
   /**
    * Returns the value of the '<em><b>CParams</b></em>' containment reference list.
    * The list contents are of type {@link su.nsk.iae.rpl.rPL.ConstantParameter}.
@@ -96,25 +73,25 @@ public interface FutureRequirementPattern extends Element, BasicRequirementPatte
   void setExtraInvPattern(FutureExtraInvariantPattern value);
 
   /**
-   * Returns the value of the '<em><b>Lessas</b></em>' containment reference.
+   * Returns the value of the '<em><b>Lemmas</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the value of the '<em>Lessas</em>' containment reference.
-   * @see #setLessas(FutureLemmas)
-   * @see su.nsk.iae.rpl.rPL.RPLPackage#getFutureRequirementPattern_Lessas()
+   * @return the value of the '<em>Lemmas</em>' containment reference.
+   * @see #setLemmas(FutureLemmas)
+   * @see su.nsk.iae.rpl.rPL.RPLPackage#getFutureRequirementPattern_Lemmas()
    * @model containment="true"
    * @generated
    */
-  FutureLemmas getLessas();
+  FutureLemmas getLemmas();
 
   /**
-   * Sets the value of the '{@link su.nsk.iae.rpl.rPL.FutureRequirementPattern#getLessas <em>Lessas</em>}' containment reference.
+   * Sets the value of the '{@link su.nsk.iae.rpl.rPL.FutureRequirementPattern#getLemmas <em>Lemmas</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Lessas</em>' containment reference.
-   * @see #getLessas()
+   * @param value the new value of the '<em>Lemmas</em>' containment reference.
+   * @see #getLemmas()
    * @generated
    */
-  void setLessas(FutureLemmas value);
+  void setLemmas(FutureLemmas value);
 
 } // FutureRequirementPattern

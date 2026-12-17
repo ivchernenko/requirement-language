@@ -10,11 +10,11 @@ Import:
 	"import" importURI=STRING ("from" session=STRING)?  ";";
 	
 Element:
-	VarDeclaration | DerivedRequirementPattern | FutureRequirementPattern | PastRequirementPattern | 
-	DerivedExtraInvariantPattern | FutureExtraInvariantPattern | PastExtraInvariantPattern | Requirement | ExtraInvariant;
+	DerivedRequirementPattern | FutureRequirementPattern | PastRequirementPattern | 
+	DerivedExtraInvariantPattern | FutureExtraInvariantPattern | PastExtraInvariantPattern | Requirement;
            	
 BasicRequirementPattern:
-	DerivedRequirementPattern | FutureRequirementPattern | PastRequirementPattern;
+	FutureRequirementPattern | PastRequirementPattern;
 	
 	/* ======================= Derived requirement pattern ======================= */
            	
@@ -24,16 +24,7 @@ DerivedRequirementPattern:
 	("simple" "formulas" ":" simpleFmParams+=SimpleFormulaParameter ("," simpleFmParams+=SimpleFormulaParameter)*)?
 	("formulas" ":" fmParams+=RegularFormulaParameter ("," fmParams+=RegularFormulaParameter)*)? ")"
    ("=" definition=Formula | "with" extraInvPattern=[DerivedExtraInvariantPattern])
-   (lemmas=DerivedLemmas)? ";";
-   
-Variable:
-	ConstantParameter | ProgramVariable;
-/* ======================= Variables ======================= */
-VarDeclaration:
-	"var" vars+=ProgramVariable ("," vars+=ProgramVariable)* ";";
-	
-ProgramVariable:
-	name=ID;
+   (lemmas=DerivedLemmas)? ";";	
            	
 UpdateStateVariable:
 	name=ID;
@@ -120,7 +111,7 @@ FutureRequirementPattern:
 	("const" ":" cParams+=ConstantParameter (","cParams+=ConstantParameter)*)?
 	("formulas" ":" fmParams+=RegularFormulaParameter ("," fmParams+=RegularFormulaParameter)*)?
 	 ")"
-	 "with" extraInvPattern=[FutureExtraInvariantPattern] (lessas=FutureLemmas)? ";";
+	 "with" extraInvPattern=[FutureExtraInvariantPattern] (lemmas=FutureLemmas)? ";";
 	 
 PastRequirementPattern:
 	'pastreq' 'pattern' name=ID '('
@@ -153,12 +144,6 @@ DerivedExtraInvariantPattern:
 	("formulas" ":" fmParams+=RegularFormulaParameter ("," fmParams+=RegularFormulaParameter)*)?
 	")"
 	(lemmas=DerivedLemmas)? ";";
-	
-FilePath:
-	'/'? (Dir '/')* ID;
-
-Dir:
-	ID | "." | "..";
 
 	
 /* ======================= Terms ======================= */
@@ -205,7 +190,7 @@ enum UnMinus:
 	UNMINUS="-";
            	
 PrimaryTerm:
-	const=Constant |  variable=[Variable] | 
+	const=Constant |  variable=[ConstantParameter] | 
 	 funApp=FunApplication |
 	"(" nestedTerm=Term ")";
            	 
@@ -250,10 +235,7 @@ PrimaryPatternFreeFormula:
 	atomic=NegationFormula | "(" nestedFormula=PatternFreeFormula ")";
            	
 Requirement:
-	"requirement" name=ID ":" pattern=[DerivedRequirementPattern] "with" extraInv=[ExtraInvariant] ";";
-	
-ExtraInvariant:
-	"extra" "invariant" name=ID ":" pattern=[DerivedExtraInvariantPattern] ";";
+	"requirement" name=ID ":" pattern=[DerivedRequirementPattern] "with" extraInv=ID ";";
                           	
 PatternFreeFormulaParameterValue:
 	("lambda" states+=UpdateStateVariable+ ".")? formula=PatternFreeFormula;
@@ -263,7 +245,7 @@ FutureLemmas:
 	{FutureLemmas} ("lemmas" "{" (("LS1" L1=Lemma)? & ("LS2" L2=Lemma)? & ("LS3" L3=Lemma)?) "}");
            	
 PastLemmas:
-	{PastLemmas} ("lemmas" "{" (("LS4" L4=Lemma)? & ("LS5" L5=Lemma)? & ("LS6" L6=Lemma)? & ("LS7" L7=Lemma)?) "}");
+	{PastLemmas} ("lemmas" "{" (("LS4" L4=Lemma)? & ("LS5" L5=Lemma)? & ("LS6" L6=Lemma)? & ("LS7" L7=Lemma)? & ("LS9" L9=Lemma)?) "}");
            	
 DerivedLemmas:
 	{DerivedLemmas} ("lemmas" "{" (("LS8" L8=Lemma)? & ("LS9" L9=Lemma)?) "}");
@@ -289,21 +271,13 @@ DisjunctionLemmaPremiseFormula:
 ConjunctionLemmaPremiseFormula:
 	PrimaryLemmaPremiseFormula ({ConjunctionLemmaPremiseFormula.left=current} CONJUNCTION right=ConjunctionLemmaPremiseFormula)*;
 PrimaryLemmaPremiseFormula:
-	atomic=NegationFormula | alwaysImp=AlwaysImplication | inst=PastExtraInvariantPatternInstance | "(" nestedFormula=LemmaPremiseFormula ")";
+	atomic=NegationFormula | alwaysImp=AlwaysImplication | "(" nestedFormula=LemmaPremiseFormula ")";
 AlwaysImplication:
 	"alwaysimp" "(" state=[UpdateStateVariable] "," left=AlwaysImplicationParameterValue "," 
 	right=AlwaysImplicationParameterValue ")";
 	
 AlwaysImplicationParameterValue:
 	("lambda" state=UpdateStateVariable ".")? formula=NegationFormula;
-	
-PastExtraInvariantPatternInstance:
-	pattern=[PastExtraInvariantPattern] "("
-	("const" ":" cParams+=ConstantParameter ("," cParams+=ConstantParameter)*)?
-	("fun" ":" fnParams+=FunctionalParameter ("," fnParams+=FunctionalParameter)*)?
-	("formulas" ":" fmParams+=RegularFormulaParameter ("," fmParams+=RegularFormulaParameter)*)?
-	("current" | "final") state=[UpdateStateVariable]
-	 ")";
 
 @Override	 
 terminal ID: 

@@ -56,7 +56,7 @@ class RPLGenerator extends AbstractGenerator {
 		resource.allContents
 		.filter(Requirement)
 		.forEach([requirement |
-			val extraInvariantProofTheory = requirement.getExtraInv().getName() + '_' + VCTheoryName;
+			val extraInvariantProofTheory = requirement.getExtraInv() + '_' + VCTheoryName;
 			fsa.generateFile(extraInvariantProofTheory + THEORY_EXTENSION, 
 				generateExtraInvariantProofs(requirement, commonExtraInvProofTheory, extraInvariantProofTheory)
 			);
@@ -131,7 +131,7 @@ class RPLGenerator extends AbstractGenerator {
 	
 	private def String generateLoopPathForExtraInvariant(int i, Requirement requirement) {
 		val reqPattern = requirement.getPattern();
-		val einv = requirement.getExtraInv().getName();
+		val einv = requirement.getExtraInv();
 		var L8 = null as Lemma;
 		var lemmas = reqPattern.getLemmas();
 		if (lemmas !== null) 
@@ -153,7 +153,7 @@ class RPLGenerator extends AbstractGenerator {
 	}
 	
 	private def String generateLoopPathForRequirement(int i, Requirement req, String extendedInvName) {
-		val einv = req.getExtraInv().getName();
+		val einv = req.getExtraInv();
 		var lemmas = req.getPattern().getLemmas();
 		var L9 = null as Lemma;
 		if (lemmas !== null) 
@@ -184,7 +184,7 @@ class RPLGenerator extends AbstractGenerator {
 	}
 
 	private def String generateInitVcProofForExtraInvariant(Requirement requirement) {
-		val einv = requirement.getExtraInv().getName();
+		val einv = requirement.getExtraInv();
 		return '''
 		theorem extra1: "VC1 «einv» s0"
 		unfolding VC1_def «einv»_def «requirement.getPattern().getExtraInvPattern().getName()»_used_patterns «commonExtraInv»_def Let_def
@@ -196,7 +196,7 @@ class RPLGenerator extends AbstractGenerator {
 	private def String generateInitVcProofForRequirement(Requirement requirement, String extendedInvName) {
 		return '''
 		theorem extra1: "VC1 «extendedInvName» s0"
-		unfolding VC1_def «extendedInvName»_def «requirement.getExtraInv().getName()»_def
+		unfolding VC1_def «extendedInvName»_def «requirement.getExtraInv()»_def
 		«requirement.getName()»_def «requirement.getPattern().getExtraInvPattern().getName()»_used_patterns 
 		  «requirement.getPattern().getName()»_used_patterns «commonExtraInv»_def Let_def
 		by auto
@@ -228,7 +228,7 @@ class RPLGenerator extends AbstractGenerator {
 	private def String generateExtendedInvDefinition(Requirement requirement, String extendedInv) {		
 		return '''
 		definition «extendedInv»
-		  where "«extendedInv» s \<equiv> «requirement.getExtraInv().getName()» s \<and> «requirement.getName()» s"
+		  where "«extendedInv» s \<equiv> «requirement.getExtraInv()» s \<and> «requirement.getName()» s"
 		
 		 '''
 	}

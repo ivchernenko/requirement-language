@@ -52,12 +52,12 @@ public interface PrimaryTerm extends UnaryTerm
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @return the value of the '<em>Variable</em>' reference.
-   * @see #setVariable(Variable)
+   * @see #setVariable(ConstantParameter)
    * @see su.nsk.iae.rpl.rPL.RPLPackage#getPrimaryTerm_Variable()
    * @model
    * @generated
    */
-  Variable getVariable();
+  ConstantParameter getVariable();
 
   /**
    * Sets the value of the '{@link su.nsk.iae.rpl.rPL.PrimaryTerm#getVariable <em>Variable</em>}' reference.
@@ -67,7 +67,7 @@ public interface PrimaryTerm extends UnaryTerm
    * @see #getVariable()
    * @generated
    */
-  void setVariable(Variable value);
+  void setVariable(ConstantParameter value);
 
   /**
    * Returns the value of the '<em><b>Fun App</b></em>' containment reference.

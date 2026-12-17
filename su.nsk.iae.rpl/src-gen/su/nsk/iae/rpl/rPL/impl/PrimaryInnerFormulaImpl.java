@@ -75,11 +75,15 @@ public class PrimaryInnerFormulaImpl extends ConjunctionInnerFormulaImpl impleme
   {
     super();
   }
+  
+  
 
   @Override
 public <T extends Formula> T generateFormula(InnerFormulaGenerator<T> generator) {
-	return generator.generateInnerFormula(this);
+	  return generator.generateInnerFormula(this);
 }
+
+
 
 /**
    * <!-- begin-user-doc -->

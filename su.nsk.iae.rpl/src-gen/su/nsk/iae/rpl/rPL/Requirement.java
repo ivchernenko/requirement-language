@@ -13,7 +13,6 @@ package su.nsk.iae.rpl.rPL;
  * The following features are supported:
  * </p>
  * <ul>
- *   <li>{@link su.nsk.iae.rpl.rPL.Requirement#getName <em>Name</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.Requirement#getPattern <em>Pattern</em>}</li>
  *   <li>{@link su.nsk.iae.rpl.rPL.Requirement#getExtraInv <em>Extra Inv</em>}</li>
  * </ul>
@@ -24,28 +23,6 @@ package su.nsk.iae.rpl.rPL;
  */
 public interface Requirement extends Element
 {
-  /**
-   * Returns the value of the '<em><b>Name</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Name</em>' attribute.
-   * @see #setName(String)
-   * @see su.nsk.iae.rpl.rPL.RPLPackage#getRequirement_Name()
-   * @model
-   * @generated
-   */
-  String getName();
-
-  /**
-   * Sets the value of the '{@link su.nsk.iae.rpl.rPL.Requirement#getName <em>Name</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Name</em>' attribute.
-   * @see #getName()
-   * @generated
-   */
-  void setName(String value);
-
   /**
    * Returns the value of the '<em><b>Pattern</b></em>' reference.
    * <!-- begin-user-doc -->
@@ -69,25 +46,25 @@ public interface Requirement extends Element
   void setPattern(DerivedRequirementPattern value);
 
   /**
-   * Returns the value of the '<em><b>Extra Inv</b></em>' reference.
+   * Returns the value of the '<em><b>Extra Inv</b></em>' attribute.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the value of the '<em>Extra Inv</em>' reference.
-   * @see #setExtraInv(ExtraInvariant)
+   * @return the value of the '<em>Extra Inv</em>' attribute.
+   * @see #setExtraInv(String)
    * @see su.nsk.iae.rpl.rPL.RPLPackage#getRequirement_ExtraInv()
    * @model
    * @generated
    */
-  ExtraInvariant getExtraInv();
+  String getExtraInv();
 
   /**
-   * Sets the value of the '{@link su.nsk.iae.rpl.rPL.Requirement#getExtraInv <em>Extra Inv</em>}' reference.
+   * Sets the value of the '{@link su.nsk.iae.rpl.rPL.Requirement#getExtraInv <em>Extra Inv</em>}' attribute.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Extra Inv</em>' reference.
+   * @param value the new value of the '<em>Extra Inv</em>' attribute.
    * @see #getExtraInv()
    * @generated
    */
-  void setExtraInv(ExtraInvariant value);
+  void setExtraInv(String value);
 
 } // Requirement

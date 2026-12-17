@@ -15,7 +15,6 @@ import su.nsk.iae.rpl.rPL.PowerTerm;
 import su.nsk.iae.rpl.rPL.PrimaryTerm;
 import su.nsk.iae.rpl.rPL.RealLiteral;
 import su.nsk.iae.rpl.rPL.UnaryTerm;
-import su.nsk.iae.rpl.rPL.Variable;
 
 
 public class TermConverter {
@@ -111,9 +110,9 @@ public class TermConverter {
 			}
 		}
 		else if (term.getVariable() != null) {
-			Variable variable = term.getVariable();
-			if (variable instanceof ConstantParameter constParam)
-				return new ConstParameter(constParam);
+			ConstantParameter variable = term.getVariable();
+			if (variable != null)
+				return new ConstParameter(variable);
 		}
 		else if (term.getFunApp() != null) {
 			FunApplication funApp = term.getFunApp();
